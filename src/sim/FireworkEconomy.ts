@@ -65,12 +65,14 @@ export function createInitialWorld(seeds: SettlementSeed[]): WorldState {
     solarTimeHours: 14.0,
     timeFrozen: false,
     totalMortars: 1,
+    lastManualLaunchTime: -999,
     autoMortarDurationMinutes: 60,
     quickFuseLevel: 0,
     researchLevels: {
       joy_resonance: 0,
       full_coverage_boost: 0,
-      emotion_afterglow: 0
+      emotion_afterglow: 0,
+      town_festivity: 0
     },
     unlockedTrails: new Array(),
     unlockedShells: new Array('spherical_burst'),
@@ -125,7 +127,7 @@ export function buyAutoDurationUpgrade(state: WorldState): boolean {
 }
 
 export function getNewMortarCost(state: WorldState): number {
-  return Math.floor(150 * Math.pow(1.07, state.totalMortars - 1));
+  return Math.floor(150 * Math.pow(1.04, state.totalMortars - 1));
 }
 
 export function buyNewMortar(state: WorldState): boolean {
@@ -238,6 +240,7 @@ export function getEffectiveManualCooldown(state: WorldState): number {
 export const RESEARCH_CATALOG: ResearchSpec[] = [
   { id: 'joy_resonance', maxLevel: 10, baseCost: 2000, growth: 1.85 },
   { id: 'full_coverage_boost', maxLevel: 5, baseCost: 3500, growth: 2.2 },
+  { id: 'town_festivity', maxLevel: 20, baseCost: 600, growth: 1.3 },
   { id: 'emotion_afterglow', maxLevel: 5, baseCost: 4000, growth: 2.3 }
 ];
 
@@ -293,7 +296,8 @@ export function getManualCooldownLeft(
   const d = s?.districts.find((item) => item.id === districtId);
   if (!d) return 0;
   const cd = getEffectiveManualCooldown(state);
-  return Math.max(0, cd - (nowSec - d.lastLaunchTime));
+  const lastLaunch = Math.max(state.lastManualLaunchTime ?? -999, d.lastLaunchTime);
+  return Math.max(0, cd - (nowSec - lastLaunch));
 }
 
 export function registerManualLaunch(
@@ -309,9 +313,11 @@ export function registerManualLaunch(
   if (!s || !d) return false;
   if (!ignoreWeather && isWeatherLocked(s)) return false;
   const cd = getEffectiveManualCooldown(state);
-  if (nowSec - d.lastLaunchTime < cd) return false;
+  const lastGlobalLaunch = state.lastManualLaunchTime ?? -999;
+  if (nowSec - lastGlobalLaunch < cd) return false;
 
   const dt = nowSec - d.lastLaunchTime;
+  state.lastManualLaunchTime = nowSec;
   d.lastLaunchTime = nowSec;
   if (dt > 0.2 && dt < 20) {
     d.recentIntervals.push(dt);
@@ -411,13 +417,18 @@ export function stepEconomy(
     if (!state.timeFrozen) {
       const coverageLvl = state.researchLevels?.full_coverage_boost || 0;
       const resonanceLvl = state.researchLevels?.joy_resonance || 0;
+      const townLvl = state.researchLevels?.town_festivity || 0;
+      const isMajorCity = s.tier === 'city' || s.tier === 'metropolis';
       const fullCoverageBonus =
-        activeDistricts === s.districts.length && s.districts.length > 0 ? 1.25 + coverageLvl * 0.1 : 1.0;
-      const globalResonanceMult = 1.0 + resonanceLvl * 0.15;
+        isMajorCity && activeDistricts === s.districts.length && s.districts.length > 0
+          ? 1.25 + coverageLvl * 1.0
+          : 1.0;
+      const townBonus = s.tier === 'town' ? 1.0 + townLvl * 0.1 : 1.0;
+      const globalResonanceMult = 1.0 + resonanceLvl * 0.25;
 
       for (const d of s.districts) {
         if (d.currentJoyRate > 0) {
-          d.currentJoyRate *= fullCoverageBonus * globalResonanceMult;
+          d.currentJoyRate *= fullCoverageBonus * townBonus * globalResonanceMult;
           totalRate += d.currentJoyRate;
           state.joy += d.currentJoyRate * dt;
         }

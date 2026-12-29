@@ -49,6 +49,8 @@ export type UiKey =
   | 'research.joy_resonance.desc'
   | 'research.full_coverage_boost'
   | 'research.full_coverage_boost.desc'
+  | 'research.town_festivity'
+  | 'research.town_festivity.desc'
   | 'research.emotion_afterglow'
   | 'research.emotion_afterglow.desc'
   | 'weather.clear'

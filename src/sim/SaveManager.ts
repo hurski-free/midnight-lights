@@ -130,6 +130,7 @@ export function applySavedProgress(state: WorldState): boolean {
     if (data.researchLevels && typeof data.researchLevels === 'object') {
       state.researchLevels.joy_resonance = Math.max(0, Math.min(10, Math.floor(data.researchLevels.joy_resonance || 0)));
       state.researchLevels.full_coverage_boost = Math.max(0, Math.min(5, Math.floor(data.researchLevels.full_coverage_boost || 0)));
+      state.researchLevels.town_festivity = Math.max(0, Math.min(20, Math.floor(data.researchLevels.town_festivity || 0)));
       state.researchLevels.emotion_afterglow = Math.max(0, Math.min(5, Math.floor(data.researchLevels.emotion_afterglow || 0)));
     }
 

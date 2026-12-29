@@ -93,7 +93,7 @@ export interface CloudCell {
   isSevere: boolean;
 }
 
-export type ResearchId = 'joy_resonance' | 'full_coverage_boost' | 'emotion_afterglow';
+export type ResearchId = 'joy_resonance' | 'full_coverage_boost' | 'emotion_afterglow' | 'town_festivity';
 
 export interface WorldState {
   joy: number;
@@ -101,6 +101,7 @@ export interface WorldState {
   solarTimeHours: number; // 0..24 на нулевом меридиане (аркадная скорость)
   timeFrozen: boolean;
   totalMortars: number;
+  lastManualLaunchTime: number;
   autoMortarDurationMinutes: number;
   quickFuseLevel: number;
   researchLevels: Record<ResearchId, number>;
