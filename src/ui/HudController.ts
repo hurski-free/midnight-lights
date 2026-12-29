@@ -219,6 +219,7 @@ export class HudController {
         ? '⏸ (+0.0/с)'
         : `(+${this.state.totalJoyRate.toFixed(1)}/с)`;
     }
+    this.panels.updateAffordability();
     this.updateSceneClock();
     this.updateLaunchCooldown(nowSec);
   }

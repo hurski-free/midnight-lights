@@ -81,12 +81,16 @@ export class HudPanels {
     priceText: string,
     disabled: boolean,
     onClick: () => void,
-    description?: string
+    description?: string,
+    costValue?: number
   ): HTMLButtonElement {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'shop-btn';
     btn.disabled = disabled;
+    if (costValue !== undefined && Number.isFinite(costValue)) {
+      btn.dataset.cost = String(costValue);
+    }
     if (description) btn.title = description;
 
     const leftSpan = document.createElement('span');
@@ -145,7 +149,9 @@ export class HudPanels {
         rawMortarTitle,
         `${mortarCost.toLocaleString()} ✨`,
         this.state.joy < mortarCost,
-        () => { if (buyNewMortar(this.state)) this.onRefresh(); }
+        () => { if (buyNewMortar(this.state)) this.onRefresh(); },
+        undefined,
+        mortarCost
       );
       this.shopUpgradesEl.appendChild(buyMortarBtn);
 
@@ -157,7 +163,9 @@ export class HudPanels {
         `⏱ 🤖 +${stepHours}h (${windowLabel})`,
         isMaxDur ? 'MAX' : `${durCost.toLocaleString()} ✨`,
         isMaxDur || this.state.joy < durCost,
-        () => { if (buyAutoDurationUpgrade(this.state)) this.onRefresh(); }
+        () => { if (buyAutoDurationUpgrade(this.state)) this.onRefresh(); },
+        undefined,
+        isMaxDur ? undefined : durCost
       );
       this.shopUpgradesEl.appendChild(durBtn);
 
@@ -168,7 +176,9 @@ export class HudPanels {
         `${tUi('workshop.quick_fuse')} (${fuseLvl}/${MAX_QUICK_FUSE_LEVEL})`,
         isMaxFuse ? 'MAX' : `${fuseCost.toLocaleString()} ✨`,
         isMaxFuse || this.state.joy < fuseCost,
-        () => { if (buyQuickFuseUpgrade(this.state)) this.onRefresh(); }
+        () => { if (buyQuickFuseUpgrade(this.state)) this.onRefresh(); },
+        undefined,
+        isMaxFuse ? undefined : fuseCost
       );
       this.shopUpgradesEl.appendChild(fuseBtn);
     }
@@ -181,7 +191,9 @@ export class HudPanels {
           `🎆 ${tUi(`shell.${spec.id}` as UiKey)}`,
           `${spec.cost.toLocaleString()} ✨`,
           this.state.joy < spec.cost,
-          () => { if (unlockShell(this.state, spec.id)) this.onRefresh(); }
+          () => { if (unlockShell(this.state, spec.id)) this.onRefresh(); },
+          undefined,
+          spec.cost
         );
         this.shopShellsEl.appendChild(btn);
       }
@@ -193,7 +205,8 @@ export class HudPanels {
           `${trail.cost.toLocaleString()} ✨`,
           this.state.joy < trail.cost,
           () => { if (unlockRocketTrail(this.state, trail.id)) this.onRefresh(); },
-          tUi(`trail.${trail.id}.desc` as UiKey)
+          tUi(`trail.${trail.id}.desc` as UiKey),
+          trail.cost
         );
         this.shopShellsEl.appendChild(btn);
       }
@@ -221,9 +234,23 @@ export class HudPanels {
         isMax ? 'MAX' : `${cost.toLocaleString()} ✨`,
         isMax || this.state.joy < cost,
         () => { if (buyResearch(this.state, spec.id as ResearchId)) this.onRefresh(); },
-        desc
+        desc,
+        isMax ? undefined : cost
       );
       this.researchListEl.appendChild(btn);
+    }
+  }
+
+  updateAffordability(): void {
+    const joy = this.state.joy;
+    const containers = [this.shopUpgradesEl, this.shopShellsEl, this.researchListEl];
+    for (const container of containers) {
+      if (!container) continue;
+      container.querySelectorAll<HTMLButtonElement>('button.shop-btn').forEach((btn) => {
+        if (!btn.dataset.cost) return;
+        const cost = Number(btn.dataset.cost);
+        btn.disabled = joy < cost;
+      });
     }
   }
 
