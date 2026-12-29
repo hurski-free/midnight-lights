@@ -32,16 +32,12 @@ export class MapInputHandler {
     const rect = this.canvasEl.getBoundingClientRect();
     const cw = Math.max(1, rect.width);
     const ch = Math.max(1, rect.height);
-    const targetAspect = 2.0;
-    const viewAspect = cw / ch;
-    const drawW = viewAspect > targetAspect ? ch * targetAspect : cw;
-    const drawH = viewAspect > targetAspect ? ch : cw / targetAspect;
-    const localX = e.clientX - rect.left - (cw - drawW) * 0.5;
-    const localY = e.clientY - rect.top - (ch - drawH) * 0.5;
-    const inside = localX >= 0 && localX <= drawW && localY >= 0 && localY <= drawH;
+    const localX = e.clientX - rect.left;
+    const localY = e.clientY - rect.top;
+    const inside = localX >= 0 && localX <= cw && localY >= 0 && localY <= ch;
     return {
-      mx: (localX / Math.max(1, drawW)) * this.canvasEl.width,
-      my: (localY / Math.max(1, drawH)) * this.canvasEl.height,
+      mx: (localX / cw) * this.canvasEl.width,
+      my: (localY / ch) * this.canvasEl.height,
       w: this.canvasEl.width,
       h: this.canvasEl.height,
       inside
@@ -50,9 +46,9 @@ export class MapInputHandler {
 
   private findClosestSettlement(mx: number, my: number, w: number, h: number, extraRadius = 0): Settlement | null {
     let best: Settlement | null = null;
-    let bestDist = 14 + extraRadius;
+    let bestDist = 18 + extraRadius;
     for (const s of this.state.settlements) {
-      const hitR = (s.tier === 'metropolis' ? 14 : s.tier === 'city' ? 11 : 9) + extraRadius;
+      const hitR = (s.tier === 'metropolis' ? 16 : s.tier === 'city' ? 13 : 11) + extraRadius;
       const d = Math.hypot(mx - s.xNorm * w, my - s.yNorm * h);
       if (d <= hitR && d < bestDist) {
         bestDist = d;
@@ -89,6 +85,19 @@ export class MapInputHandler {
         return;
       }
 
+      const { mx, my, w, h, inside } = this.getMousePos(e);
+      const hovered = inside ? this.findClosestSettlement(mx, my, w, h, 3) : null;
+      const nextHoverId = hovered ? hovered.id : null;
+      if (this.state.hoveredSettlementId !== nextHoverId) {
+        this.state.hoveredSettlementId = nextHoverId;
+      }
+      this.viewportEl.style.cursor = hovered ? 'pointer' : 'default';
+    });
+
+    this.viewportEl.addEventListener('pointerleave', () => {
+      if (this.state.hoveredSettlementId) {
+        this.state.hoveredSettlementId = null;
+      }
       this.viewportEl.style.cursor = 'default';
     });
 

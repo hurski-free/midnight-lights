@@ -21,6 +21,7 @@ import type { WorldState } from './types/world';
 import { GuideModal } from './ui/GuideModal';
 import { HudController } from './ui/HudController';
 import { LanguagePicker } from './ui/LanguagePicker';
+import { MapInputHandler } from './ui/MapInputHandler';
 import { MapShader } from './ui/MapShader';
 import { SoundControl } from './ui/SoundControl';
 
@@ -151,6 +152,14 @@ function resize(): void {
   mapShader.resize(Math.max(1, Math.floor(rect.width)), Math.max(1, Math.floor(rect.height)));
   scene3d.resize();
 }
+
+new MapInputHandler(mapViewportEl, mapGlCanvas, state, devEditor, {
+  onRefreshUI: () => {
+    mapShader.markOverlayDirty();
+    hud.refresh();
+  },
+  onEnterScene: () => switchView('scene3d')
+});
 
 window.addEventListener('resize', resize);
 backToMapBtn?.addEventListener('click', () => switchView('map'));

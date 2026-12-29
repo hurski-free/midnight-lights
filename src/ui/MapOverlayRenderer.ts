@@ -131,12 +131,25 @@ export class MapOverlayRenderer {
     ctx.fill();
 
     const isSel = s.id === state.selectedSettlementId;
+    const isHover = s.id === state.hoveredSettlementId;
     if (isSel) {
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(x, y, r + 5, 0, Math.PI * 2);
       ctx.stroke();
+    }
+
+    if (isHover) {
+      ctx.save();
+      ctx.strokeStyle = '#ffd000';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
+      ctx.lineDashOffset = -elapsed * 18;
+      ctx.beginPath();
+      ctx.arc(x, y, r + (isSel ? 9 : 6), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
     }
 
     const baseName = tCityName(s.id).replace(/\s*\(UTC[^)]*\)/, '');

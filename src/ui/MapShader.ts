@@ -18,6 +18,7 @@ export class MapShader {
   private lastOverlayHash = 0;
   private lastOverlayLang = '';
   private lastOverlaySelectedId: string | null = null;
+  private lastOverlayHoveredId: string | null = null;
   private overlayDirty = true;
 
   private uComposeResLoc: WebGLUniformLocation;
@@ -162,12 +163,15 @@ export class MapShader {
 
     const lang = tCityName('__lang__');
     const hash = this.computeOverlayHash(state);
-    const hasPulse = state.settlements.some((s) => s.districts.some((d) => d.autoMortars > 0));
+    const hasPulse =
+      Boolean(state.hoveredSettlementId) ||
+      state.settlements.some((s) => s.districts.some((d) => d.autoMortars > 0));
     const refreshInterval = hasPulse ? 0.04 : 0.25;
     const needsRedraw =
       this.overlayDirty ||
       lang !== this.lastOverlayLang ||
       state.selectedSettlementId !== this.lastOverlaySelectedId ||
+      (state.hoveredSettlementId ?? null) !== this.lastOverlayHoveredId ||
       hash !== this.lastOverlayHash ||
       elapsed - this.lastOverlayTime > refreshInterval;
 
@@ -175,6 +179,7 @@ export class MapShader {
       this.overlayDirty = false;
       this.lastOverlayLang = lang;
       this.lastOverlaySelectedId = state.selectedSettlementId;
+      this.lastOverlayHoveredId = state.hoveredSettlementId ?? null;
       this.lastOverlayHash = hash;
       this.lastOverlayTime = elapsed;
       this.overlay.render(state, elapsed);

@@ -110,6 +110,7 @@ export interface WorldState {
   settlements: Settlement[];
   selectedSettlementId: string | null;
   selectedDistrictId: string | null;
+  hoveredSettlementId?: string | null;
   activeView: 'map' | 'scene3d';
   clouds: CloudCell[];
 }
