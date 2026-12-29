@@ -8,45 +8,68 @@
     "target_fps": 60,
     "license": "CC0 1.0 Universal",
     "tech_stack": {
-      "bundler": "Vite",
+      "bundler": "Vite (with automatic GitHub Pages base path resolution & manual workflow_dispatch deploy)",
       "language": "TypeScript (strict mode)",
-      "rendering_3d": "Custom WebGL Engine (full-screen procedural sky dome with moving sun disc/glow, cirrus & cumulus clouds, 520-star 3D sphere, latitude-aware solar lighting, 8-shade window illumination, albedo-aware firework burst reflections, single-pass alpha-masked dynamic ground/spire shadows, 112x112 valley & hillside terrain mesh, terrain-conforming roads/plazas/buildings, orbit & sky-tilt camera, cached VBOs)",
-      "rendering_map": "Unified WebGL Map Renderer (FBO-baked planetary terrain/rivers/biomes + dynamic terminator shadow, up to 16 multi-lobed cloud fronts & cached UI overlay texture)",
-      "localization": "Modular 31-language UI dictionary system (src/i18n/locales/*.ts) + lazy-loaded JSON city/district toponym bundles by ID + dynamic prefix/district/phonetic transliteration fallback across all 31 scripts",
-      "audio": "Procedural Web Audio API (mortar launch thump & multi-layered explosions)"
+      "rendering_3d": "Custom WebGL Engine (full-screen procedural sky dome with moving sun disc/glow, cirrus & cumulus clouds, 520-star 3D sphere, latitude-aware solar lighting, 8-shade window illumination, albedo-aware firework burst reflections, single-pass alpha-masked dynamic ground/spire shadows, additive particle blending with hot white cores, 112x112 valley & hillside terrain mesh, terrain-conforming roads/plazas/buildings, orbit & sky-tilt camera, unified per-city cached VBOs)",
+      "rendering_map": "Unified WebGL Map Renderer (FBO-baked planetary terrain/rivers/biomes + dynamic terminator shadow, up to 16 multi-lobed cloud fronts, hover dashed ring & cached UI overlay texture)",
+      "localization": "Modular 31-language UI dictionary system (src/i18n/locales/*.ts) with localStorage persistence + lazy-loaded JSON city/district toponym bundles by ID + dynamic prefix/district/phonetic transliteration fallback across all 31 scripts + RTL support (ar, he)",
+      "audio": "Sample-based Web Audio API Engine (public/sounds/shots/shot_1..4.wav & explosions/exp_1..2.wav) with master DynamicsCompressor, speed-of-sound distance delay, air absorption low-pass filtering, stereo panning, hover volume slider & localStorage persistence",
+      "persistence": "Client-side localStorage auto-save (midnight-lights.save.v1) for Quanta of Joy, solar clock, mortars, district auto-mortar assignments, unlocked shells/trails, research levels, locale, audio settings, and one-time onboarding guide state"
     }
   },
   "core_gameplay_loop": {
-    "summary": "Player tours a full planet spanning 24 arcade time zones and multiple climate latitudes, launching 3D fireworks manually in towns and city districts to generate Quanta of Joy, unlocking new 3D shell types and buying extra mortars to station in Autonomous Mode while chasing the moving night shadow.",
+    "summary": "Player tours a full planet spanning 24 arcade time zones and multiple climate latitudes, launching 3D fireworks manually in towns and city districts to generate Quanta of Joy, unlocking new 3D shell types, rocket flight trails, Workshop upgrades, and Research Center technologies while stationing up to 4 auto-mortars per district (firing sequentially during the 23:00–00:00+ night window) or freezing time to admire the show.",
     "currency": {
       "name": "Quanta of Joy",
       "name_ru": "Кванты радости",
       "formula_factors": [
         "Active spectator count in current district/town (square-root population scaling)",
-        "Launch cadence and manual cooldown (1.6s manual reload per district; scheduled auto-mortar intervals)",
-        "Firework variety factor (unique shell types fired in recent launches vs district requirement)",
-        "Day/Night solar multiplier (1.0 during night 20:00–05:00, smoothly decreasing to 0.2 during daylight 08:00–17:00)"
+        "Launch cadence and manual cooldown (1.6s base reload per district, reducible to 0.6s via Quick Fuse; scheduled sequential auto-mortar intervals)",
+        "Firework variety factor (unique shell types across stationed auto-mortars and recent manual launches vs district requirement)",
+        "Day/Night solar multiplier (1.0 during night 20:00–05:00, smoothly decreasing to 0.2 during daylight 08:00–17:00)",
+        "City-wide full-district coverage bonus (base ×1.25 when all districts in a settlement are active simultaneously, boosted by Wide Horizon research)",
+        "Global Joy Resonance multiplier (+15% per level) and Emotional Afterglow gradual decay after shows end (+1 in-game hour per level, up to 5h)"
       ]
     },
     "progression": {
       "starting_state": {
         "mortars": 1,
+        "auto_mortar_window": "23:00–00:00 (60 arcade minutes)",
         "unlocked_shells": [
           "spherical_burst"
         ],
+        "unlocked_trails": [],
         "mode": "Manual launch only"
       },
-      "expansion": [
-        "Purchase additional mortars with Quanta of Joy (exponential price scaling).",
-        "Once a 2nd mortar is owned, assign extra mortars to towns or metropolis districts in Autonomous Mode.",
-        "Unlock new 3D firework patterns and color mixes to satisfy stricter variety demands in larger cities."
+      "workshop_upgrades": [
+        "Purchase additional mortars with Quanta of Joy (base 150, ×1.14 exponential scaling).",
+        "Extend night auto-mortar firing window by +1h steps (23:00–00:00 up to 23:00–03:00, 3 levels).",
+        "Quick Fuse upgrade: reduces manual launch cooldown by -0.2s per level (up to 5 levels, down to 0.6s).",
+        "Unlock 7 additional 3D firework shell types (5,000 Quanta each) and 3 rocket flight trails (25,000 Quanta each, randomly chosen per launch)."
+      ],
+      "research_center": [
+        {
+          "id": "joy_resonance",
+          "max_level": 10,
+          "effect": "+15% Quanta of Joy generation across all fireworks on the planet per level."
+        },
+        {
+          "id": "full_coverage_boost",
+          "max_level": 5,
+          "effect": "+10% additional city-wide bonus per level when fireworks are active in every district simultaneously."
+        },
+        {
+          "id": "emotion_afterglow",
+          "max_level": 5,
+          "effect": "Quanta of Joy continue trickling in with gradual linear decay for +1 in-game hour per level (up to 5h) after fireworks end."
+        }
       ]
     }
   },
   "world_map_and_environment": {
     "planet_map": {
       "geography": "Full 2:1 equirectangular world map across 24 UTC time zones (xNorm 0..1) and polar-to-equatorial latitudes (yNorm 0..1) with procedural continents, mountain ridges, rivers, lakes, deserts, steppes, forests, and polar ice caps.",
-      "navigation": "Single-click selects any settlement; double-click immediately enters the 3D city view (with top-bar local HH:MM clock), where multi-district metropolises provide an in-scene district switcher.",
+      "navigation": "Hovering highlights nearby settlements with a rotating dashed gold ring; single-click selects any settlement; double-click immediately enters the 3D city view (with top-bar local HH:MM clock), where multi-district metropolises provide an in-scene district switcher and 4 interactive mortar slot cards.",
       "settlements": [
         {
           "tier": "town",
@@ -75,7 +98,7 @@
       ]
     },
     "arcade_day_night_cycle": {
-      "time_progression": "Accelerated arcade clock (1 full 24h planetary cycle = 4 real minutes / 240 seconds) with live local HH:MM clock displayed in the 3D city top bar.",
+      "time_progression": "Accelerated arcade clock (1 full 24h planetary cycle = 4 real minutes / 240 seconds) with live local HH:MM clock and a Freeze Time toggle (pauses solar clock, weather drift, and joy accrual while keeping stationed auto-mortars firing visually).",
       "terminator_shadow": "Smooth semi-transparent night and twilight band rendered across all 24 time zones in WebGL, moving east-to-west.",
       "light_multiplier": {
         "night_20_to_05": 1.0,
@@ -107,72 +130,118 @@
       ],
       "solar_and_sky_lighting": "Latitude-adjusted sun trajectory (low equatorial arc near North/South poles, high zenith arc near equator) driving moving 3D sun disc & halo, cirrus/cumulus cloud illumination, 520-star night sky sphere, facade shading, dynamic ground/spire shadows, uniform daytime glass vs 8-shade night window lights, and horizon fog."
     },
+    "rocket_trails": [
+      {
+        "id": "color_stream",
+        "cost": 25000,
+        "description": "Dense ribbon of dual-color particles interpolated along the ascent trajectory with smooth fade-out."
+      },
+      {
+        "id": "sparkle_flash",
+        "cost": 25000,
+        "description": "High-velocity strobing white and colored sparks with rapid fade-out."
+      },
+      {
+        "id": "dna_helix",
+        "cost": 25000,
+        "description": "Spinning rocket nozzle firing twin opposing particle jets that weave a tight double DNA spiral."
+      }
+    ],
     "firework_catalog": [
       {
         "id": "spherical_burst",
         "name": "Сфера (Пион)",
         "cost": 0,
-        "particle_count": 160,
-        "description": "High-altitude Fibonacci-sphere particle distribution with glowing trails."
+        "particle_count": 520,
+        "description": "Dual-shell Fibonacci-sphere burst with vivid crimson, gold, blue, and violet stars."
       },
       {
         "id": "chrysanthemum",
         "name": "Хризантема",
-        "cost": 120,
-        "particle_count": 220,
-        "description": "Dense spherical burst with persistent long-burning sparkler tails."
+        "cost": 5000,
+        "particle_count": 720,
+        "description": "Dense high-velocity sphere with persistent glowing sparkler trails."
       },
       {
         "id": "saturn_ring",
         "name": "Кольцо Сатурна",
-        "cost": 300,
-        "particle_count": 240,
-        "description": "Central core burst encircled by an inclined high-velocity equatorial ring."
+        "cost": 5000,
+        "particle_count": 800,
+        "description": "Central core burst encircled by an inclined equatorial ring."
+      },
+      {
+        "id": "palm_tree",
+        "name": "Пальма",
+        "cost": 5000,
+        "particle_count": 840,
+        "description": "Two-stage fountain of 13–17 sub-branch comets arcing outward and leaving dense golden-amber ember trails."
+      },
+      {
+        "id": "comet_sphere",
+        "name": "Комета-сфера",
+        "cost": 5000,
+        "particle_count": 900,
+        "description": "Two-layer Fibonacci sphere of 76 sub-rockets in contrasting colors trailing smooth luminous ribbons."
+      },
+      {
+        "id": "ring_bouquet",
+        "name": "Каскадный букет",
+        "cost": 5000,
+        "particle_count": 1100,
+        "description": "Four sub-charges spread horizontally and detonate sequentially into full spherical bursts with cascading audio."
       },
       {
         "id": "weeping_willow",
         "name": "Плакучая ива",
-        "cost": 650,
-        "particle_count": 260,
+        "cost": 5000,
+        "particle_count": 880,
         "description": "High-drag golden charcoal embers that arc gracefully downward toward rooftops."
       },
       {
         "id": "strobe_finale",
         "name": "Строб-каскад",
-        "cost": 1400,
-        "particle_count": 300,
-        "description": "High-intensity multi-color burst with secondary strobe flashing particles."
+        "cost": 5000,
+        "particle_count": 1050,
+        "description": "Three-layer multi-color burst with high-frequency strobing stars and crackle cascades."
       }
     ]
   },
   "architecture": {
     "folder_structure": {
       "index.html": "App shell with inline critical dark-theme & .hidden styles to prevent unstyled first paint, plus blocking progress bar overlay (#city-gen-overlay).",
-      "src/main.ts": "App bootstrap, lazy post-render world & locale loader with progress bar, view switcher (World Map <-> 3D District View), 31-language switcher, dev city regeneration trigger, keyboard Space launch, master loop.",
-      "src/i18n/": "Modular localization system with 31 UI locale dictionaries (src/i18n/locales/*.ts), RTL support (ar, he), dynamic JSON city/district bundle loader (import.meta.glob), and runtime fallback translator.",
+      "public/favicon.svg": "Vector SVG icon featuring a night sky, city skyline silhouette, and multi-color firework burst.",
+      "public/sounds/": "WAV audio samples for mortar shots (shots/shot_1..4.wav) and explosions (explosions/exp_1..2.wav).",
+      "vite.config.ts": "Vite build config with automatic GitHub Actions repository base path detection.",
+      ".github/workflows/deploy.yml": "Manual workflow_dispatch GitHub Actions pipeline building and deploying dist/ to GitHub Pages.",
+      "src/main.ts": "App bootstrap, dynamic favicon injection, lazy post-render world/save/locale loader with progress bar, view switcher (World Map <-> 3D District View), 31-language switcher, SoundControl & GuideModal init, periodic & unload auto-save, keyboard Space launch, master loop.",
+      "src/i18n/": "Modular localization system with 31 UI locale dictionaries (src/i18n/locales/.ts), localStorage persistence, RTL support (ar, he), dynamic JSON city/district bundle loader (import.meta.glob), and runtime fallback translator.",
       "src/i18n/dynamicCityTranslator.ts": "Runtime fallback translator for city prefixes, district names, and cross-script phonetic transliteration when a locale JSON bundle is absent.",
-      "src/types/world.ts": "Interfaces for Settlement, District, DistrictArchitecture, CityStructureData (SavedRoad, SavedPlaza, SavedBuilding), CloudCell, WorldState.",
-      "src/types/fireworks.ts": "ShellId, ShellBlueprint, and SHELL_CATALOG definitions.",
+      "src/types/world.ts": "Interfaces for Settlement, District, DistrictArchitecture, CityStructureData (SavedRoad, SavedPlaza, SavedBuilding), CloudCell, ResearchId, WorldState.",
+      "src/types/fireworks.ts": "ShellId, RocketTrailId, ShellBlueprint, RocketTrailBlueprint, SHELL_CATALOG, and ROCKET_TRAIL_CATALOG definitions.",
       "src/data/settlements.json": "Language-agnostic array of planet settlements, districts, and pre-baked CityStructureData exported from the dev map editor.",
       "src/data/planetMap.ts": "Lazy loader for settlements.json, PLANET_TERRAIN constants, biome sampler, UTC and latitude helpers.",
-      "src/data/locales/cities.*.json": "Per-language localization bundles mapping settlement IDs and district IDs to localized names across 31 languages.",
-      "src/sim/WorldSim.ts": "Arcade solar clock, local hour and light multiplier, slow wind field, up to 16 multi-lobe cloud fronts, weather hazard checks.",
-      "src/sim/FireworkEconomy.ts": "World initialization (with 11 pre-seeded cloud fronts), Quanta of Joy generation, 1.6s manual launch cooldown, mortar purchases, auto-mortar scheduler, shell unlocks.",
-      "src/scene3d/FireworkScene.ts": "Custom WebGL 3D renderer with procedural sky dome pass, Starfield pass, static & cached city VBOs, async progress-tracked district loader, dynamic particle buffers, alpha-masked shadow pass, high-altitude rocket trajectories, orbit/sky-tilt camera.",
+      "src/data/locales/cities..json": "Per-language localization bundles mapping settlement IDs and district IDs to localized names across 31 languages.",
+      "src/sim/WorldSim.ts": "Arcade solar clock (with freeze support), local hour and light multiplier, slow wind field, up to 16 multi-lobe cloud fronts, weather hazard checks, auto-mortar window formatting.",
+      "src/sim/FireworkEconomy.ts": "World initialization, Quanta of Joy generation, Research Center & Workshop upgrades, Quick Fuse cooldowns, sequential auto-mortar scheduler (up to 4 per district with 16% quick follow-up chance), Emotional Afterglow decay, shell & trail unlocks.",
+      "src/sim/SaveManager.ts": "localStorage persistence (saveWorldProgress, applySavedProgress, resetWorldProgress) with schema validation and clamping.",
+      "src/scene3d/FireworkScene.ts": "Custom WebGL 3D renderer with procedural sky dome pass, Starfield pass, unified per-city cached VBOs, async progress-tracked district loader, dynamic particle buffers with additive blending, alpha-masked shadow pass, wide-angle rocket trajectories, camera distance/pan metrics, orbit/sky-tilt camera.",
       "src/scene3d/Starfield.ts": "3D hemispherical starfield renderer (520 twinkling stars including 65 bright navigation stars) dimmed by daylight and cloud cover.",
       "src/scene3d/CityBuilder.ts": "Smart procedural city orchestrator building either from saved CityStructureData or generating fresh settlements on terrain-sampled surfaces.",
       "src/scene3d/cityContext.ts": "Spatial placement context with winding coastline generator, barycentric terrain height conformance for roads/plazas/buildings, OBB collision checks, and CityStructureData serialization/deserialization.",
       "src/scene3d/cityLayouts.ts": "Settlement layout generator implementing 3 town archetypes, 4 city/metropolis street archetypes, organic suburban lobes, and radial height zoning.",
       "src/scene3d/biomePrimitives.ts": "112x112 valley & regional hillside terrain mesh, barycentric surface height sampler, directional mountain ridges, and biome-accurate trees/dunes.",
       "src/scene3d/buildingPrimitives.ts": "3D mesh builders for slope-footed buildings, 30-color facades, pitched roofs, 12-sided round towers, stepped crowns, spires, 8-shade window lights, terraced plazas, and terrain-following roads.",
-      "src/scene3d/sceneShaders.ts": "GLSL shaders for world geometry (sun lighting, cloud-attenuated shadows, daytime glass vs 8-shade night windows, burst glow, horizon fog) and procedural sky dome (sun disc/halo, cirrus/cumulus clouds).",
-      "src/scene3d/ParticleSystem3D.ts": "Pre-allocated Float32Array particle pool (3600 particles) with drag, gravity, and strobe physics.",
+      "src/scene3d/sceneShaders.ts": "GLSL shaders for world geometry (sun lighting, cloud-attenuated shadows, daytime glass vs 8-shade night windows, burst glow, horizon fog, additive particle core/glow) and procedural sky dome (sun disc/halo, cirrus/cumulus clouds).",
+      "src/scene3d/ParticleSystem3D.ts": "Pre-allocated Swap & Pop Float32Array particle pool (120,000 particles) with 4 non-linear fade curves, color cooling, and two-stage SubBranch physics for multi-stage shells.",
       "src/ui/MapShader.ts": "Two-pass WebGL world map renderer (FBO terrain bake + real-time terminator, 16 cloud fronts, and 2:1 HUD overlay texture).",
-      "src/ui/MapOverlayRenderer.ts": "2D Canvas overlay renderer for timezone grid, storm/blizzard icons, and ID-localized settlement markers.",
-      "src/ui/MapInputHandler.ts": "2:1 aspect-corrected mouse projection, settlement selection, dev drag-to-move, and direct double-click 3D city entry.",
-      "src/ui/HudController.ts": "DOM HUD controller for top stats, live 3D-scene local clock, selected settlement panel, dev regenerate button, and cooldown timer.",
-      "src/ui/HudPanels.ts": "DOM renderer for Pyrotechnic Workshop (mortar & shell shop) and bottom 3D-scene control bar with district switcher.",
-      "src/audio/AudioSynth.ts": "Procedural Web Audio synthesizer for rocket launches and multi-layered firework explosions.",
+      "src/ui/MapOverlayRenderer.ts": "2D Canvas overlay renderer for timezone grid, storm/blizzard icons, prime-night green glow, hover dashed ring, and ID-localized settlement markers.",
+      "src/ui/MapInputHandler.ts": "Canvas-aligned mouse projection, hover detection, settlement selection, dev drag-to-move, and direct double-click 3D city entry.",
+      "src/ui/HudController.ts": "DOM HUD controller for top stats, Freeze Time & Reset Progress buttons with confirmation modal, live 3D-scene local clock, selected settlement panel, and auto-mortar shell picker.",
+      "src/ui/HudPanels.ts": "DOM renderer for independently scrollable Pyrotechnic Workshop and Research Center with real-time affordability updates, plus bottom 3D-scene bar with manual mortar card, 4 interactive auto-mortar slot cards, and district switcher.",
+      "src/ui/LanguagePicker.ts": "Searchable 31-language dropdown selector with viewport boundary clamping and RTL support.",
+      "src/ui/SoundControl.ts": "Mute/unmute toggle button with hover/focus volume slider popover and localStorage persistence.",
+      "src/ui/GuideModal.ts": "First-visit onboarding guide modal (saved in localStorage) with a persistent header button (❓) for reopening.",
+      "src/audio/AudioSynth.ts": "Web Audio sample player with gesture preloading, DynamicsCompressor, speed-of-sound distance delay, air-absorption lowpass filter, stereo panning, and stopAll() cleanup on map return.",
       "src/dev/MapEditor.ts": "Dev-only (import.meta.env.DEV) map editor coordinator for placing, dragging, bulk-generating 40–60 full 3D settlements, regenerating seeds, and throttled batch export of settlements.json + all 31 locale bundles.",
       "src/dev/bulkWorldGenerator.ts": "Dev-only planetary land sampler and progress-tracked generator creating 44–58 spaced settlements across continents.",
       "src/dev/editorGenerator.ts": "Dev-only random parameter and multi-district settlement generator preserving auto-detected climate and biome.",
