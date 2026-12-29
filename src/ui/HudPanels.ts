@@ -377,56 +377,108 @@ export class HudPanels {
 
       meta.append(num, shellLabel);
       manualCard.append(icon, meta);
-      manualCard.onclick = () => this.openManualShellDialog();
+      manualCard.onclick = (e) => {
+        e.stopPropagation();
+        this.openShellPopover(manualCard, 'up', this.state.selectedShell, (shellId) => {
+          this.state.selectedShell = shellId;
+          this.onRefresh();
+        });
+      };
       this.shellSelectorEl.appendChild(manualCard);
     }
   }
 
-  private openManualShellDialog(): void {
-    const backdrop = document.createElement('div');
-    backdrop.className = 'dev-modal-backdrop';
+  private closeActiveShellPopover(): HTMLElement | null {
+    const existing = document.querySelector<HTMLElement>('.shell-popover');
+    if (existing) existing.remove();
+    return existing;
+  }
 
-    const card = document.createElement('div');
-    card.className = 'dev-modal-card';
-    card.style.maxWidth = '380px';
+  private openShellPopover(
+    anchorEl: HTMLElement,
+    placement: 'side' | 'up',
+    activeShell: ShellId | null,
+    onSelect: (shellId: ShellId) => void
+  ): void {
+    const prev = this.closeActiveShellPopover();
+    if (prev && prev.dataset.anchorId === anchorEl.dataset.popoverAnchorId) {
+      return;
+    }
 
-    const head = document.createElement('div');
-    head.className = 'dev-modal-head';
+    const anchorId = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    anchorEl.dataset.popoverAnchorId = anchorId;
 
-    const title = document.createElement('h3');
-    title.style.color = '#ffd000';
-    title.style.fontSize = '1rem';
-    title.textContent = `🧨 #1 — ${tUi(`shell.${this.state.selectedShell}` as UiKey)}`;
-
-    const closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.textContent = '✕';
-    closeBtn.onclick = () => backdrop.remove();
-
-    head.append(title, closeBtn);
+    const popover = document.createElement('div');
+    popover.className = `shell-popover shell-popover-${placement}`;
+    popover.dataset.anchorId = anchorId;
 
     const list = document.createElement('div');
-    list.className = 'district-list';
+    list.className = 'shell-popover-list';
+
     for (const shellId of this.state.unlockedShells) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `shell-choice-btn${shellId === this.state.selectedShell ? ' active' : ''}`;
-      btn.append(createShellSvgIcon(shellId as ShellId, 20), document.createTextNode(tUi(`shell.${shellId}` as UiKey)));
-      btn.onclick = () => {
-        this.state.selectedShell = shellId as ShellId;
-        backdrop.remove();
-        this.onRefresh();
+      btn.className = `shell-choice-btn${shellId === activeShell ? ' active' : ''}`;
+      btn.append(createShellSvgIcon(shellId as ShellId, 18), document.createTextNode(tUi(`shell.${shellId}` as UiKey)));
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        cleanup();
+        onSelect(shellId as ShellId);
       };
       list.appendChild(btn);
     }
 
-    backdrop.onclick = (e) => {
-      if (e.target === backdrop) backdrop.remove();
+    popover.appendChild(list);
+    document.body.appendChild(popover);
+
+    const anchorRect = anchorEl.getBoundingClientRect();
+    const popRect = popover.getBoundingClientRect();
+    const margin = 8;
+
+    if (placement === 'up') {
+      const left = Math.max(
+        margin,
+        Math.min(window.innerWidth - popRect.width - margin, anchorRect.left)
+      );
+      const top = Math.max(margin, anchorRect.top - popRect.height - 8);
+      popover.style.left = `${Math.round(left)}px`;
+      popover.style.top = `${Math.round(top)}px`;
+    } else {
+      const baseLeft = anchorRect.right + 6;
+      const left = Math.min(window.innerWidth - popRect.width - margin, baseLeft);
+      const top = Math.max(
+        margin,
+        Math.min(window.innerHeight - popRect.height - margin, anchorRect.top - 4)
+      );
+      popover.style.left = `${Math.round(left)}px`;
+      popover.style.top = `${Math.round(top)}px`;
+    }
+
+    const onOutsideClick = (e: MouseEvent) => {
+      if (!popover.contains(e.target as Node) && !anchorEl.contains(e.target as Node)) {
+        cleanup();
+      }
     };
 
-    card.append(head, list);
-    backdrop.appendChild(card);
-    document.body.appendChild(backdrop);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        cleanup();
+      }
+    };
+
+    const cleanup = () => {
+      popover.remove();
+      delete anchorEl.dataset.popoverAnchorId;
+      document.removeEventListener('click', onOutsideClick, true);
+      window.removeEventListener('keydown', onKeyDown, true);
+    };
+
+    popover.onclick = (e) => e.stopPropagation();
+    window.setTimeout(() => {
+      document.addEventListener('click', onOutsideClick, true);
+      window.addEventListener('keydown', onKeyDown, true);
+    }, 0);
   }
 
   renderDistrictList(container: HTMLElement, s: Settlement, activeDistrict: District | undefined): void {
@@ -476,7 +528,16 @@ export class HudPanels {
           slotBtn.title = `#${i + 1}: ${tUi(`shell.${shellId}` as UiKey)}`;
           slotBtn.onclick = (e) => {
             e.stopPropagation();
-            this.openMortarSlotDialog(s, dist, i);
+            this.openShellPopover(
+              slotBtn,
+              'side',
+              shellId,
+              (chosenShell) => {
+                if (setAutoMortarShell(this.state, s.id, dist.id, i, chosenShell)) {
+                  this.onRefresh();
+                }
+              }
+            );
           };
         } else {
           const canPlace = this.state.totalMortars >= 2 && freeCount > 0;
@@ -486,72 +547,24 @@ export class HudPanels {
           if (canPlace) {
             slotBtn.onclick = (e) => {
               e.stopPropagation();
-              this.openMortarSlotDialog(s, dist, null);
+              this.openShellPopover(
+                slotBtn,
+                'side',
+                null,
+                (chosenShell) => {
+                  if (assignAutoMortar(this.state, s.id, dist.id, chosenShell)) {
+                    this.onRefresh();
+                  }
+                }
+              );
             };
           }
         }
-
         slotsWrap.appendChild(slotBtn);
       }
-
       row.append(infoEl, slotsWrap);
       container.appendChild(row);
     }
-  }
-
-  private openMortarSlotDialog(s: Settlement, d: District, slotIndex: number | null): void {
-    const backdrop = document.createElement('div');
-    backdrop.className = 'dev-modal-backdrop';
-
-    const card = document.createElement('div');
-    card.className = 'dev-modal-card';
-    card.style.maxWidth = '380px';
-
-    const head = document.createElement('div');
-    head.className = 'dev-modal-head';
-
-    const title = document.createElement('h3');
-    title.style.color = '#ffd000';
-    title.style.fontSize = '1rem';
-    const slotNum = slotIndex !== null ? slotIndex + 1 : d.autoMortars + 1;
-    title.textContent = `${tDistrictName(d.id)} • #${slotNum}`;
-
-    const closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.textContent = '✕';
-    closeBtn.onclick = () => backdrop.remove();
-
-    head.append(title, closeBtn);
-
-    const list = document.createElement('div');
-    list.className = 'district-list';
-    const currentShell = slotIndex !== null ? d.autoMortarShells[slotIndex] : null;
-
-    for (const shellId of this.state.unlockedShells) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `shell-choice-btn${shellId === currentShell ? ' active' : ''}`;
-      btn.append(createShellSvgIcon(shellId as ShellId, 20), document.createTextNode(tUi(`shell.${shellId}` as UiKey)));
-      btn.onclick = () => {
-        const ok =
-          slotIndex !== null
-            ? setAutoMortarShell(this.state, s.id, d.id, slotIndex, shellId as ShellId)
-            : assignAutoMortar(this.state, s.id, d.id, shellId as ShellId);
-        if (ok) {
-          backdrop.remove();
-          this.onRefresh();
-        }
-      };
-      list.appendChild(btn);
-    }
-
-    backdrop.onclick = (e) => {
-      if (e.target === backdrop) backdrop.remove();
-    };
-
-    card.append(head, list);
-    backdrop.appendChild(card);
-    document.body.appendChild(backdrop);
   }
 
   private renderDistrictSwitcher(s: Settlement, d: District): void {

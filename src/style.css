@@ -27,7 +27,8 @@
   background: rgba(120, 168, 255, 0.65);
 }
 
-body, html {
+body,
+html {
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -666,7 +667,8 @@ body, html {
   line-height: 1.35;
 }
 
-.district-list, .panel-actions {
+.district-list,
+.panel-actions {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -773,7 +775,7 @@ body, html {
   background: #1f3c70;
 }
 
-.shop-section > h3 {
+.shop-section>h3 {
   display: none;
 }
 
@@ -887,8 +889,47 @@ body, html {
 .shell-choice-btn {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 0.81rem;
   text-align: start;
+}
+
+.shell-popover {
+  position: fixed;
+  z-index: 65;
+  width: 224px;
+  max-width: calc(100vw - 16px);
+  background: rgba(8, 16, 32, 0.97);
+  border: 1px solid rgba(255, 208, 0, 0.45);
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+  pointer-events: auto;
+  animation: shellPopoverIn 0.12s ease-out;
+}
+
+@keyframes shellPopoverIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.shell-popover-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 2px;
 }
 
 .shop-btn-desc {

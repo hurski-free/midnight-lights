@@ -242,7 +242,7 @@ window.addEventListener('keydown', unlockAudioOnFirstGesture, { passive: true })
 
 window.addEventListener('keydown', (e) => {
   if (e.code === 'Escape' && !e.repeat) {
-    if (document.querySelector('.dev-modal-backdrop:not(.hidden)')) return;
+    if (document.querySelector('.dev-modal-backdrop:not(.hidden), .shell-popover')) return;
     if (state.activeView === 'scene3d') {
       e.preventDefault();
       switchView('map');
