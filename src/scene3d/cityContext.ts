@@ -344,8 +344,13 @@ export class CityContext {
   }
 
   buildFromStructure(data: CityStructureData, seed: number): void {
+    this.roads = [];
+    this.plazas = [];
+    this.buildings = [];
     if (data.waterMinZ !== undefined) this.buildCoastline(data.waterMinZ, seed);
     for (const p of data.plazas) {
+      const ringR = Math.max(p.rx, p.rz) + 2.65;
+      this.plazas.push({ cx: p.cx, cz: p.cz, rx: p.rx, rz: p.rz, shape: p.shape, ringR });
       const groundY = Math.max(
         this.getGroundY(p.cx, p.cz),
         this.getGroundY(p.cx - p.rx, p.cz - p.rz),
@@ -354,6 +359,7 @@ export class CityContext {
       pushPlaza(this.pushTri, p.cx, p.cz, p.rx, p.rz, p.shape, groundY);
     }
     for (const r of data.roads) {
+      this.roads.push({ x1: r.x1, z1: r.z1, x2: r.x2, z2: r.z2, halfW: r.halfW });
       const dist = Math.hypot(r.x2 - r.x1, r.z2 - r.z1) || 1;
       const nx = (-(r.z2 - r.z1) / dist) * r.halfW;
       const nz = ((r.x2 - r.x1) / dist) * r.halfW;
@@ -365,7 +371,23 @@ export class CityContext {
         pushRoad(this.pushTri, sx1, sz1, sx2, sz2, r.halfW, this.sampleRoadPointY(sx1, sz1, nx, nz), this.sampleRoadPointY(sx2, sz2, nx, nz));
       }
     }
-    for (const b of data.buildings) this.placeBuildingMesh(b.seed, b.cx, b.cz, b.wx, b.wz, b.h, b.yaw);
+    for (const b of data.buildings) {
+      const cos = Math.cos(b.yaw);
+      const sin = Math.sin(b.yaw);
+      this.buildings.push({
+        cx: b.cx,
+        cz: b.cz,
+        wx: b.wx,
+        wz: b.wz,
+        cos,
+        sin,
+        boundR: Math.hypot(b.wx, b.wz),
+        seed: b.seed,
+        h: b.h,
+        yaw: b.yaw
+      });
+      this.placeBuildingMesh(b.seed, b.cx, b.cz, b.wx, b.wz, b.h, b.yaw);
+    }
     this.launchPads = data.launchPads.map((lp) => ({ ...lp }));
   }
 

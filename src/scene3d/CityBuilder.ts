@@ -3,6 +3,7 @@ import type { DistrictArchitecture } from '../types/world';
 import { buildBiomeSurroundings, sampleMeshSurfaceY } from './biomePrimitives';
 import { buildLaunchPad, type TriFn } from './buildingPrimitives';
 import { CityContext } from './cityContext';
+import { populateCityGreenery } from './cityGreenery';
 import { buildSmartSettlement } from './cityLayouts';
 
 export interface CityMeshData {
@@ -68,6 +69,7 @@ export function buildDistrictMesh(arch: DistrictArchitecture, sample: BiomeSampl
     buildSmartSettlement(ctx, arch.seed, tier, pop, sample.nearWater, targets);
     arch.structure = ctx.exportStructure();
   }
+  populateCityGreenery(ctx, arch.seed, sample);
   for (const lp of ctx.launchPads) buildLaunchPad(pushTri, lp.x, lp.y, lp.z);
 
   const solidCount = pos.length / 3;
