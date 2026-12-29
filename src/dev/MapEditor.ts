@@ -1,7 +1,8 @@
 import { getLatitudeFromY, sampleBiomeAt, type SettlementSeed } from '../data/planetMap';
-import { tCityName, tDistrictName } from '../i18n';
-import type { District, WorldState } from '../types/world';
-import { buildRandomSettlement, formatUtcBadge, type LocaleStore } from './editorGenerator';
+import { SUPPORTED_LANGUAGES, tCityName, tDistrictName } from '../i18n';
+import type { District, Settlement, WorldState } from '../types/world';
+import { generateBulkWorld } from './bulkWorldGenerator';
+import { buildRandomSettlement, formatUtcBadge, getLayoutForTier, type LocaleStore } from './editorGenerator';
 import { renderEditorModal } from './editorModal';
 
 export class MapEditor {
@@ -10,17 +11,28 @@ export class MapEditor {
   private localeMap: LocaleStore = {};
   private modalEl: HTMLElement;
   private toggleBtn: HTMLButtonElement;
+  private addJoyBtn: HTMLButtonElement;
+  private bulkGenBtn: HTMLButtonElement;
   private exportBtn: HTMLButtonElement;
+  private isBulkRunning = false;
 
-  constructor(private state: WorldState, private onSyncWorld: () => void) {
-    this.seeds = state.settlements.map((s) => ({
-      id: s.id, name: s.name, xNorm: s.xNorm, yNorm: s.yNorm, latitude: s.latitude, tier: s.tier,
-      districts: s.districts.map((d) => ({
-        id: d.id, name: d.name, population: d.population, varietyRequired: d.varietyRequired,
-        optimalIntervalSec: d.optimalIntervalSec, seed: d.architecture.seed, layout: d.architecture.layout,
-        launchPos: { ...d.architecture.launchPos }, maxHeight: d.architecture.maxHeight, density: d.architecture.density
-      }))
-    }));
+  constructor(
+    private state: WorldState,
+    private onSyncWorld: () => void,
+    private onPrebuildSettlement?: (settlement: Settlement) => void
+  ) {
+    this.seeds = state.settlements.map((s) => {
+      const existingStruct = s.districts.at(0)?.architecture.structure;
+      return {
+        id: s.id, xNorm: s.xNorm, yNorm: s.yNorm, latitude: s.latitude, tier: s.tier,
+        ...(existingStruct ? { structure: existingStruct } : {}),
+        districts: s.districts.map((d) => ({
+          id: d.id, population: d.population, varietyRequired: d.varietyRequired,
+          optimalIntervalSec: d.optimalIntervalSec, seed: d.architecture.seed, layout: d.architecture.layout,
+          launchPos: { ...d.architecture.launchPos }, maxHeight: d.architecture.maxHeight, density: d.architecture.density
+        }))
+      };
+    });
 
     const hudTarget = document.querySelector('.hud-right') || document.querySelector('.hud-top') || document.getElementById('app-shell') || document.body;
 
@@ -33,20 +45,108 @@ export class MapEditor {
       this.enabled = !this.enabled;
       this.toggleBtn.textContent = this.enabled ? '🛠 DEV-РЕДАКТОР: ВКЛ' : '🛠 DEV-РЕДАКТОР: ВЫКЛ';
       this.toggleBtn.classList.toggle('active', this.enabled);
+      this.addJoyBtn.classList.toggle('hidden', !this.enabled);
+      this.bulkGenBtn.classList.toggle('hidden', !this.enabled);
       this.exportBtn.classList.toggle('hidden', !this.enabled);
       this.onSyncWorld();
     };
+
+    this.addJoyBtn = document.createElement('button');
+    this.addJoyBtn.className = 'btn-secondary hidden';
+    this.addJoyBtn.style.pointerEvents = 'auto';
+    this.addJoyBtn.textContent = '✨ +1 000 000';
+    this.addJoyBtn.onclick = () => {
+      this.state.joy += 1000000;
+      this.onSyncWorld();
+    };
+
+    this.bulkGenBtn = document.createElement('button');
+    this.bulkGenBtn.className = 'btn-secondary hidden';
+    this.bulkGenBtn.style.pointerEvents = 'auto';
+    this.bulkGenBtn.textContent = '🌍 ГЕНЕРАЦИЯ КАРТЫ (40–60)';
+    this.bulkGenBtn.onclick = () => void this.runBulkGeneration();
 
     this.exportBtn = document.createElement('button');
     this.exportBtn.className = 'btn-fire hidden';
     this.exportBtn.style.pointerEvents = 'auto';
     this.exportBtn.textContent = '📥 ЭКСПОРТ JSON';
-    this.exportBtn.onclick = () => this.exportJson();
+    this.exportBtn.onclick = () => void this.exportJson();
 
-    hudTarget.append(this.toggleBtn, this.exportBtn);
+    hudTarget.append(this.toggleBtn, this.addJoyBtn, this.bulkGenBtn, this.exportBtn);
     this.modalEl = document.createElement('div');
     this.modalEl.className = 'dev-modal-backdrop hidden';
     document.body.appendChild(this.modalEl);
+  }
+
+  syncFromState(): void {
+    this.seeds = this.state.settlements.map((s) => {
+      const existingStruct = s.districts.at(0)?.architecture.structure;
+      return {
+        id: s.id, xNorm: s.xNorm, yNorm: s.yNorm, latitude: s.latitude, tier: s.tier,
+        ...(existingStruct ? { structure: existingStruct } : {}),
+        districts: s.districts.map((d) => ({
+          id: d.id, population: d.population, varietyRequired: d.varietyRequired,
+          optimalIntervalSec: d.optimalIntervalSec, seed: d.architecture.seed, layout: d.architecture.layout,
+          launchPos: { ...d.architecture.launchPos }, maxHeight: d.architecture.maxHeight, density: d.architecture.density
+        }))
+      };
+    });
+  }
+
+  private async runBulkGeneration(): Promise<void> {
+    if (this.isBulkRunning) return;
+    this.isBulkRunning = true;
+    this.bulkGenBtn.disabled = true;
+    const overlay = document.getElementById('city-gen-overlay');
+    const bar = document.getElementById('city-gen-bar');
+    const step = document.getElementById('city-gen-step');
+    const title = overlay?.querySelector('.gen-title');
+    if (title) title.textContent = '🌍 Генерация городов на планете...';
+    if (bar) bar.style.width = '2%';
+    if (step) step.textContent = 'Поиск пригодной суши...';
+    overlay?.classList.remove('hidden');
+
+    const waitFrame = () => new Promise<void>((r) => requestAnimationFrame(() => setTimeout(r, 12)));
+    try {
+      const created = await generateBulkWorld(this.localeMap, (done, total, cityName) => {
+        const pct = Math.min(45, Math.round((done / Math.max(1, total)) * 45));
+        if (bar) bar.style.width = `${pct}%`;
+        if (step) step.textContent = `Размещение на карте: ${done} / ${total} (${cityName})`;
+      });
+      this.seeds = created;
+      this.applySeedsToWorld();
+
+      const totalCount = this.state.settlements.length;
+      for (let i = 0; i < totalCount; i++) {
+        const worldS = this.state.settlements[i];
+        const pct = 45 + Math.round(((i + 1) / Math.max(1, totalCount)) * 55);
+        if (bar) bar.style.width = `${pct}%`;
+        if (step) step.textContent = `Построение 3D-города: ${i + 1} / ${totalCount} (${tCityName(worldS.id)})`;
+        await waitFrame();
+        if (this.onPrebuildSettlement) {
+          this.onPrebuildSettlement(worldS);
+        }
+        const seedItem = this.seeds.find((item) => item.id === worldS.id);
+        const builtStruct = worldS.districts.at(0)?.architecture.structure;
+        if (seedItem) {
+          if (builtStruct) {
+            seedItem.structure = builtStruct;
+            for (const wd of worldS.districts) wd.architecture.structure = builtStruct;
+          }
+          worldS.districts.forEach((wd, dIdx) => {
+            if (seedItem.districts[dIdx]) {
+              seedItem.districts[dIdx].launchPos = { ...wd.architecture.launchPos };
+            }
+          });
+        }
+      }
+      this.onSyncWorld();
+    } finally {
+      if (title) title.textContent = '🏗️ Генерация города...';
+      overlay?.classList.add('hidden');
+      this.bulkGenBtn.disabled = false;
+      this.isBulkRunning = false;
+    }
   }
 
   handleMapClick(xNorm: number, yNorm: number): boolean {
@@ -90,30 +190,43 @@ export class MapEditor {
       seed.xNorm = cx;
       seed.yNorm = cy;
       seed.latitude = getLatitudeFromY(cy);
+      delete seed.structure;
     }
     const worldS = this.state.settlements.find((s) => s.id === settlementId);
     if (worldS) {
       worldS.xNorm = cx;
       worldS.yNorm = cy;
       worldS.latitude = getLatitudeFromY(cy);
+      for (const d of worldS.districts) delete d.architecture.structure;
     }
     this.onSyncWorld();
+  }
+
+  syncSettlementStructure(settlementId: string): void {
+    const worldS = this.state.settlements.find((s) => s.id === settlementId);
+    const seedItem = this.seeds.find((s) => s.id === settlementId);
+    const builtStruct = worldS?.districts.at(0)?.architecture.structure;
+    if (!worldS || !seedItem || !builtStruct) return;
+    seedItem.structure = builtStruct;
+    for (const wd of worldS.districts) wd.architecture.structure = builtStruct;
+    worldS.districts.forEach((wd, idx) => {
+      if (seedItem.districts[idx]) seedItem.districts[idx].launchPos = { ...wd.architecture.launchPos };
+    });
   }
 
   regenerateCityBuildings(settlementId: string): number | null {
     const newSeed = Math.floor(10 + Math.random() * 9900);
     const seedItem = this.seeds.find((s) => s.id === settlementId);
     if (seedItem) {
-      for (const d of seedItem.districts) {
-        d.seed = newSeed;
-      }
+      delete seedItem.structure;
+      for (const d of seedItem.districts) d.seed = newSeed;
     }
     const worldS = this.state.settlements.find((s) => s.id === settlementId);
     if (!worldS) return null;
     const totalPop = worldS.districts.reduce((acc, item) => acc + item.population, 0);
-    const layoutForTier =
-      worldS.tier === 'town' ? 'village' : worldS.tier === 'city' ? 'grid_city' : 'radial_metropolis';
+    const layoutForTier = getLayoutForTier(worldS.tier);
     for (const d of worldS.districts) {
+      delete d.architecture.structure;
       d.architecture.seed = newSeed;
       d.architecture.tier = worldS.tier;
       d.architecture.layout = layoutForTier;
@@ -128,12 +241,12 @@ export class MapEditor {
       const sharedPositions = s.districts.map((item) => ({ ...item.launchPos }));
       const totalPop = s.districts.reduce((acc, item) => acc + item.population, 0);
       return {
-        id: s.id, name: s.name, xNorm: s.xNorm, yNorm: s.yNorm, latitude: s.latitude, tier: s.tier,
+        id: s.id, xNorm: s.xNorm, yNorm: s.yNorm, latitude: s.latitude, tier: s.tier,
         weather: 'clear', cloudDensity: 0,
         districts: s.districts.map((d, idx): District => ({
-          id: d.id, name: d.name, population: d.population, varietyRequired: d.varietyRequired,
-          optimalIntervalSec: d.optimalIntervalSec, autoMortars: 0, autoTimer: 0, lastLaunchTime: -999,
-          recentIntervals: new Array(), usedShells: new Array(), varietyDebuff: 0, currentJoyRate: 0,
+          id: d.id, population: d.population, varietyRequired: d.varietyRequired,
+          optimalIntervalSec: d.optimalIntervalSec, autoMortars: 0, autoMortarShells: new Array(), autoTimer: 0, autoCursor: 0, manualHype: 0, afterglowPeakRate: 0, afterglowHoursLeft: 0, lastLaunchTime: -999,
+          recentIntervals: new Array(), usedShells: new Array(), currentJoyRate: 0,
           architecture: {
             cityId: s.id,
             seed: d.seed,
@@ -142,6 +255,7 @@ export class MapEditor {
             population: totalPop,
             launchPos: sharedPositions[idx],
             allLaunchPositions: sharedPositions,
+            ...(s.structure ? { structure: s.structure } : {}),
             maxHeight: d.maxHeight,
             density: d.density
           }
@@ -156,30 +270,47 @@ export class MapEditor {
     this.onSyncWorld();
   }
 
-  private exportJson(): void {
-    const enBundle = { settlements: {} as Record<string, string>, districts: {} as Record<string, string> };
-    const ruBundle = { settlements: {} as Record<string, string>, districts: {} as Record<string, string> };
+  private async exportJson(): Promise<void> {
+    const bundles: Record<string, { settlements: Record<string, string>; districts: Record<string, string> }> = {};
+    for (const lang of SUPPORTED_LANGUAGES) {
+      bundles[lang.code] = { settlements: {}, districts: {} };
+    }
     for (const s of this.seeds) {
       const entry = this.localeMap[s.id];
-      enBundle.settlements[s.id] = entry?.city.en || tCityName(s.id, s.name);
-      ruBundle.settlements[s.id] = entry?.city.ru || tCityName(s.id, s.name);
-      for (const d of s.districts) {
-        enBundle.districts[d.id] = entry?.districts[d.id]?.en || tDistrictName(d.id, d.name);
-        ruBundle.districts[d.id] = entry?.districts[d.id]?.ru || tDistrictName(d.id, d.name);
+      for (const lang of SUPPORTED_LANGUAGES) {
+        const code = lang.code;
+        bundles[code].settlements[s.id] = entry?.city[code] || tCityName(s.id);
+        for (const d of s.districts) {
+          bundles[code].districts[d.id] = entry?.districts[d.id]?.[code] || tDistrictName(d.id);
+        }
       }
     }
     const settlementsJson = JSON.stringify(this.seeds, null, 2);
     navigator.clipboard?.writeText(settlementsJson).catch(() => {});
-    for (const [fn, data] of new Array(
-      new Array('settlements.json', settlementsJson),
-      new Array('cities.en.json', JSON.stringify(enBundle, null, 2)),
-      new Array('cities.ru.json', JSON.stringify(ruBundle, null, 2))
-    )) {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
-      a.download = fn;
-      a.click();
-      URL.revokeObjectURL(a.href);
+    const files: string[][] = new Array(new Array('settlements.json', settlementsJson));
+    for (const lang of SUPPORTED_LANGUAGES) {
+      files.push(new Array(`cities.${lang.code}.json`, JSON.stringify(bundles[lang.code], null, 2)));
+    }
+
+    this.exportBtn.disabled = true;
+    const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const [fn, data] = files[i];
+        this.exportBtn.textContent = `📥 ЭКСПОРТ (${i + 1}/${files.length})...`;
+        const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fn;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+        await sleep(i % 5 === 4 ? 320 : 90);
+      }
+    } finally {
+      this.exportBtn.disabled = false;
+      this.exportBtn.textContent = '📥 ЭКСПОРТ JSON';
     }
   }
 }

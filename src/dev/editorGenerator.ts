@@ -1,11 +1,12 @@
 import { getUtcOffsetFromX, type DistrictSeed, type SettlementSeed } from '../data/planetMap';
-import { registerDevCityLocale, type LocaleCode } from '../i18n';
+import { registerDevCityLocale } from '../i18n';
 import type { CityLayoutType, LatitudeZone } from '../types/world';
-import { DEV_CITY_POOL, DEV_DISTRICT_POOL } from './cityDictionary';
+import { buildDistrictToponym, buildRandomCityToponym } from './cityDictionary';
+import type { LocalizedToponym } from './cityLocalization';
 
 export type LocaleStore = Record<
   string,
-  { city: Record<LocaleCode, string>; districts: Record<string, Record<LocaleCode, string>> }
+  { city: LocalizedToponym; districts: Record<string, LocalizedToponym> }
 >;
 
 export function getMaxDistrictsForTier(tier: 'town' | 'city' | 'metropolis'): number {
@@ -20,11 +21,11 @@ export function getLayoutForTier(tier: 'town' | 'city' | 'metropolis'): CityLayo
   return 'coastal_promenade';
 }
 
-export function generateDistrictsForTier(
+export function generateDistrictsWithLocales(
   cityId: string,
   tier: 'town' | 'city' | 'metropolis',
   baseSeed: number
-): DistrictSeed[] {
+): { districts: DistrictSeed[]; districtLocales: Record<string, LocalizedToponym> } {
   const layout = getLayoutForTier(tier);
   const count =
     tier === 'town'
@@ -34,9 +35,11 @@ export function generateDistrictsForTier(
         : 3 + Math.floor(Math.random() * 5);
 
   const result: DistrictSeed[] = new Array();
+  const districtLocales: Record<string, LocalizedToponym> = {};
   for (let i = 0; i < count; i++) {
     const dId = `${cityId}_d${i + 1}`;
-    const dEntry = DEV_DISTRICT_POOL[(baseSeed + i * 3) % DEV_DISTRICT_POOL.length];
+    const dToponym = buildDistrictToponym(baseSeed + i * 3);
+    districtLocales[dId] = dToponym;
     const angle = (i / Math.max(1, count)) * Math.PI * 2;
     const spread = tier === 'metropolis' ? 68 : tier === 'city' && count > 1 ? 38 : 0;
     const lx = i === 0 && count === 1 ? 0 : Math.round(Math.cos(angle) * spread);
@@ -63,7 +66,6 @@ export function generateDistrictsForTier(
 
     result.push({
       id: dId,
-      name: `${dEntry.en}${i >= DEV_DISTRICT_POOL.length ? ` ${i + 1}` : ''}`,
       population,
       varietyRequired,
       optimalIntervalSec,
@@ -74,7 +76,7 @@ export function generateDistrictsForTier(
       density: tier === 'town' ? 0.65 : tier === 'city' ? 0.85 : 1.25
     });
   }
-  return result;
+  return { districts: result, districtLocales };
 }
 
 export function buildRandomSettlement(
@@ -88,7 +90,6 @@ export function buildRandomSettlement(
   forcedTier?: 'town' | 'city' | 'metropolis'
 ): SettlementSeed {
   const id = editingId || `c${String(nextIndex).padStart(2, '0')}`;
-  const pickedCity = DEV_CITY_POOL[Math.floor(Math.random() * DEV_CITY_POOL.length)];
   const roll = Math.random();
   const tier: 'town' | 'city' | 'metropolis' = forcedTier
     ? forcedTier
@@ -96,17 +97,14 @@ export function buildRandomSettlement(
       ? 'city'
       : roll < 0.42 ? 'town' : roll < 0.85 ? 'city' : 'metropolis';
 
+  const cityToponym = buildRandomCityToponym(tier);
   const baseSeed = Math.floor(10 + Math.random() * 900);
-  const districts = generateDistrictsForTier(id, tier, baseSeed);
-  const distLocs: Record<string, Record<LocaleCode, string>> = {};
-  for (const d of districts) {
-    distLocs[d.id] = { en: d.name, ru: d.name };
-  }
+  const { districts, districtLocales } = generateDistrictsWithLocales(id, tier, baseSeed);
 
-  localeMap[id] = { city: { en: pickedCity.en, ru: pickedCity.en }, districts: distLocs };
-  registerDevCityLocale(id, localeMap[id].city, distLocs);
+  localeMap[id] = { city: cityToponym, districts: districtLocales };
+  registerDevCityLocale(id, cityToponym, districtLocales);
 
-  return { id, name: pickedCity.en, xNorm, yNorm, latitude: keepLatitude, tier, districts };
+  return { id, xNorm, yNorm, latitude: keepLatitude, tier, districts };
 }
 
 export function formatUtcBadge(xNorm: number): string {

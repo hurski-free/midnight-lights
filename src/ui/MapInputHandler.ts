@@ -1,7 +1,6 @@
 import type { MapEditor } from '../dev/MapEditor';
 import { isWeatherLocked } from '../sim/WorldSim';
 import type { Settlement, WorldState } from '../types/world';
-import type { MapShader } from './MapShader';
 
 export interface MapInputCallbacks {
   onRefreshUI: () => void;
@@ -12,12 +11,17 @@ export class MapInputHandler {
   private devClickTimer: number | null = null;
   private draggingSettlementId: string | null = null;
   private dragMoved = false;
+  private onWindowPointerUp = () => {
+    if (this.draggingSettlementId) {
+      this.draggingSettlementId = null;
+      this.viewportEl.style.cursor = 'default';
+    }
+  };
 
   constructor(
     private viewportEl: HTMLElement,
     private canvasEl: HTMLCanvasElement,
     private state: WorldState,
-    private mapShader: MapShader,
     private devEditor: MapEditor | null,
     private callbacks: MapInputCallbacks
   ) {
@@ -71,12 +75,7 @@ export class MapInputHandler {
       }
     });
 
-    window.addEventListener('pointerup', () => {
-      if (this.draggingSettlementId) {
-        this.draggingSettlementId = null;
-        this.viewportEl.style.cursor = 'default';
-      }
-    });
+    window.addEventListener('pointerup', this.onWindowPointerUp);
 
     this.viewportEl.addEventListener('pointermove', (e) => {
       if (this.draggingSettlementId && this.devEditor && this.devEditor.enabled) {
@@ -143,5 +142,13 @@ export class MapInputHandler {
         this.callbacks.onEnterScene();
       }
     });
+  }
+
+  dispose(): void {
+    window.removeEventListener('pointerup', this.onWindowPointerUp);
+    if (this.devClickTimer !== null) {
+      window.clearTimeout(this.devClickTimer);
+      this.devClickTimer = null;
+    }
   }
 }

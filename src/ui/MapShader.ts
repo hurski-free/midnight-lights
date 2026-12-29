@@ -15,7 +15,10 @@ export class MapShader {
 
   private overlay = new MapOverlayRenderer();
   private lastOverlayTime = -1;
-  private lastOverlaySig = '';
+  private lastOverlayHash = 0;
+  private lastOverlayLang = '';
+  private lastOverlaySelectedId: string | null = null;
+  private overlayDirty = true;
 
   private uComposeResLoc: WebGLUniformLocation;
   private uTimeLoc: WebGLUniformLocation;
@@ -24,8 +27,9 @@ export class MapShader {
   private uOverlayLoc: WebGLUniformLocation;
   private uCloudsLoc: WebGLUniformLocation;
   private uCloudMetaLoc: WebGLUniformLocation;
-  private cloudVecs = new Float32Array(32);
-  private cloudMeta = new Float32Array(32);
+  private uColdLatLoc: WebGLUniformLocation;
+  private cloudVecs = new Float32Array(64);
+  private cloudMeta = new Float32Array(64);
 
   constructor(private canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl', { antialias: false, powerPreference: 'low-power' });
@@ -42,6 +46,7 @@ export class MapShader {
     this.uOverlayLoc = gl.getUniformLocation(this.composeProgram, 'uOverlay')!;
     this.uCloudsLoc = gl.getUniformLocation(this.composeProgram, 'uClouds')!;
     this.uCloudMetaLoc = gl.getUniformLocation(this.composeProgram, 'uCloudMeta')!;
+    this.uColdLatLoc = gl.getUniformLocation(this.composeProgram, 'uColdLat')!;
 
     this.terrainTex = this.createLinearTexture();
     this.overlayTex = this.createLinearTexture();
@@ -90,7 +95,25 @@ export class MapShader {
 
     this.overlay.resize(rectW, rectH);
     this.terrainDirty = true;
-    this.lastOverlaySig = '';
+    this.overlayDirty = true;
+  }
+
+  markOverlayDirty(): void {
+    this.overlayDirty = true;
+  }
+
+  private computeOverlayHash(state: WorldState): number {
+    let h = state.settlements.length * 31;
+    for (let i = 0; i < state.settlements.length; i++) {
+      const s = state.settlements[i];
+      const wCode = s.weather === 'blizzard' ? 3 : s.weather === 'thunderstorm' ? 2 : s.weather === 'cloudy' ? 1 : 0;
+      let autoCount = 0;
+      for (let j = 0; j < s.districts.length; j++) {
+        autoCount += s.districts[j].autoMortars;
+      }
+      h = (Math.imul(h, 31) + Math.round(s.xNorm * 1000) * 17 + Math.round(s.yNorm * 1000) * 13 + wCode * 7 + autoCount) | 0;
+    }
+    return h;
   }
 
   private bakeTerrain(): void {
@@ -118,7 +141,7 @@ export class MapShader {
 
   render(state: WorldState, elapsed: number): void {
     const gl = this.gl;
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 16; i++) {
       const c = state.clouds.at(i);
       const base = i * 4;
       if (c) {
@@ -127,9 +150,9 @@ export class MapShader {
         this.cloudVecs[base + 2] = Math.max(0.06, c.radius);
         this.cloudVecs[base + 3] = 1.0;
         this.cloudMeta[base] = c.density;
-        this.cloudMeta[base + 1] = 0.0;
+        this.cloudMeta[base + 1] = Math.atan2(c.vy, c.vx);
         this.cloudMeta[base + 2] = c.isSevere ? 1.0 : 0.0;
-        this.cloudMeta[base + 3] = 0.0;
+        this.cloudMeta[base + 3] = i + 1;
       } else {
         this.cloudMeta[base] = 0.0;
       }
@@ -137,9 +160,22 @@ export class MapShader {
 
     if (this.terrainDirty) this.bakeTerrain();
 
-    const sig = `${tCityName('__lang__', '')}|${state.selectedSettlementId}|${state.settlements.map((s) => `${s.xNorm.toFixed(3)},${s.yNorm.toFixed(3)}:${s.weather}:${s.districts.reduce((a, d) => a + d.autoMortars, 0)}`).join(',')}`;
-    if (sig !== this.lastOverlaySig || elapsed - this.lastOverlayTime > 0.03) {
-      this.lastOverlaySig = sig;
+    const lang = tCityName('__lang__');
+    const hash = this.computeOverlayHash(state);
+    const hasPulse = state.settlements.some((s) => s.districts.some((d) => d.autoMortars > 0));
+    const refreshInterval = hasPulse ? 0.04 : 0.25;
+    const needsRedraw =
+      this.overlayDirty ||
+      lang !== this.lastOverlayLang ||
+      state.selectedSettlementId !== this.lastOverlaySelectedId ||
+      hash !== this.lastOverlayHash ||
+      elapsed - this.lastOverlayTime > refreshInterval;
+
+    if (needsRedraw) {
+      this.overlayDirty = false;
+      this.lastOverlayLang = lang;
+      this.lastOverlaySelectedId = state.selectedSettlementId;
+      this.lastOverlayHash = hash;
       this.lastOverlayTime = elapsed;
       this.overlay.render(state, elapsed);
       gl.bindTexture(gl.TEXTURE_2D, this.overlayTex);
@@ -157,6 +193,7 @@ export class MapShader {
     gl.uniform2f(this.uComposeResLoc, this.canvas.width, this.canvas.height);
     gl.uniform1f(this.uTimeLoc, elapsed);
     gl.uniform1f(this.uSolarLoc, state.solarTimeHours);
+    gl.uniform1f(this.uColdLatLoc, PLANET_TERRAIN.coldLatitudeThreshold);
     gl.uniform4fv(this.uCloudsLoc, this.cloudVecs);
     gl.uniform4fv(this.uCloudMetaLoc, this.cloudMeta);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -171,6 +208,10 @@ export class MapShader {
     gl.attachShader(prog, fs);
     gl.bindAttribLocation(prog, 0, 'aPos');
     gl.linkProgram(prog);
+    gl.detachShader(prog, vs);
+    gl.detachShader(prog, fs);
+    gl.deleteShader(vs);
+    gl.deleteShader(fs);
     return prog;
   }
 

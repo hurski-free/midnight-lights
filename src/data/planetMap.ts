@@ -1,10 +1,10 @@
-import rawSettlements from './settlements.json';
-import type { LatitudeZone } from '../types/world';
+import type { CityStructureData, LatitudeZone } from '../types/world';
 
 export interface PlanetTerrainModel {
   waterLevel: number;
   polarSnowStart: number;
   polarSnowFull: number;
+  coldLatitudeThreshold: number;
   tropicalBandWidth: number;
   mountainPower: number;
   mountainHeight: number;
@@ -13,7 +13,6 @@ export interface PlanetTerrainModel {
 
 export interface DistrictSeed {
   id: string;
-  name: string;
   population: number;
   varietyRequired: number;
   optimalIntervalSec: number;
@@ -35,11 +34,11 @@ export interface BiomeSample {
 
 export interface SettlementSeed {
   id: string;
-  name: string;
   xNorm: number;
   yNorm: number;
   latitude: LatitudeZone;
   tier: 'town' | 'city' | 'metropolis';
+  structure?: CityStructureData;
   districts: DistrictSeed[];
 }
 
@@ -47,6 +46,7 @@ export const PLANET_TERRAIN: PlanetTerrainModel = {
   waterLevel: 0.44,
   polarSnowStart: 0.12,
   polarSnowFull: 0.04,
+  coldLatitudeThreshold: 0.28,
   tropicalBandWidth: 0.22,
   mountainPower: 2.5,
   mountainHeight: 0.36,
@@ -137,4 +137,7 @@ export function getLatitudeFromY(yNorm: number): LatitudeZone {
   return 'temperate';
 }
 
-export const PLANET_SETTLEMENTS: SettlementSeed[] = rawSettlements as SettlementSeed[];
+export async function loadPlanetSettlements(): Promise<SettlementSeed[]> {
+  const mod = await import('./settlements.json');
+  return (mod.default ?? mod) as SettlementSeed[];
+}

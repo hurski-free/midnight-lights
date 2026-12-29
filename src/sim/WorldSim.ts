@@ -31,12 +31,12 @@ export function getLightMultiplier(localHour: number): number {
 export function isColdLatitude(yNorm: number): boolean {
   // Холодные приполярные широты (северный и южный пояса), ближе к экватору — тёплая грозовая зона
   const poleDist = Math.min(yNorm, 1 - yNorm);
-  return poleDist < 0.28;
+  return poleDist < PLANET_TERRAIN.coldLatitudeThreshold;
 }
 
 export function getWindAt(xNorm: number, yNorm: number, elapsed: number): { vx: number; vy: number } {
-  const vx = 0.012 + Math.sin(yNorm * 5 + elapsed * 0.08) * 0.008;
-  const vy = Math.cos(xNorm * 4 + elapsed * 0.06) * 0.006;
+  const vx = 0.003 + Math.sin(yNorm * 5 + elapsed * 0.04) * 0.002;
+  const vy = Math.cos(xNorm * 4 + elapsed * 0.03) * 0.0015;
   return { vx, vy };
 }
 
@@ -96,26 +96,35 @@ export function getCloudCoverageAt(c: CloudCell, idx: number, xNorm: number, yNo
   return maxCoverage;
 }
 
+export function spawnCloudFront(state: WorldState, initial = false): void {
+  const isEdgeLeft = !initial && Math.random() < 0.65;
+  const x = isEdgeLeft ? -0.05 : Math.random();
+  const y = 0.06 + Math.random() * 0.88;
+  const isSevere = Math.random() < 0.38;
+  const maxDensity = isSevere ? 0.95 : 0.58;
+  state.clouds.push({
+    x,
+    y,
+    vx: 0.01,
+    vy: 0,
+    radius: 0.075 + Math.random() * 0.085,
+    density: initial ? maxDensity * (0.45 + Math.random() * 0.5) : 0.05,
+    maxDensity,
+    growing: true,
+    isSevere
+  });
+}
+
 export function updateWorldSim(state: WorldState, dt: number, elapsed: number): void {
+  if (state.timeFrozen) {
+    return;
+  }
+
   state.solarTimeHours = (state.solarTimeHours + dt * ARCADE_HOURS_PER_SEC) % 24;
 
-  // Поддержание популяции облачных фронтов
-  if (state.clouds.length < 7 && Math.random() < dt * 0.35) {
-    const isEdgeLeft = Math.random() < 0.7;
-    const x = isEdgeLeft ? -0.05 : Math.random();
-    const y = Math.random();
-    const isSevere = Math.random() < 0.45;
-    state.clouds.push({
-      x,
-      y,
-      vx: 0.01,
-      vy: 0,
-      radius: 0.08 + Math.random() * 0.08,
-      density: 0.05,
-      maxDensity: isSevere ? 0.95 : 0.55,
-      growing: true,
-      isSevere
-    });
+  // Поддержание популяции облачных фронтов (до 16 фронтов по всей планете)
+  if (state.clouds.length < 16 && Math.random() < dt * 0.3) {
+    spawnCloudFront(state, false);
   }
 
   for (let i = state.clouds.length - 1; i >= 0; i--) {
@@ -127,10 +136,10 @@ export function updateWorldSim(state: WorldState, dt: number, elapsed: number): 
     c.y += c.vy * dt;
 
     if (c.growing) {
-      c.density += dt * 0.04;
+      c.density += dt * 0.012;
       if (c.density >= c.maxDensity) c.growing = false;
     } else {
-      c.density -= dt * 0.025;
+      c.density -= dt * 0.007;
     }
 
     if (c.density <= 0 || c.x > 1.2 || c.y < -0.2 || c.y > 1.2) {
@@ -166,4 +175,18 @@ export function updateWorldSim(state: WorldState, dt: number, elapsed: number): 
 
 export function isWeatherLocked(settlement: Settlement): boolean {
   return settlement.weather === 'blizzard' || settlement.weather === 'thunderstorm';
+}
+
+export const AUTO_MORTAR_START_HOUR = 23;
+
+export function isAutoMortarWindowActive(localHour: number, durationMinutes: number): boolean {
+  const elapsedSinceStart = (localHour - AUTO_MORTAR_START_HOUR + 24) % 24;
+  return elapsedSinceStart < durationMinutes / 60;
+}
+
+export function formatAutoMortarWindow(durationMinutes: number): string {
+  const endTotalMinutes = (AUTO_MORTAR_START_HOUR * 60 + durationMinutes) % (24 * 60);
+  const endH = Math.floor(endTotalMinutes / 60).toString().padStart(2, '0');
+  const endM = Math.floor(endTotalMinutes % 60).toString().padStart(2, '0');
+  return `23:00–${endH}:${endM}`;
 }

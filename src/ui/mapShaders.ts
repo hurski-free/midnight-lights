@@ -179,8 +179,9 @@ export const MAP_COMPOSE_FS_SRC = `
   uniform float uSolar;
   uniform sampler2D uTerrain;
   uniform sampler2D uOverlay;
-  uniform vec4 uClouds[8];
-  uniform vec4 uCloudMeta[8];
+  uniform vec4 uClouds[16];
+  uniform vec4 uCloudMeta[16];
+  uniform float uColdLat;
 
   float hash(vec2 p) {
     return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -215,26 +216,49 @@ export const MAP_COMPOSE_FS_SRC = `
     color += vec3(twilight, twilight * 0.45, 0.05);
     color *= mix(1.0, 0.30, nightMask);
 
-    float aspect = uRes.x / max(1.0, uRes.y);
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < 16; i++) {
       vec4 c = uClouds[i];
       vec4 meta = uCloudMeta[i];
       float density = meta.x;
       if (density <= 0.01 || c.z <= 0.001) continue;
 
-      float ang = meta.y;
-      vec2 d = vec2((uv.x - c.x) * aspect, uv.y - c.y);
-      float ca = cos(ang), sa = sin(ang);
-      vec2 rd = vec2(d.x * ca + d.y * sa, -d.x * sa + d.y * ca);
-      rd.x /= max(0.2, c.w);
-      float dist = length(rd) / c.z;
-      if (dist < 1.35) {
-        float turb = noise(uv * 16.0 + vec2(float(i) * 3.1, uTime * 0.04));
-        float shape = smoothstep(1.25, 0.15, dist + (turb - 0.5) * 0.35);
+      float windAng = meta.y;
+      vec2 d = uv - c.xy;
+      if (dot(d, d) > (c.z * 1.6) * (c.z * 1.6)) continue;
+
+      float cosW = cos(-windAng), sinW = sin(-windAng);
+      vec2 localP = vec2(d.x * cosW - d.y * sinW, d.x * sinW + d.y * cosW);
+
+      float maxCov = 0.0;
+      for (int l = 0; l < 7; l++) {
+        float seed = meta.w * 31.7 + float(l) * 17.3;
+        float spreadAngle = (float(l) / 7.0) * 6.283185 + sin(seed) * 0.25;
+        float distFactor = l == 0 ? 0.0 : 0.16 + abs(cos(seed * 1.9)) * 0.22;
+        vec2 lobeOff = vec2(
+          cos(spreadAngle) * c.z * distFactor * 1.15,
+          sin(spreadAngle) * c.z * distFactor * 0.65
+        );
+        float lr = c.z * (0.38 + abs(sin(seed * 2.3)) * 0.22);
+        float lRot = sin(seed) * 0.3;
+        float cosL = cos(-lRot), sinL = sin(-lRot);
+        vec2 p = localP - lobeOff;
+        vec2 ep = vec2(
+          (p.x * cosL - p.y * sinL) / max(0.001, lr * 1.15),
+          (p.x * sinL + p.y * cosL) / max(0.001, lr * 0.75)
+        );
+        float nd = length(ep);
+        if (nd < 1.0) {
+          maxCov = max(maxCov, 1.0 - nd * 0.75);
+        }
+      }
+
+      if (maxCov > 0.01) {
+        float turb = noise(uv * 22.0 + vec2(meta.w * 3.1, uTime * 0.04));
+        float shape = smoothstep(0.08, 0.88, maxCov + (turb - 0.5) * 0.18);
         bool isSevere = meta.z > 0.5;
-        bool isCold = min(c.y, 1.0 - c.y) < 0.28;
-        float baseOpacity = isSevere ? 0.96 : 0.76;
-        float alpha = clamp(shape * density * baseOpacity * 1.35, 0.0, 0.96);
+        bool isCold = min(c.y, 1.0 - c.y) < uColdLat;
+        float baseOpacity = isSevere ? 0.96 : 0.78;
+        float alpha = clamp(shape * density * baseOpacity * 1.25, 0.0, 0.96);
         vec3 stormRim = vec3(0.58, 0.66, 0.84);
         vec3 stormCore = vec3(0.26, 0.24, 0.42);
         vec3 cloudCol = !isSevere

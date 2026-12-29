@@ -10,9 +10,9 @@
     "tech_stack": {
       "bundler": "Vite",
       "language": "TypeScript (strict mode)",
-      "rendering_3d": "Custom WebGL Engine (static city VBOs, directional equatorial sunlight, albedo-aware firework burst reflections, single-pass alpha-masked dynamic ground/spire shadows, 112x112 biome terrain mesh, procedural surface grain, orbit & zoom camera)",
-      "rendering_map": "Unified WebGL Map Renderer (FBO-baked planetary terrain/rivers/biomes + dynamic terminator shadow, cloud fronts & cached UI overlay texture)",
-      "localization": "Modular 31-language UI dictionary system (src/i18n/locales/*.ts) + JSON city/district toponym bundles with dev-only multinational generator",
+      "rendering_3d": "Custom WebGL Engine (full-screen procedural sky dome with moving sun disc/glow, cirrus & cumulus clouds, 520-star 3D sphere, latitude-aware solar lighting, 8-shade window illumination, albedo-aware firework burst reflections, single-pass alpha-masked dynamic ground/spire shadows, 112x112 valley & hillside terrain mesh, terrain-conforming roads/plazas/buildings, orbit & sky-tilt camera, cached VBOs)",
+      "rendering_map": "Unified WebGL Map Renderer (FBO-baked planetary terrain/rivers/biomes + dynamic terminator shadow, up to 16 multi-lobed cloud fronts & cached UI overlay texture)",
+      "localization": "Modular 31-language UI dictionary system (src/i18n/locales/*.ts) + lazy-loaded JSON city/district toponym bundles by ID + dynamic prefix/district/phonetic transliteration fallback across all 31 scripts",
       "audio": "Procedural Web Audio API (mortar launch thump & multi-layered explosions)"
     }
   },
@@ -46,7 +46,7 @@
   "world_map_and_environment": {
     "planet_map": {
       "geography": "Full 2:1 equirectangular world map across 24 UTC time zones (xNorm 0..1) and polar-to-equatorial latitudes (yNorm 0..1) with procedural continents, mountain ridges, rivers, lakes, deserts, steppes, forests, and polar ice caps.",
-      "navigation": "Single-click selects any settlement; double-click immediately enters the 3D city view, where multi-district metropolises provide an in-scene district switcher.",
+      "navigation": "Single-click selects any settlement; double-click immediately enters the 3D city view (with top-bar local HH:MM clock), where multi-district metropolises provide an in-scene district switcher.",
       "settlements": [
         {
           "tier": "town",
@@ -54,7 +54,7 @@
           "population": "1,800 – 3,200",
           "variety_requirement": 1,
           "optimal_cadence": "2.8 – 3.3s",
-          "architecture": "1–2 story cottages with pitched roofs along winding country roads; optional small square for larger towns (>3,200 pop)."
+          "architecture": "3 street archetypes (radial village square with ring lane, parallel quarter grid with alleys, or winding country road with side lanes) and 2-row 1–2 story cottages with pitched roofs."
         },
         {
           "tier": "city",
@@ -62,20 +62,20 @@
           "population": "20,000 – 450,000",
           "variety_requirement": "2 – 3",
           "optimal_cadence": "2.2 – 2.7s",
-          "architecture": "1–3 sector-spaced circular or rectangular plazas with ring avenues, mid-rise apartment blocks, towers, and coastal promenade when near water."
+          "architecture": "1–3 sector-spaced circular or rectangular plazas with ring avenues, 1–3 central high-rise landmarks, mid-rise apartment blocks, sparse suburban cottages on outskirts, and winding coastal promenade when near water."
         },
         {
           "tier": "metropolis",
-          "districts": "4 – 6 selectable districts within a single unified 3D metropolis mesh (distinct launch pads per district)",
+          "districts": "4 – 7 selectable districts within a single unified 3D metropolis mesh (distinct launch pads per district)",
           "population": "500,000+ total",
           "variety_requirement": "3 – 4",
           "optimal_cadence": "1.8 – 3.0s",
-          "architecture": "2–5 sector-spaced plazas connected by 4 street archetypes (radial-chordal European web, polycentric plaza constellation, curved boulevards, or rotated diagonal-avenue grid) with skyscrapers, 12-sided cylindrical glass towers, stepped Art Deco crowns, and spires."
+          "architecture": "2–5 sector-spaced plazas connected by 4 street archetypes (radial-chordal European web, polycentric plaza constellation, curved boulevards, or rotated diagonal-avenue grid) with dense central skyscraper core, 12-sided cylindrical glass towers, stepped Art Deco crowns, spires, mid-rise residential belts, and organic sparse suburban outskirts."
         }
       ]
     },
     "arcade_day_night_cycle": {
-      "time_progression": "Accelerated arcade clock (1 full 24h planetary cycle = 4 real minutes / 240 seconds) so lingering in one time zone brings sunrise.",
+      "time_progression": "Accelerated arcade clock (1 full 24h planetary cycle = 4 real minutes / 240 seconds) with live local HH:MM clock displayed in the 3D city top bar.",
       "terminator_shadow": "Smooth semi-transparent night and twilight band rendered across all 24 time zones in WebGL, moving east-to-west.",
       "light_multiplier": {
         "night_20_to_05": 1.0,
@@ -85,8 +85,8 @@
       }
     },
     "latitudes_and_dynamic_weather": {
-      "wind_field": "2D procedural wind vector field evolving over time across the planet.",
-      "cloud_lifecycle": "Up to 7 multi-lobed cloud fronts nucleate, grow in density, drift with wind vectors, and dissipate.",
+      "wind_field": "Slow-drifting 2D procedural wind vector field evolving over time across the planet.",
+      "cloud_lifecycle": "Up to 16 multi-lobed cloud fronts (11 pre-seeded on startup) nucleate, grow in density, drift with wind vectors, and dynamically drive 3D sky cloud cover.",
       "latitude_hazards": {
         "polar_latitudes": {
           "condition": "min(yNorm, 1 - yNorm) < 0.28",
@@ -103,9 +103,9 @@
   "fireworks_and_3d_camera": {
     "camera_system": {
       "modes": [
-        "Interactive Orbit (horizontal yaw drag), Pitch Tilt (vertical drag), and Mouse Wheel Zoom around the active district launch pad"
+        "Interactive Orbit (horizontal yaw drag), Extended Pitch Tilt (vertical drag up to +30° sky view with ground collision clamp), and Mouse Wheel Zoom around the active district launch pad"
       ],
-      "equatorial_lighting": "Directional sun vector moves strictly east-to-west above the equator (yNorm = 0.5), driving building facade shading, dynamic ground/spire shadows, glass reflections, albedo-tinted dusk/night burst illumination, and distance horizon fog."
+      "solar_and_sky_lighting": "Latitude-adjusted sun trajectory (low equatorial arc near North/South poles, high zenith arc near equator) driving moving 3D sun disc & halo, cirrus/cumulus cloud illumination, 520-star night sky sphere, facade shading, dynamic ground/spire shadows, uniform daytime glass vs 8-shade night window lights, and horizon fog."
     },
     "firework_catalog": [
       {
@@ -113,7 +113,7 @@
         "name": "Сфера (Пион)",
         "cost": 0,
         "particle_count": 160,
-        "description": "Uniform Fibonacci-sphere particle distribution with glowing trails."
+        "description": "High-altitude Fibonacci-sphere particle distribution with glowing trails."
       },
       {
         "id": "chrysanthemum",
@@ -147,30 +147,40 @@
   },
   "architecture": {
     "folder_structure": {
-      "src/main.ts": "App bootstrap, view switcher (World Map <-> 3D District View), 31-language switcher, dev city regeneration trigger, keyboard Space launch, master loop.",
-      "src/i18n/": "Modular localization system with 31 UI locale dictionaries (src/i18n/locales/*.ts), RTL support (ar, he), and city/district JSON lookup helpers.",
-      "src/types/world.ts": "Interfaces for Settlement, District, DistrictArchitecture, CloudCell, WorldState.",
+      "index.html": "App shell with inline critical dark-theme & .hidden styles to prevent unstyled first paint, plus blocking progress bar overlay (#city-gen-overlay).",
+      "src/main.ts": "App bootstrap, lazy post-render world & locale loader with progress bar, view switcher (World Map <-> 3D District View), 31-language switcher, dev city regeneration trigger, keyboard Space launch, master loop.",
+      "src/i18n/": "Modular localization system with 31 UI locale dictionaries (src/i18n/locales/*.ts), RTL support (ar, he), dynamic JSON city/district bundle loader (import.meta.glob), and runtime fallback translator.",
+      "src/i18n/dynamicCityTranslator.ts": "Runtime fallback translator for city prefixes, district names, and cross-script phonetic transliteration when a locale JSON bundle is absent.",
+      "src/types/world.ts": "Interfaces for Settlement, District, DistrictArchitecture, CityStructureData (SavedRoad, SavedPlaza, SavedBuilding), CloudCell, WorldState.",
       "src/types/fireworks.ts": "ShellId, ShellBlueprint, and SHELL_CATALOG definitions.",
-      "src/data/settlements.json": "Data-driven array of planet settlements and districts exported from the dev map editor.",
-      "src/data/planetMap.ts": "Imports settlements.json, defines PLANET_TERRAIN constants, biome sampler, UTC and latitude helpers.",
-      "src/data/locales/cities.en.json": "English localization bundle for active settlements and districts.",
-      "src/data/locales/cities.ru.json": "Russian localization bundle for active settlements and districts.",
-      "src/sim/WorldSim.ts": "Arcade solar clock, local hour and light multiplier, wind field, multi-lobe cloud simulation, weather hazard checks.",
-      "src/sim/FireworkEconomy.ts": "World initialization, Quanta of Joy generation, 1.6s manual launch cooldown, mortar purchases, auto-mortar scheduler, shell unlocks.",
-      "src/scene3d/FireworkScene.ts": "Custom WebGL 3D renderer with static city VBOs, dynamic particle buffers, alpha-masked shadow pass, rocket trajectories, orbit/zoom camera.",
-      "src/scene3d/CityBuilder.ts": "Smart procedural city generator creating sector-spaced plazas, 4 street archetypes, automatic launch pad placement on plazas/outskirts, and OBB collision-checked buildings.",
-      "src/scene3d/buildingPrimitives.ts": "3D mesh builders for 30-color facades, pitched roofs, 12-sided round towers, stepped crowns, spires, 112x112 biome terrain, mountain ridges, and biome-accurate trees/dunes.",
-      "src/scene3d/sceneShaders.ts": "GLSL vertex and fragment shaders for equatorial sun lighting, dynamic shadow projection, window glass reflection, albedo-aware firework glow, and procedural ground grain.",
+      "src/data/settlements.json": "Language-agnostic array of planet settlements, districts, and pre-baked CityStructureData exported from the dev map editor.",
+      "src/data/planetMap.ts": "Lazy loader for settlements.json, PLANET_TERRAIN constants, biome sampler, UTC and latitude helpers.",
+      "src/data/locales/cities.*.json": "Per-language localization bundles mapping settlement IDs and district IDs to localized names across 31 languages.",
+      "src/sim/WorldSim.ts": "Arcade solar clock, local hour and light multiplier, slow wind field, up to 16 multi-lobe cloud fronts, weather hazard checks.",
+      "src/sim/FireworkEconomy.ts": "World initialization (with 11 pre-seeded cloud fronts), Quanta of Joy generation, 1.6s manual launch cooldown, mortar purchases, auto-mortar scheduler, shell unlocks.",
+      "src/scene3d/FireworkScene.ts": "Custom WebGL 3D renderer with procedural sky dome pass, Starfield pass, static & cached city VBOs, async progress-tracked district loader, dynamic particle buffers, alpha-masked shadow pass, high-altitude rocket trajectories, orbit/sky-tilt camera.",
+      "src/scene3d/Starfield.ts": "3D hemispherical starfield renderer (520 twinkling stars including 65 bright navigation stars) dimmed by daylight and cloud cover.",
+      "src/scene3d/CityBuilder.ts": "Smart procedural city orchestrator building either from saved CityStructureData or generating fresh settlements on terrain-sampled surfaces.",
+      "src/scene3d/cityContext.ts": "Spatial placement context with winding coastline generator, barycentric terrain height conformance for roads/plazas/buildings, OBB collision checks, and CityStructureData serialization/deserialization.",
+      "src/scene3d/cityLayouts.ts": "Settlement layout generator implementing 3 town archetypes, 4 city/metropolis street archetypes, organic suburban lobes, and radial height zoning.",
+      "src/scene3d/biomePrimitives.ts": "112x112 valley & regional hillside terrain mesh, barycentric surface height sampler, directional mountain ridges, and biome-accurate trees/dunes.",
+      "src/scene3d/buildingPrimitives.ts": "3D mesh builders for slope-footed buildings, 30-color facades, pitched roofs, 12-sided round towers, stepped crowns, spires, 8-shade window lights, terraced plazas, and terrain-following roads.",
+      "src/scene3d/sceneShaders.ts": "GLSL shaders for world geometry (sun lighting, cloud-attenuated shadows, daytime glass vs 8-shade night windows, burst glow, horizon fog) and procedural sky dome (sun disc/halo, cirrus/cumulus clouds).",
       "src/scene3d/ParticleSystem3D.ts": "Pre-allocated Float32Array particle pool (3600 particles) with drag, gravity, and strobe physics.",
-      "src/ui/MapShader.ts": "Two-pass WebGL world map renderer (FBO terrain bake + real-time terminator, cloud fronts, and 2:1 HUD overlay texture).",
-      "src/ui/MapOverlayRenderer.ts": "2D Canvas overlay renderer for timezone grid, storm/blizzard icons, and settlement markers.",
-      "src/ui/MapInputHandler.ts": "2:1 aspect-corrected mouse projection, settlement selection, and direct double-click 3D city entry.",
-      "src/ui/HudController.ts": "DOM HUD controller for top stats, selected settlement panel, workshop shop, in-scene district switcher, dev regenerate button, and cooldown timer.",
+      "src/ui/MapShader.ts": "Two-pass WebGL world map renderer (FBO terrain bake + real-time terminator, 16 cloud fronts, and 2:1 HUD overlay texture).",
+      "src/ui/MapOverlayRenderer.ts": "2D Canvas overlay renderer for timezone grid, storm/blizzard icons, and ID-localized settlement markers.",
+      "src/ui/MapInputHandler.ts": "2:1 aspect-corrected mouse projection, settlement selection, dev drag-to-move, and direct double-click 3D city entry.",
+      "src/ui/HudController.ts": "DOM HUD controller for top stats, live 3D-scene local clock, selected settlement panel, dev regenerate button, and cooldown timer.",
+      "src/ui/HudPanels.ts": "DOM renderer for Pyrotechnic Workshop (mortar & shell shop) and bottom 3D-scene control bar with district switcher.",
       "src/audio/AudioSynth.ts": "Procedural Web Audio synthesizer for rocket launches and multi-layered firework explosions.",
-      "src/dev/MapEditor.ts": "Dev-only (import.meta.env.DEV) map editor coordinator for placing, dragging, regenerating 3D city seeds, and exporting settlements.json + locale bundles.",
-      "src/dev/editorGenerator.ts": "Dev-only random parameter and multi-district metropolis generator preserving auto-detected climate and biome.",
-      "src/dev/editorModal.ts": "Dev-only modal dialog UI for editing settlement properties, bilingual names, and district launch coordinates.",
-      "src/dev/cityDictionary.ts": "Dev-only multinational toponym pool with phonetic transliterations (excluded from production builds)."
+      "src/dev/MapEditor.ts": "Dev-only (import.meta.env.DEV) map editor coordinator for placing, dragging, bulk-generating 40–60 full 3D settlements, regenerating seeds, and throttled batch export of settlements.json + all 31 locale bundles.",
+      "src/dev/bulkWorldGenerator.ts": "Dev-only planetary land sampler and progress-tracked generator creating 44–58 spaced settlements across continents.",
+      "src/dev/editorGenerator.ts": "Dev-only random parameter and multi-district settlement generator preserving auto-detected climate and biome.",
+      "src/dev/editorModal.ts": "Dev-only modal dialog event controller for editing settlement properties and district coordinates.",
+      "src/dev/editorModalTemplate.ts": "Dev-only HTML template builder for the settlement editor modal.",
+      "src/dev/cityDictionary.ts": "Dev-only pool of 110 fictional multinational toponyms with localized prefix combinations (Old, New, Small, Port, North, South).",
+      "src/dev/cityLocalization.ts": "Dev-only neutral 31-language localization tables for city prefixes and district names.",
+      "src/dev/cityTranslit.ts": "Dev-only bidirectional Latin/Cyrillic and multi-script phonetic transliterator across all 31 supported writing systems."
     }
   }
 }

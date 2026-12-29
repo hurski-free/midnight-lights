@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
     <title>Midnight Lights — Огни полуночи</title>
+    <style>
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #050a14; color: #e8f1ff; overflow: hidden; }
+      .hidden { display: none !important; }
+    </style>
   </head>
   <body>
     <div id="app-shell">
@@ -15,6 +19,10 @@
         </div>
       </div>
       <div class="hud-right">
+        <div id="local-clock-pill" class="stat-pill hidden">
+          <span class="stat-label">🕒</span>
+          <span id="local-clock-value" class="stat-value">00:00</span>
+        </div>
         <div class="stat-pill">
           <span class="stat-label">✨ РАДОСТЬ</span>
           <span id="joy-value" class="stat-value">0</span>
@@ -44,19 +52,21 @@
           <main id="map-viewport" class="map-viewport">
             <canvas id="map-gl-canvas"></canvas>
           </main>
-          <footer id="boosts-panel" class="boosts-panel">
-            <span class="boosts-label">⚡ БУСТЫ И СПОСОБНОСТИ:</span>
-            <div id="boosts-slots" class="boosts-slots">
-              <button class="boost-slot" disabled>Слот 1 (Скоро)</button>
-              <button class="boost-slot" disabled>Слот 2 (Скоро)</button>
-              <button class="boost-slot" disabled>Слот 3 (Скоро)</button>
-            </div>
-          </footer>
         </section>
       </main>
     </div>
 
     <div id="scene3d-container" class="hidden"></div>
+
+    <div id="city-gen-overlay" class="gen-overlay hidden">
+      <div class="gen-card">
+        <div class="gen-title">🏗️ Генерация города...</div>
+        <div id="city-gen-step" class="gen-step">Подготовка рельефа и дорог</div>
+        <div class="gen-bar-track">
+          <div id="city-gen-bar" class="gen-bar-fill"></div>
+        </div>
+      </div>
+    </div>
 
     <div id="fire-panel" class="bottom-panel hidden">
       <div class="fire-header-row">

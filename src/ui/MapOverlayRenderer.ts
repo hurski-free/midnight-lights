@@ -1,5 +1,11 @@
 import { tCityName } from '../i18n';
-import { isWeatherLocked } from '../sim/WorldSim';
+import {
+  getLightMultiplier,
+  getLocalHour,
+  isAutoMortarWindowActive,
+  isColdLatitude,
+  isWeatherLocked
+} from '../sim/WorldSim';
 import type { Settlement, WorldState } from '../types/world';
 
 export class MapOverlayRenderer {
@@ -67,7 +73,7 @@ export class MapOverlayRenderer {
   private drawStormIcons(ctx: CanvasRenderingContext2D, state: WorldState, width: number, height: number): void {
     for (const c of state.clouds) {
       if (c.isSevere && c.density > 0.25) {
-        const isCold = Math.min(c.y, 1 - c.y) < 0.28;
+        const isCold = isColdLatitude(c.y);
         ctx.font = 'bold 16px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -92,18 +98,34 @@ export class MapOverlayRenderer {
     const y = s.yNorm * height;
     const r = s.tier === 'metropolis' ? 9 : s.tier === 'city' ? 6.5 : 5;
     const locked = isWeatherLocked(s);
+    const localH = getLocalHour(state, s.xNorm);
+    const isPrimeTime = !locked && getLightMultiplier(localH) >= 0.95;
     const totalAuto = s.districts.reduce((acc, d) => acc + d.autoMortars, 0);
+    const isFiringNow =
+      totalAuto > 0 &&
+      !locked &&
+      isAutoMortarWindowActive(localH, state.autoMortarDurationMinutes);
 
-    if (totalAuto > 0 && !locked) {
+    if (isPrimeTime) {
+      const glow = ctx.createRadialGradient(x, y, r * 0.5, x, y, r + 13);
+      glow.addColorStop(0, 'rgba(0, 255, 136, 0.55)');
+      glow.addColorStop(1, 'rgba(0, 255, 136, 0.0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(x, y, r + 13, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (isFiringNow) {
       const pulse = (elapsed * 1.6) % 1;
-      ctx.strokeStyle = `rgba(255, 208, 0, ${(1 - pulse) * 0.7})`;
+      ctx.strokeStyle = `rgba(255, 208, 0, ${(1 - pulse) * 0.78})`;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(x, y, r + pulse * 18, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    ctx.fillStyle = locked ? '#ff4d6d' : totalAuto > 0 ? '#ffd000' : '#70b5ff';
+    ctx.fillStyle = locked ? '#ff4d6d' : isPrimeTime ? '#00ff88' : '#70b5ff';
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
@@ -117,17 +139,18 @@ export class MapOverlayRenderer {
       ctx.stroke();
     }
 
-    const shortName = tCityName(s.id, s.name).replace(/\s*\(UTC[^)]*\)/, '');
+    const baseName = tCityName(s.id).replace(/\s*\(UTC[^)]*\)/, '');
+    const labelText = totalAuto > 0 ? `${baseName} 🎆` : baseName;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     ctx.font = isSel ? 'bold 13px system-ui, sans-serif' : '12px system-ui, sans-serif';
-    const textW = ctx.measureText(shortName).width;
+    const textW = ctx.measureText(labelText).width;
     const lx = x + r + 6;
     ctx.fillStyle = 'rgba(5, 11, 24, 0.76)';
     ctx.beginPath();
     ctx.roundRect(lx - 4, y - 9, textW + 8, 17, 4);
     ctx.fill();
-    ctx.fillStyle = isSel ? '#ffd000' : '#eaf2ff';
-    ctx.fillText(shortName, lx, y + 4);
+    ctx.fillStyle = isSel ? '#ffd000' : isPrimeTime ? '#88ffbb' : '#eaf2ff';
+    ctx.fillText(labelText, lx, y + 4);
   }
 }

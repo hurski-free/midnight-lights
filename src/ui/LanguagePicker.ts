@@ -3,6 +3,7 @@ import {
   getLocale,
   setLocale,
   SUPPORTED_LANGUAGES,
+  tUi,
   type LocaleCode
 } from '../i18n';
 
@@ -29,7 +30,7 @@ export class LanguagePicker {
     this.searchInput = document.createElement('input');
     this.searchInput.type = 'text';
     this.searchInput.className = 'lang-search';
-    this.searchInput.placeholder = 'Search / Поиск...';
+    this.searchInput.placeholder = tUi('lang.search_placeholder');
 
     this.listEl = document.createElement('div');
     this.listEl.className = 'lang-list';
@@ -45,6 +46,7 @@ export class LanguagePicker {
   private updateTriggerLabel(): void {
     const current = getCurrentLanguageOption();
     this.triggerBtn.textContent = `lang: ${current.nativeName}`;
+    this.searchInput.placeholder = tUi('lang.search_placeholder');
   }
 
   private renderList(query: string): void {
@@ -82,9 +84,21 @@ export class LanguagePicker {
 
   private open(): void {
     this.isOpen = true;
+    this.popupEl.style.left = '';
+    this.popupEl.style.right = '';
     this.popupEl.classList.remove('hidden');
     this.searchInput.value = '';
     this.renderList('');
+
+    const rect = this.popupEl.getBoundingClientRect();
+    if (rect.right > window.innerWidth - 8) {
+      this.popupEl.style.left = 'auto';
+      this.popupEl.style.right = '0';
+    } else if (rect.left < 8) {
+      this.popupEl.style.right = 'auto';
+      this.popupEl.style.left = '0';
+    }
+
     this.searchInput.focus();
   }
 
