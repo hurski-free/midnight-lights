@@ -7,7 +7,6 @@ import {
   buyQuickFuseUpgrade,
   buyResearch,
   getAutoDurationUpgradeCost,
-  getCadenceMultiplier,
   getFreeMortars,
   getNewMortarCost,
   getQuickFuseCost,
@@ -344,10 +343,9 @@ export class HudPanels {
       const localH = getLocalHour(this.state, s.xNorm);
       const mult = getLightMultiplier(localH);
       const { uniqueCount, multiplier: varietyMult } = getVarietyStats(d);
-      const cadenceMult = getCadenceMultiplier(d);
       if (this.localPlaceTitleEl) this.localPlaceTitleEl.textContent = `${tCityName(s.id)} — ${tDistrictName(d.id)} • ${this.formatWeather(s.weather)}`;
       if (this.localLightStatEl) this.localLightStatEl.textContent = tUi('scene.light', { mult: mult.toFixed(2) });
-      if (this.localCadenceStatEl) this.localCadenceStatEl.textContent = `⏱ ×${cadenceMult.toFixed(2)} (${d.optimalIntervalSec.toFixed(1)}s)`;
+      if (this.localCadenceStatEl) this.localCadenceStatEl.classList.add('hidden');
       if (this.localVarietyStatEl) {
         const baseVar = tUi('scene.variety', { cur: uniqueCount, req: d.varietyRequired });
         this.localVarietyStatEl.textContent = `${baseVar} (×${varietyMult.toFixed(2)})`;
@@ -438,11 +436,11 @@ export class HudPanels {
 
     for (const dist of s.districts) {
       const row = document.createElement('div');
-      const isSelected = isScene && dist.id === activeDistrict?.id;
+      const isSelected = dist.id === activeDistrict?.id;
       row.className = `district-row-card${isSelected ? ' active' : ''}`;
 
       const infoEl = document.createElement('div');
-      infoEl.className = `district-row-info${isScene ? ' clickable' : ''}`;
+      infoEl.className = 'district-row-info clickable';
 
       const nameEl = document.createElement('div');
       nameEl.className = 'district-row-name';
@@ -453,14 +451,14 @@ export class HudPanels {
       popEl.textContent = `👥 ${dist.population.toLocaleString('ru-RU')}`;
 
       infoEl.append(nameEl, popEl);
-      if (isScene) {
-        infoEl.onclick = () => {
-          if (this.state.selectedDistrictId === dist.id) return;
-          this.state.selectedDistrictId = dist.id;
+      infoEl.onclick = () => {
+        if (this.state.selectedDistrictId === dist.id) return;
+        this.state.selectedDistrictId = dist.id;
+        if (isScene) {
           this.onSelectDistrictInScene(dist, s);
-          this.onRefresh();
-        };
-      }
+        }
+        this.onRefresh();
+      };
 
       const slotsWrap = document.createElement('div');
       slotsWrap.className = 'district-row-mortars';

@@ -263,14 +263,6 @@ export function buyResearch(state: WorldState, id: ResearchId): boolean {
   return true;
 }
 
-export function getCadenceMultiplier(d: District): number {
-  if (d.recentIntervals.length === 0) return 1.0;
-  const avg = d.recentIntervals.reduce((a, b) => a + b, 0) / d.recentIntervals.length;
-  const diff = Math.abs(avg - d.optimalIntervalSec);
-  const tolerance = Math.max(0.8, d.optimalIntervalSec * 0.65);
-  return Math.max(0.35, Math.min(1.25, 1.25 - (diff / tolerance) * 0.55));
-}
-
 export function getVarietyStats(d: District): { uniqueCount: number; multiplier: number } {
   const combined = new Set<ShellId>([...d.autoMortarShells, ...d.usedShells]);
   const uniqueCount = combined.size;
@@ -316,20 +308,14 @@ export function registerManualLaunch(
   const lastGlobalLaunch = state.lastManualLaunchTime ?? -999;
   if (nowSec - lastGlobalLaunch < cd) return false;
 
-  const dt = nowSec - d.lastLaunchTime;
   state.lastManualLaunchTime = nowSec;
   d.lastLaunchTime = nowSec;
-  if (dt > 0.2 && dt < 20) {
-    d.recentIntervals.push(dt);
-    if (d.recentIntervals.length > 5) d.recentIntervals.shift();
-  }
 
   d.usedShells.push(shellId);
   if (d.usedShells.length > 6) d.usedShells.shift();
 
   if (!state.timeFrozen) {
-    const cadenceMult = getCadenceMultiplier(d);
-    d.manualHype = Math.min(3.5, d.manualHype + 0.85 * cadenceMult);
+    d.manualHype = Math.min(3.5, d.manualHype + 0.85);
   }
   return true;
 }
