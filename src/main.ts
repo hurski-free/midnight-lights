@@ -21,7 +21,6 @@ import type { WorldState } from './types/world';
 import { GuideModal } from './ui/GuideModal';
 import { HudController } from './ui/HudController';
 import { LanguagePicker } from './ui/LanguagePicker';
-import { MapInputHandler } from './ui/MapInputHandler';
 import { MapShader } from './ui/MapShader';
 import { SoundControl } from './ui/SoundControl';
 
@@ -84,11 +83,6 @@ const devEditor = import.meta.env.DEV
     }
   )
   : null;
-
-const mapInput = new MapInputHandler(mapViewportEl, mapGlCanvas, state, devEditor, {
-  onRefreshUI: () => hud.refresh(),
-  onEnterScene: () => switchView('scene3d')
-});
 
 function switchView(view: 'map' | 'scene3d'): void {
   state.activeView = view;
