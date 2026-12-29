@@ -68,7 +68,18 @@ async function runCityGeneration(arch: Parameters<typeof scene3d.loadDistrict>[0
 
 const hud = new HudController(state, {
   onSelectDistrictInScene: (dist, settlement) => {
-    void runCityGeneration(dist.architecture, settlement.xNorm, settlement.yNorm);
+    const firstStruct = settlement.districts.at(0)?.architecture.structure;
+    if (firstStruct && !dist.architecture.structure) {
+      dist.architecture.structure = firstStruct;
+    }
+    void runCityGeneration(dist.architecture, settlement.xNorm, settlement.yNorm).then(() => {
+      const builtStruct = dist.architecture.structure;
+      if (builtStruct) {
+        for (const item of settlement.districts) {
+          item.architecture.structure = builtStruct;
+        }
+      }
+    });
   }
 });
 

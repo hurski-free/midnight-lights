@@ -18,6 +18,7 @@ export function createInitialWorld(seeds: SettlementSeed[]): WorldState {
   const settlements: Settlement[] = seeds.map((s) => {
     const sharedPositions = s.districts.map((item) => ({ ...item.launchPos }));
     const totalPop = s.districts.reduce((acc, item) => acc + item.population, 0);
+    const citySeed = s.districts.at(0)?.seed ?? 1;
     return {
       id: s.id,
       xNorm: s.xNorm,
@@ -33,7 +34,7 @@ export function createInitialWorld(seeds: SettlementSeed[]): WorldState {
         optimalIntervalSec: d.optimalIntervalSec,
         architecture: {
           cityId: s.id,
-          seed: d.seed,
+          seed: citySeed,
           layout: d.layout,
           tier: s.tier,
           population: totalPop,

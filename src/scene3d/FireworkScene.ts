@@ -140,7 +140,10 @@ export class FireworkScene {
   }
 
   private getCacheKey(arch: DistrictArchitecture, xNorm: number, yNorm: number): string {
-    return `${arch.cityId || ''}:${arch.seed}:${arch.tier || ''}:${arch.layout}:${arch.population || 0}:${xNorm.toFixed(3)}:${yNorm.toFixed(3)}`;
+    if (arch.cityId) {
+      return `city:${arch.cityId}:${arch.tier || ''}:${arch.layout}:${xNorm.toFixed(3)}:${yNorm.toFixed(3)}`;
+    }
+    return `${arch.seed}:${arch.tier || ''}:${arch.layout}:${arch.population || 0}:${xNorm.toFixed(3)}:${yNorm.toFixed(3)}`;
   }
 
   hasCachedDistrict(arch: DistrictArchitecture, xNorm: number, yNorm: number): boolean {
