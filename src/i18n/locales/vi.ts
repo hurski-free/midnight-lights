@@ -44,6 +44,7 @@ export const VI_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Nhiều mây',
   'weather.blizzard': '❄️ Bão tuyết (đóng phóng)',
   'weather.thunderstorm': '⚡ Giông bão (đóng phóng)',
+  'scene.effects': 'Hiệu ứng',
   'scene.light': 'Ánh sáng: ×{mult}',
   'scene.weather': 'Thời tiết: {weather}',
   'scene.variety': 'Đa dạng: {cur} / {req}',
@@ -63,6 +64,6 @@ export const VI_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Để lại dải hạt đầy màu sắc mờ dần với tốc độ vừa phải.',
   'trail.sparkle_flash': '✨ Vệt Tia Lửa Lấp Lánh',
   'trail.sparkle_flash.desc': 'Tia lửa nhấp nháy mạnh ở tốc độ cao và biến mất cực nhanh.',
-  'trail.dna_helix': '🧬 Vệt Xoắn Kép "DNA"',
-  'trail.dna_helix.desc': 'Pháo xoay tròn và bắn hai luồng hạt sang hai bên tạo thành chuỗi xoắn DNA.'
+  'trail.dna_helix': '🧬 Vệt Đôi',
+  'trail.dna_helix.desc': 'Pháo xoay tròn và bắn hai luồng hạt sang hai bên tạo thành chuỗi xoắn kép.'
 };

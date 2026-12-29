@@ -44,6 +44,7 @@ export const KO_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ 흐림',
   'weather.blizzard': '❄️ 눈보라 (발사 중지)',
   'weather.thunderstorm': '⚡ 뇌우 (발사 중지)',
+  'scene.effects': '효과',
   'scene.light': '조도: ×{mult}',
   'scene.weather': '날씨: {weather}',
   'scene.variety': '다양성: {cur} / {req}',
@@ -63,6 +64,6 @@ export const KO_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': '중간 속도로 서서히 사라지는 다채로운 입자 꼬리를 남깁니다.',
   'trail.sparkle_flash': '✨ 반짝임 궤적',
   'trail.sparkle_flash.desc': '강하게 깜빡이며 고속으로 흩어졌다가 매우 빠르게 사라지는 불꽃 궤적입니다.',
-  'trail.dna_helix': '🧬 이중 나선 "DNA" 궤적',
+  'trail.dna_helix': '🧬 이중 궤적',
   'trail.dna_helix.desc': '로켓이 회전하며 양옆으로 입자를 분사해 이중 나선 모양을 그립니다.'
 };

@@ -44,6 +44,7 @@ export const CS_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Oblačno',
   'weather.blizzard': '❄️ Vánice (odpal uzavřen)',
   'weather.thunderstorm': '⚡ Bouřka (odpal uzavřen)',
+  'scene.effects': 'Efekty',
   'scene.light': 'Osvětlení: ×{mult}',
   'scene.weather': 'Počasí: {weather}',
   'scene.variety': 'Rozmanitost: {cur} / {req}',
@@ -63,6 +64,6 @@ export const CS_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Zanechává barevnou vlečku částic pohasínajících střední rychlostí.',
   'trail.sparkle_flash': '✨ Jiskřivá stopa',
   'trail.sparkle_flash.desc': 'Silné blikání a vysoká rychlost jisker s velmi rychlým zmizením.',
-  'trail.dna_helix': '🧬 Dvojitá stopa „DNA“',
-  'trail.dna_helix.desc': 'Střela rotuje a vystřeluje do stran dva proudy částic tvořící šroubovici.'
+  'trail.dna_helix': '🧬 Dvojitá stopa',
+  'trail.dna_helix.desc': 'Střela rotuje a vystřeluje do stran dva proudy částic tvořící dvojitou šroubovici.'
 };

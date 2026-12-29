@@ -44,6 +44,7 @@ export const ZH_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ 多云',
   'weather.blizzard': '❄️ 暴风雪（暂停发射）',
   'weather.thunderstorm': '⚡ 雷暴（暂停发射）',
+  'scene.effects': '效果',
   'scene.light': '光照：×{mult}',
   'scene.weather': '天气：{weather}',
   'scene.variety': '多样性：{cur} / {req}',
@@ -63,6 +64,6 @@ export const ZH_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': '在飞行途中留下以中等速度渐隐的彩色粒子尾迹。',
   'trail.sparkle_flash': '✨ 闪烁火花尾迹',
   'trail.sparkle_flash.desc': '高速喷射并剧烈闪烁的火花，会在极短时间内迅速消失。',
-  'trail.dna_helix': '🧬 双螺旋“DNA”尾迹',
-  'trail.dna_helix.desc': '炮弹边旋转边向两侧喷射双股粒子，形成酷似DNA的双螺旋尾迹。'
+  'trail.dna_helix': '🧬 双重尾迹',
+  'trail.dna_helix.desc': '炮弹边旋转边向两侧喷射双股粒子，形成双螺旋尾迹。'
 };

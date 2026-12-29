@@ -1,5 +1,5 @@
 ROOT: d:\creative-common-projects\midnight-lights\src
-TOTAL FILES: 104
+TOTAL FILES: 106
 
 ================================================================================
 FILE: audio/AudioSynth.ts
@@ -4827,7 +4827,7 @@ export const PLANET_TERRAIN: PlanetTerrainModel = {
   waterLevel: 0.44,
   polarSnowStart: 0.12,
   polarSnowFull: 0.04,
-  coldLatitudeThreshold: 0.28,
+  coldLatitudeThreshold: 0.15,
   tropicalBandWidth: 0.22,
   mountainPower: 2.5,
   mountainHeight: 0.36,
@@ -21288,6 +21288,7 @@ export const AR_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ غائم',
   'weather.blizzard': '❄️ عاصفة ثلجية (الإطلاق مغلق)',
   'weather.thunderstorm': '⚡ عاصفة رعدية (الإطلاق مغلق)',
+  'scene.effects': 'التأثيرات',
   'scene.light': 'الإضاءة: ×{mult}',
   'scene.weather': 'الطقس: {weather}',
   'scene.variety': 'التنوع: {cur} / {req}',
@@ -21307,7 +21308,7 @@ export const AR_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'يترك ذيلاً ملوناً من الجسيمات المتلاشية بسرعة متوسطة أثناء الصعود.',
   'trail.sparkle_flash': '✨ أثر متلألئ',
   'trail.sparkle_flash.desc': 'شرارات سريعة عالية الوميض تتلاشى بسرعة كبيرة خلف الصاروخ.',
-  'trail.dna_helix': '🧬 أثر حلزون الحمض النووي',
+  'trail.dna_helix': '🧬 أثر مزدوج',
   'trail.dna_helix.desc': 'يدور الصاروخ ويطلق جسيمات جانبية مزدوجة تشكل حلزوناً مزدوجاً.'
 };
 
@@ -21360,6 +21361,7 @@ export const BE_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Воблачна',
   'weather.blizzard': '❄️ Завея (запуск закрыты)',
   'weather.thunderstorm': '⚡ Навальніца (запуск закрыты)',
+  'scene.effects': 'Эфекты',
   'scene.light': 'Асветленасць: ×{mult}',
   'scene.weather': 'Надвор’е: {weather}',
   'scene.variety': 'Разнастайнасць: {cur} / {req}',
@@ -21379,8 +21381,8 @@ export const BE_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Пакідае каляровы шлейф часціц, якія згасаюць з сярэдняй хуткасцю.',
   'trail.sparkle_flash': '✨ Іскрысты след',
   'trail.sparkle_flash.desc': 'Моцнае мігаценне і высокая хуткасць іскраў з вельмі хуткім знікненнем.',
-  'trail.dna_helix': '🧬 Падвойны след «ДНК»',
-  'trail.dna_helix.desc': 'Снарад круціцца і выстрэльвае ў бакі дзве струмені часціц у выглядзе спіралі.'
+  'trail.dna_helix': '🧬 Падвойны след',
+  'trail.dna_helix.desc': 'Снарад круціцца і выстрэльвае ў бакі дзве струмені часціц у выглядзе падвойнай спіралі.'
 };
 
 ================================================================================
@@ -21432,6 +21434,7 @@ export const BG_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Облачно',
   'weather.blizzard': '❄️ Виелица (изстрелването затворено)',
   'weather.thunderstorm': '⚡ Гръмотевична буря (изстрелването затворено)',
+  'scene.effects': 'Ефекти',
   'scene.light': 'Осветеност: ×{mult}',
   'scene.weather': 'Време: {weather}',
   'scene.variety': 'Разнообразие: {cur} / {req}',
@@ -21451,8 +21454,8 @@ export const BG_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Оставя цветна пътека от частици, които затихват със средна скорост.',
   'trail.sparkle_flash': '✨ Искряща диря',
   'trail.sparkle_flash.desc': 'Силно премигване и висока скорост на искрите с много бързо изчезване.',
-  'trail.dna_helix': '🧬 Двойна диря „ДНК“',
-  'trail.dna_helix.desc': 'Снарядът се върти и изстрелва встрани две струи частици във форма на спирала.'
+  'trail.dna_helix': '🧬 Двойна диря',
+  'trail.dna_helix.desc': 'Снарядът се върти и изстрелва встрани две струи частици във форма на двойна спирала.'
 };
 
 ================================================================================
@@ -21504,6 +21507,7 @@ export const CS_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Oblačno',
   'weather.blizzard': '❄️ Vánice (odpal uzavřen)',
   'weather.thunderstorm': '⚡ Bouřka (odpal uzavřen)',
+  'scene.effects': 'Efekty',
   'scene.light': 'Osvětlení: ×{mult}',
   'scene.weather': 'Počasí: {weather}',
   'scene.variety': 'Rozmanitost: {cur} / {req}',
@@ -21523,8 +21527,8 @@ export const CS_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Zanechává barevnou vlečku částic pohasínajících střední rychlostí.',
   'trail.sparkle_flash': '✨ Jiskřivá stopa',
   'trail.sparkle_flash.desc': 'Silné blikání a vysoká rychlost jisker s velmi rychlým zmizením.',
-  'trail.dna_helix': '🧬 Dvojitá stopa „DNA“',
-  'trail.dna_helix.desc': 'Střela rotuje a vystřeluje do stran dva proudy částic tvořící šroubovici.'
+  'trail.dna_helix': '🧬 Dvojitá stopa',
+  'trail.dna_helix.desc': 'Střela rotuje a vystřeluje do stran dva proudy částic tvořící dvojitou šroubovici.'
 };
 
 ================================================================================
@@ -21576,6 +21580,7 @@ export const DA_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Skyet',
   'weather.blizzard': '❄️ Snestorm (affyringsstop)',
   'weather.thunderstorm': '⚡ Tordenvejr (affyringsstop)',
+  'scene.effects': 'Effekter',
   'scene.light': 'Lys: ×{mult}',
   'scene.weather': 'Vejr: {weather}',
   'scene.variety': 'Variation: {cur} / {req}',
@@ -21595,7 +21600,7 @@ export const DA_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Efterlader et farvet spor af partikler, der fader med middel hastighed.',
   'trail.sparkle_flash': '✨ Gnistrende spor',
   'trail.sparkle_flash.desc': 'Kraftig flimren og høj gnistfart, der forsvinder meget hurtigt.',
-  'trail.dna_helix': '🧬 Dobbeltspor «DNA»',
+  'trail.dna_helix': '🧬 Dobbeltspor',
   'trail.dna_helix.desc': 'Raketten roterer og skyder partikler ud til siderne i en dobbeltspiral.'
 };
 
@@ -21648,6 +21653,7 @@ export const DE_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Bewölkt',
   'weather.blizzard': '❄️ Schneesturm (Start gesperrt)',
   'weather.thunderstorm': '⚡ Gewitter (Start gesperrt)',
+  'scene.effects': 'Effekte',
   'scene.light': 'Licht: ×{mult}',
   'scene.weather': 'Wetter: {weather}',
   'scene.variety': 'Vielfalt: {cur} / {req}',
@@ -21667,7 +21673,7 @@ export const DE_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Hinterlässt eine farbige Partikelspur, die mittelmäßig schnell verblasst.',
   'trail.sparkle_flash': '✨ Funkenschweif',
   'trail.sparkle_flash.desc': 'Starkes Flackern und hohe Funkengeschwindigkeit bei sehr schnellem Verlöschen.',
-  'trail.dna_helix': '🧬 Doppelschweif „DNA“',
+  'trail.dna_helix': '🧬 Doppelschweif',
   'trail.dna_helix.desc': 'Die Rakete rotiert und schießt seitlich zwei Partikelstrahlen als Doppelhelix aus.'
 };
 
@@ -21720,6 +21726,7 @@ export const EL_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Συννεφιά',
   'weather.blizzard': '❄️ Χιονοθύελλα (κλειστή εκτόξευση)',
   'weather.thunderstorm': '⚡ Καταιγίδα (κλειστή εκτόξευση)',
+  'scene.effects': 'Επιδράσεις',
   'scene.light': 'Φωτισμός: ×{mult}',
   'scene.weather': 'Καιρός: {weather}',
   'scene.variety': 'Ποικιλία: {cur} / {req}',
@@ -21739,7 +21746,7 @@ export const EL_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Αφήνει μια έγχρωμη ουρά σωματιδίων που σβήνουν με μέτρια ταχύτητα.',
   'trail.sparkle_flash': '✨ Σπινθηροβόλο ίχνος',
   'trail.sparkle_flash.desc': 'Έντονο τρεμόπαιγμα και υψηλή ταχύτητα σπινθήρων που χάνονται πολύ γρήγορα.',
-  'trail.dna_helix': '🧬 Διπλό ίχνος «DNA»',
+  'trail.dna_helix': '🧬 Διπλό ίχνος',
   'trail.dna_helix.desc': 'Ο πύραυλος περιστρέφεται εκτοξεύοντας πλευρικά δύο δέσμες σωματιδίων σε διπλή έλικα.'
 };
 
@@ -21792,6 +21799,7 @@ export const EN_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Cloudy',
   'weather.blizzard': '❄️ Blizzard (launch closed)',
   'weather.thunderstorm': '⚡ Thunderstorm (launch closed)',
+  'scene.effects': 'Effects',
   'scene.light': 'Light: ×{mult}',
   'scene.weather': 'Weather: {weather}',
   'scene.variety': 'Variety: {cur} / {req}',
@@ -21811,8 +21819,8 @@ export const EN_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Leaves a colorful ribbon of particles that fade out at a moderate pace.',
   'trail.sparkle_flash': '✨ Sparkling Flash Trail',
   'trail.sparkle_flash.desc': 'Intense strobing sparks ejected at high speed with very rapid fade-out.',
-  'trail.dna_helix': '🧬 Double "DNA" Helix Trail',
-  'trail.dna_helix.desc': 'Spins while firing twin particle jets sideways, forming a double DNA spiral.'
+  'trail.dna_helix': '🧬 Double Helix Trail',
+  'trail.dna_helix.desc': 'Spins while firing twin particle jets sideways, forming a double spiral.'
 };
 
 ================================================================================
@@ -21864,6 +21872,7 @@ export const ES_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Nublado',
   'weather.blizzard': '❄️ Ventisca (lanzamiento cerrado)',
   'weather.thunderstorm': '⚡ Tormenta eléctrica (lanzamiento cerrado)',
+  'scene.effects': 'Efectos',
   'scene.light': 'Luz: ×{mult}',
   'scene.weather': 'Clima: {weather}',
   'scene.variety': 'Variedad: {cur} / {req}',
@@ -21883,8 +21892,8 @@ export const ES_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Deja una estela colorida de partículas que se desvanecen a velocidad media.',
   'trail.sparkle_flash': '✨ Estela chispeante',
   'trail.sparkle_flash.desc': 'Fuerte parpadeo y chispas a gran velocidad que desaparecen muy rápido.',
-  'trail.dna_helix': '🧬 Doble hélice «ADN»',
-  'trail.dna_helix.desc': 'El cohete gira disparando chorros laterales dobles que forman espirales de ADN.'
+  'trail.dna_helix': '🧬 Doble estela',
+  'trail.dna_helix.desc': 'El cohete gira disparando chorros laterales dobles que forman una doble espiral.'
 };
 
 ================================================================================
@@ -21936,6 +21945,7 @@ export const FI_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Pilvistä',
   'weather.blizzard': '❄️ Lumimyrsky (laukaisu suljettu)',
   'weather.thunderstorm': '⚡ Ukkosmyrsky (laukaisu suljettu)',
+  'scene.effects': 'Tehosteet',
   'scene.light': 'Valaistus: ×{mult}',
   'scene.weather': 'Sää: {weather}',
   'scene.variety': 'Monipuolisuus: {cur} / {req}',
@@ -21955,7 +21965,7 @@ export const FI_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Jättää värikkään hiukkasvanan, joka hiipuu keskinopeasti.',
   'trail.sparkle_flash': '✨ Kipinöivä vana',
   'trail.sparkle_flash.desc': 'Voimakas välke ja nopeat kipinät, jotka katoavat erittäin nopeasti.',
-  'trail.dna_helix': '🧬 Kaksoiskierre ”DNA”',
+  'trail.dna_helix': '🧬 Kaksoisvana',
   'trail.dna_helix.desc': 'Raketti pyörii ja ampuu sivuille kahta hiukkassuihkua muodostaen kaksoiskierteen.'
 };
 
@@ -22008,6 +22018,7 @@ export const FR_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Nuageux',
   'weather.blizzard': '❄️ Blizzard (tir fermé)',
   'weather.thunderstorm': '⚡ Orage (tir fermé)',
+  'scene.effects': 'Effets',
   'scene.light': 'Luminosité : ×{mult}',
   'scene.weather': 'Météo : {weather}',
   'scene.variety': 'Variété : {cur} / {req}',
@@ -22027,7 +22038,7 @@ export const FR_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Laisse un sillage coloré de particules qui s’estompent à vitesse moyenne.',
   'trail.sparkle_flash': '✨ Traînée étincelante',
   'trail.sparkle_flash.desc': 'Forte scintillation et étincelles rapides qui disparaissent très vite.',
-  'trail.dna_helix': '🧬 Double hélice « ADN »',
+  'trail.dna_helix': '🧬 Double traînée',
   'trail.dna_helix.desc': 'La fusée pivote en projetant deux jets latéraux formant une double spirale.'
 };
 
@@ -22080,6 +22091,7 @@ export const HE_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ מעונן',
   'weather.blizzard': '❄️ סופת שלגים (השיגור סגור)',
   'weather.thunderstorm': '⚡ סופת רעמים (השיגור סגור)',
+  'scene.effects': 'אפקטים',
   'scene.light': 'תאורה: ×{mult}',
   'scene.weather': 'מזג אוויר: {weather}',
   'scene.variety': 'גיוון: {cur} / {req}',
@@ -22099,7 +22111,7 @@ export const HE_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'משאיר שובל צבעוני של חלקיקים הדועכים בקצב בינוני.',
   'trail.sparkle_flash': '✨ שובל ניצוצות',
   'trail.sparkle_flash.desc': 'הבהוב חזק וניצוצות מהירים הנעלמים במהירות רבה.',
-  'trail.dna_helix': '🧬 שובל סליל DNA כפול',
+  'trail.dna_helix': '🧬 שובל כפול',
   'trail.dna_helix.desc': 'הרקטה מסתובבת ויורה חלקיקים לצדדים ליצירת סליל כפול.'
 };
 
@@ -22152,6 +22164,7 @@ export const HI_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ बादल',
   'weather.blizzard': '❄️ बर्फीला तूफान (प्रक्षेपण बंद)',
   'weather.thunderstorm': '⚡ आंधी-तूफान (प्रक्षेपण बंद)',
+  'scene.effects': 'प्रभाव',
   'scene.light': 'रोशनी: ×{mult}',
   'scene.weather': 'मौसम: {weather}',
   'scene.variety': 'विविधता: {cur} / {req}',
@@ -22171,8 +22184,8 @@ export const HI_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'मध्यम गति से फीके पड़ने वाले रंगीन कणों की लकीर छोड़ता है।',
   'trail.sparkle_flash': '✨ चमकती चिंगारी पूंछ',
   'trail.sparkle_flash.desc': 'तेज़ झिलमिलाहट और उच्च गति की चिंगारियां जो बहुत जल्दी गायब हो जाती हैं।',
-  'trail.dna_helix': '🧬 दोहरी "DNA" सर्पिल पूंछ',
-  'trail.dna_helix.desc': 'रॉकेट घूमते हुए दोनों तरफ कण छोड़ता है जिससे DNA जैसी दोहरी सर्पिल बनती है।'
+  'trail.dna_helix': '🧬 दोहरी पूंछ',
+  'trail.dna_helix.desc': 'रॉकेट घूमते हुए दोनों तरफ कण छोड़ता है जिससे दोहरी सर्पिल बनती है।'
 };
 
 ================================================================================
@@ -22224,6 +22237,7 @@ export const HU_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Felhős',
   'weather.blizzard': '❄️ Hóvihar (indítás zárva)',
   'weather.thunderstorm': '⚡ Zivatar (indítás zárva)',
+  'scene.effects': 'Hatások',
   'scene.light': 'Fényerő: ×{mult}',
   'scene.weather': 'Időjárás: {weather}',
   'scene.variety': 'Változatosság: {cur} / {req}',
@@ -22243,7 +22257,7 @@ export const HU_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Közepes sebességgel halványuló színes részecskecsíkot hagy maga után.',
   'trail.sparkle_flash': '✨ Szikrázó csóva',
   'trail.sparkle_flash.desc': 'Erős villogás és nagy sebességű szikrák, amelyek nagyon gyorsan eltűnnek.',
-  'trail.dna_helix': '🧬 Kettős „DNS” csóva',
+  'trail.dna_helix': '🧬 Kettős csóva',
   'trail.dna_helix.desc': 'A rakéta forogva kétoldalt részecskéket lő ki, kettős spirált rajzolva.'
 };
 
@@ -22296,6 +22310,7 @@ export const ID_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Berawan',
   'weather.blizzard': '❄️ Badai salju (peluncuran ditutup)',
   'weather.thunderstorm': '⚡ Badai petir (peluncuran ditutup)',
+  'scene.effects': 'Efek',
   'scene.light': 'Cahaya: ×{mult}',
   'scene.weather': 'Cuaca: {weather}',
   'scene.variety': 'Variasi: {cur} / {req}',
@@ -22315,7 +22330,7 @@ export const ID_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Meninggalkan jejak partikel berwarna yang memudar dengan kecepatan sedang.',
   'trail.sparkle_flash': '✨ Jejak Berkilau',
   'trail.sparkle_flash.desc': 'Kedipan kuat dan percikan cepat yang menghilang dengan sangat singkat.',
-  'trail.dna_helix': '🧬 Jejak Ganda "DNA"',
+  'trail.dna_helix': '🧬 Jejak Ganda',
   'trail.dna_helix.desc': 'Roket berputar sambil menembakkan partikel ke samping membentuk spiral ganda.'
 };
 
@@ -22368,6 +22383,7 @@ export const IT_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Nuvoloso',
   'weather.blizzard': '❄️ Bufera di neve (lancio chiuso)',
   'weather.thunderstorm': '⚡ Temporale (lancio chiuso)',
+  'scene.effects': 'Effetti',
   'scene.light': 'Luce: ×{mult}',
   'scene.weather': 'Meteo: {weather}',
   'scene.variety': 'Varietà: {cur} / {req}',
@@ -22387,7 +22403,7 @@ export const IT_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Lascia una scia di particelle colorate che svaniscono a velocità media.',
   'trail.sparkle_flash': '✨ Scia scintillante',
   'trail.sparkle_flash.desc': 'Forte sfarfallio e scintille ad alta velocità che svaniscono molto rapidamente.',
-  'trail.dna_helix': '🧬 Doppia scia «DNA»',
+  'trail.dna_helix': '🧬 Doppia scia',
   'trail.dna_helix.desc': 'Il razzo ruota sparando due getti laterali che disegnano una doppia elica.'
 };
 
@@ -22440,6 +22456,7 @@ export const JA_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ 曇り',
   'weather.blizzard': '❄️ 猛吹雪 (打上中止)',
   'weather.thunderstorm': '⚡ 雷雨 (打上中止)',
+  'scene.effects': '効果',
   'scene.light': '明るさ: ×{mult}',
   'scene.weather': '天気: {weather}',
   'scene.variety': '多様性: {cur} / {req}',
@@ -22459,7 +22476,7 @@ export const JA_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': '中程度の速さで消える色鮮やかな粒子の尾を引きます。',
   'trail.sparkle_flash': '✨ スパークル軌跡',
   'trail.sparkle_flash.desc': '激しく点滅しながら高速で飛び散り、一瞬で消える火花を残します。',
-  'trail.dna_helix': '🧬 二重らせん「DNA」軌跡',
+  'trail.dna_helix': '🧬 二重軌跡',
   'trail.dna_helix.desc': '回転しながら左右に粒子を噴射し、二重らせん状の軌跡を描きます。'
 };
 
@@ -22512,6 +22529,7 @@ export const KK_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Бұлтты',
   'weather.blizzard': '❄️ Боран (ұшыру жабық)',
   'weather.thunderstorm': '⚡ Найзағай (ұшыру жабық)',
+  'scene.effects': 'Әсерлер',
   'scene.light': 'Жарықтық: ×{mult}',
   'scene.weather': 'Ауа райы: {weather}',
   'scene.variety': 'Әртүрлілік: {cur} / {req}',
@@ -22531,7 +22549,7 @@ export const KK_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Орташа жылдамдықпен сөнетін түрлі-түсті бөлшектер жолағын қалдырады.',
   'trail.sparkle_flash': '✨ Жарқыраған із',
   'trail.sparkle_flash.desc': 'Қатты жыпылықтайтын әрі өте тез жоғалатын жылдам ұшқындар ізі.',
-  'trail.dna_helix': '🧬 «ДНҚ» қос ізі',
+  'trail.dna_helix': '🧬 Қос із',
   'trail.dna_helix.desc': 'Снаряд айналып, екі жаққа бөлшектер шашып, қос спираль жасайды.'
 };
 
@@ -22584,6 +22602,7 @@ export const KO_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ 흐림',
   'weather.blizzard': '❄️ 눈보라 (발사 중지)',
   'weather.thunderstorm': '⚡ 뇌우 (발사 중지)',
+  'scene.effects': '효과',
   'scene.light': '조도: ×{mult}',
   'scene.weather': '날씨: {weather}',
   'scene.variety': '다양성: {cur} / {req}',
@@ -22603,7 +22622,7 @@ export const KO_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': '중간 속도로 서서히 사라지는 다채로운 입자 꼬리를 남깁니다.',
   'trail.sparkle_flash': '✨ 반짝임 궤적',
   'trail.sparkle_flash.desc': '강하게 깜빡이며 고속으로 흩어졌다가 매우 빠르게 사라지는 불꽃 궤적입니다.',
-  'trail.dna_helix': '🧬 이중 나선 "DNA" 궤적',
+  'trail.dna_helix': '🧬 이중 궤적',
   'trail.dna_helix.desc': '로켓이 회전하며 양옆으로 입자를 분사해 이중 나선 모양을 그립니다.'
 };
 
@@ -22656,6 +22675,7 @@ export const NL_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Bewolkt',
   'weather.blizzard': '❄️ Sneeuwstorm (lancering gesloten)',
   'weather.thunderstorm': '⚡ Onweer (lancering gesloten)',
+  'scene.effects': 'Effecten',
   'scene.light': 'Licht: ×{mult}',
   'scene.weather': 'Weer: {weather}',
   'scene.variety': 'Variatie: {cur} / {req}',
@@ -22675,8 +22695,8 @@ export const NL_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Laat een kleurrijk spoor van deeltjes achter dat gematigd snel vervaagt.',
   'trail.sparkle_flash': '✨ Vonkenspoor',
   'trail.sparkle_flash.desc': 'Sterk flikkerende vonken met hoge snelheid die razendsnel verdwijnen.',
-  'trail.dna_helix': '🧬 Dubbel "DNA"-spoor',
-  'trail.dna_helix.desc': 'De vuurpijl draait en schiet zijwaarts twee deeltjesstralen als DNA-spiraal.'
+  'trail.dna_helix': '🧬 Dubbel spoor',
+  'trail.dna_helix.desc': 'De vuurpijl draait en schiet zijwaarts twee deeltjesstralen als dubbele spiraal.'
 };
 
 ================================================================================
@@ -22728,6 +22748,7 @@ export const NO_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Overskyet',
   'weather.blizzard': '❄️ Snøstorm (oppskytning stengt)',
   'weather.thunderstorm': '⚡ Tordenvær (oppskytning stengt)',
+  'scene.effects': 'Effekter',
   'scene.light': 'Lys: ×{mult}',
   'scene.weather': 'Vær: {weather}',
   'scene.variety': 'Variasjon: {cur} / {req}',
@@ -22747,7 +22768,7 @@ export const NO_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Etterlater et fargerikt spor av partikler som falmer i middels tempo.',
   'trail.sparkle_flash': '✨ Gnistrende spor',
   'trail.sparkle_flash.desc': 'Kraftig flimring og høy gnistfart som forsvinner svært raskt.',
-  'trail.dna_helix': '🧬 Dobbeltspor «DNA»',
+  'trail.dna_helix': '🧬 Dobbeltspor',
   'trail.dna_helix.desc': 'Raketten roterer og skyter partikler ut til sidene i en dobbeltspiral.'
 };
 
@@ -22800,6 +22821,7 @@ export const PL_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Pochmurno',
   'weather.blizzard': '❄️ Zamieć (start zamknięty)',
   'weather.thunderstorm': '⚡ Burza (start zamknięty)',
+  'scene.effects': 'Efekty',
   'scene.light': 'Oświetlenie: ×{mult}',
   'scene.weather': 'Pogoda: {weather}',
   'scene.variety': 'Różnorodność: {cur} / {req}',
@@ -22819,8 +22841,8 @@ export const PL_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Pozostawia barwną smugę cząsteczek wygasających ze średnią prędkością.',
   'trail.sparkle_flash': '✨ Iskrzący ślad',
   'trail.sparkle_flash.desc': 'Silne migotanie i szybkie iskry znikające w mgnieniu oka.',
-  'trail.dna_helix': '🧬 Podwójny ślad „DNA”',
-  'trail.dna_helix.desc': 'Pocisk obraca się, wystrzeliwując na boki dwa strumienie tworzące spiralę DNA.'
+  'trail.dna_helix': '🧬 Podwójny ślad',
+  'trail.dna_helix.desc': 'Pocisk obraca się, wystrzeliwując na boki dwa strumienie tworzące podwójną spiralę.'
 };
 
 ================================================================================
@@ -22872,6 +22894,7 @@ export const PT_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Nublado',
   'weather.blizzard': '❄️ Nevasca (lançamento fechado)',
   'weather.thunderstorm': '⚡ Tempestade (lançamento fechado)',
+  'scene.effects': 'Efeitos',
   'scene.light': 'Luz: ×{mult}',
   'scene.weather': 'Clima: {weather}',
   'scene.variety': 'Variedade: {cur} / {req}',
@@ -22891,8 +22914,8 @@ export const PT_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Deixa um rastro colorido de partículas que desaparecem em ritmo médio.',
   'trail.sparkle_flash': '✨ Rastro cintilante',
   'trail.sparkle_flash.desc': 'Forte cintilação e faíscas rápidas que somem muito depressa.',
-  'trail.dna_helix': '🧬 Rastro duplo "DNA"',
-  'trail.dna_helix.desc': 'O foguete gira disparando jatos laterais duplos que formam espirais de DNA.'
+  'trail.dna_helix': '🧬 Rastro duplo',
+  'trail.dna_helix.desc': 'O foguete gira disparando jatos laterais duplos que formam uma espiral dupla.'
 };
 
 ================================================================================
@@ -22944,6 +22967,7 @@ export const RO_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Înnorat',
   'weather.blizzard': '❄️ Viscol (lansare închisă)',
   'weather.thunderstorm': '⚡ Furtună (lansare închisă)',
+  'scene.effects': 'Efecte',
   'scene.light': 'Lumină: ×{mult}',
   'scene.weather': 'Vreme: {weather}',
   'scene.variety': 'Varietate: {cur} / {req}',
@@ -22963,7 +22987,7 @@ export const RO_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Lasă o dâră colorată de particule care se sting cu viteză medie.',
   'trail.sparkle_flash': '✨ Urmă scânteietoare',
   'trail.sparkle_flash.desc': 'Pâlpâire puternică și scântei rapide care dispar foarte repede.',
-  'trail.dna_helix': '🧬 Urmă dublă „ADN”',
+  'trail.dna_helix': '🧬 Urmă dublă',
   'trail.dna_helix.desc': 'Proiectilul se rotește și aruncă lateral două jeturi de particule în spirală dublă.'
 };
 
@@ -23016,6 +23040,7 @@ export const RU_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Облачно',
   'weather.blizzard': '❄️ Метель (запуск закрыт)',
   'weather.thunderstorm': '⚡ Гроза (запуск закрыт)',
+  'scene.effects': 'Эффекты',
   'scene.light': 'Освещённость: ×{mult}',
   'scene.weather': 'Погода: {weather}',
   'scene.variety': 'Разнообразие: {cur} / {req}',
@@ -23035,8 +23060,8 @@ export const RU_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Оставляет цветной шлейф частиц, затухающих со средней скоростью.',
   'trail.sparkle_flash': '✨ Искрящийся след',
   'trail.sparkle_flash.desc': 'Сильное мерцание и высокая скорость искр с очень быстрым исчезновением.',
-  'trail.dna_helix': '🧬 Двойной след «ДНК»',
-  'trail.dna_helix.desc': 'Снаряд вращается и выстреливает в бока две струи частиц, образуя спираль ДНК.'
+  'trail.dna_helix': '🧬 Двойной след',
+  'trail.dna_helix.desc': 'Снаряд вращается и выстреливает в бока две струи частиц, образуя двойную спираль.'
 };
 
 ================================================================================
@@ -23088,6 +23113,7 @@ export const SV_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Molnigt',
   'weather.blizzard': '❄️ Snöstorm (avfyrning stängd)',
   'weather.thunderstorm': '⚡ Åskväder (avfyrning stängd)',
+  'scene.effects': 'Effekter',
   'scene.light': 'Ljus: ×{mult}',
   'scene.weather': 'Väder: {weather}',
   'scene.variety': 'Variation: {cur} / {req}',
@@ -23107,7 +23133,7 @@ export const SV_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Lämnar ett färgglatt spår av partiklar som tonar ut i medelsnabb takt.',
   'trail.sparkle_flash': '✨ Gnistrande spår',
   'trail.sparkle_flash.desc': 'Kraftigt flimmer och snabba gnistor som försvinner mycket snabbt.',
-  'trail.dna_helix': '🧬 Dubbelspår ”DNA”',
+  'trail.dna_helix': '🧬 Dubbelspår',
   'trail.dna_helix.desc': 'Raketen roterar och skjuter partiklar åt sidorna i en dubbelspiral.'
 };
 
@@ -23160,6 +23186,7 @@ export const TH_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ มีเมฆมาก',
   'weather.blizzard': '❄️ พายุหิมะ (ปิดการยิง)',
   'weather.thunderstorm': '⚡ พายุฝนฟ้าคะนอง (ปิดการยิง)',
+  'scene.effects': 'เอฟเฟกต์',
   'scene.light': 'แสงสว่าง: ×{mult}',
   'scene.weather': 'สภาพอากาศ: {weather}',
   'scene.variety': 'ความหลากหลาย: {cur} / {req}',
@@ -23179,8 +23206,8 @@ export const TH_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'ทิ้งรอยอนุภาคหลากสีที่ค่อยๆ จางหายไปด้วยความเร็วปานกลาง',
   'trail.sparkle_flash': '✨ หางประกายไฟระยิบระยับ',
   'trail.sparkle_flash.desc': 'ประกายไฟกะพริบถี่และพุ่งเร็วมาก ก่อนจะจางหายไปในพริบตา',
-  'trail.dna_helix': '🧬 หางเกลียวคู่ "DNA"',
-  'trail.dna_helix.desc': 'พลุหมุนตัวพร้อมยิงอนุภาคออกด้านข้างสองสายเกิดเป็นเกลียวคู่ DNA'
+  'trail.dna_helix': '🧬 หางคู่',
+  'trail.dna_helix.desc': 'พลุหมุนตัวพร้อมยิงอนุภาคออกด้านข้างสองสายเกิดเป็นเกลียวคู่'
 };
 
 ================================================================================
@@ -23232,6 +23259,7 @@ export const TR_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Bulutlu',
   'weather.blizzard': '❄️ Tipi (fırlatma kapalı)',
   'weather.thunderstorm': '⚡ Gök gürültülü fırtına (fırlatma kapalı)',
+  'scene.effects': 'Etkiler',
   'scene.light': 'Işık: ×{mult}',
   'scene.weather': 'Hava: {weather}',
   'scene.variety': 'Çeşitlilik: {cur} / {req}',
@@ -23251,8 +23279,8 @@ export const TR_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Orta hızda sönen renkli parçacıklardan oluşan bir iz bırakır.',
   'trail.sparkle_flash': '✨ Kıvılcımlı İz',
   'trail.sparkle_flash.desc': 'Güçlü titreşimli ve yüksek hızlı kıvılcımlar çok kısa sürede kaybolur.',
-  'trail.dna_helix': '🧬 Çift Sarmal "DNA" İzi',
-  'trail.dna_helix.desc': 'Mermi dönerek yanlara çift parçacık püskürtür ve DNA sarmalı oluşturur.'
+  'trail.dna_helix': '🧬 Çift İz',
+  'trail.dna_helix.desc': 'Mermi dönerek yanlara çift parçacık püskürtür ve çift sarmal oluşturur.'
 };
 
 ================================================================================
@@ -23304,6 +23332,7 @@ export const UK_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Хмарно',
   'weather.blizzard': '❄️ Заметіль (запуск закрито)',
   'weather.thunderstorm': '⚡ Гроза (запуск закрито)',
+  'scene.effects': 'Ефекти',
   'scene.light': 'Освітленість: ×{mult}',
   'scene.weather': 'Погода: {weather}',
   'scene.variety': 'Різноманіття: {cur} / {req}',
@@ -23323,8 +23352,8 @@ export const UK_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Залишає кольоровий шлейф частинок, що згасають із середньою швидкістю.',
   'trail.sparkle_flash': '✨ Іскристий слід',
   'trail.sparkle_flash.desc': 'Сильне мерехтіння та висока швидкість іскор із дуже швидким зникненням.',
-  'trail.dna_helix': '🧬 Подвійний слід «ДНК»',
-  'trail.dna_helix.desc': 'Снаряд обертається та вистрілює в боки два струмені частинок, утворюючи спіраль ДНК.'
+  'trail.dna_helix': '🧬 Подвійний слід',
+  'trail.dna_helix.desc': 'Снаряд обертається та вистрілює в боки два струмені частинок, утворюючи подвійну спіраль.'
 };
 
 ================================================================================
@@ -23376,6 +23405,7 @@ export const VI_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Nhiều mây',
   'weather.blizzard': '❄️ Bão tuyết (đóng phóng)',
   'weather.thunderstorm': '⚡ Giông bão (đóng phóng)',
+  'scene.effects': 'Hiệu ứng',
   'scene.light': 'Ánh sáng: ×{mult}',
   'scene.weather': 'Thời tiết: {weather}',
   'scene.variety': 'Đa dạng: {cur} / {req}',
@@ -23395,8 +23425,8 @@ export const VI_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Để lại dải hạt đầy màu sắc mờ dần với tốc độ vừa phải.',
   'trail.sparkle_flash': '✨ Vệt Tia Lửa Lấp Lánh',
   'trail.sparkle_flash.desc': 'Tia lửa nhấp nháy mạnh ở tốc độ cao và biến mất cực nhanh.',
-  'trail.dna_helix': '🧬 Vệt Xoắn Kép "DNA"',
-  'trail.dna_helix.desc': 'Pháo xoay tròn và bắn hai luồng hạt sang hai bên tạo thành chuỗi xoắn DNA.'
+  'trail.dna_helix': '🧬 Vệt Đôi',
+  'trail.dna_helix.desc': 'Pháo xoay tròn và bắn hai luồng hạt sang hai bên tạo thành chuỗi xoắn kép.'
 };
 
 ================================================================================
@@ -23448,6 +23478,7 @@ export const ZH_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ 多云',
   'weather.blizzard': '❄️ 暴风雪（暂停发射）',
   'weather.thunderstorm': '⚡ 雷暴（暂停发射）',
+  'scene.effects': '效果',
   'scene.light': '光照：×{mult}',
   'scene.weather': '天气：{weather}',
   'scene.variety': '多样性：{cur} / {req}',
@@ -23467,8 +23498,8 @@ export const ZH_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': '在飞行途中留下以中等速度渐隐的彩色粒子尾迹。',
   'trail.sparkle_flash': '✨ 闪烁火花尾迹',
   'trail.sparkle_flash.desc': '高速喷射并剧烈闪烁的火花，会在极短时间内迅速消失。',
-  'trail.dna_helix': '🧬 双螺旋“DNA”尾迹',
-  'trail.dna_helix.desc': '炮弹边旋转边向两侧喷射双股粒子，形成酷似DNA的双螺旋尾迹。'
+  'trail.dna_helix': '🧬 双重尾迹',
+  'trail.dna_helix.desc': '炮弹边旋转边向两侧喷射双股粒子，形成双螺旋尾迹。'
 };
 
 ================================================================================
@@ -23531,6 +23562,7 @@ export type UiKey =
   | 'weather.cloudy'
   | 'weather.blizzard'
   | 'weather.thunderstorm'
+  | 'scene.effects'
   | 'scene.light'
   | 'scene.weather'
   | 'scene.variety'
@@ -23654,6 +23686,7 @@ import { applySavedProgress, saveWorldProgress } from './sim/SaveManager';
 import {
   getLightMultiplier,
   getLocalHour,
+  getSettlementWind,
   isWeatherLocked,
   updateWorldSim
 } from './sim/WorldSim';
@@ -23661,6 +23694,7 @@ import type { WorldState } from './types/world';
 import { GuideModal } from './ui/GuideModal';
 import { HudController } from './ui/HudController';
 import { LanguagePicker } from './ui/LanguagePicker';
+import { MapInputHandler } from './ui/MapInputHandler';
 import { MapShader } from './ui/MapShader';
 import { SoundControl } from './ui/SoundControl';
 
@@ -23707,7 +23741,18 @@ async function runCityGeneration(arch: Parameters<typeof scene3d.loadDistrict>[0
 
 const hud = new HudController(state, {
   onSelectDistrictInScene: (dist, settlement) => {
-    void runCityGeneration(dist.architecture, settlement.xNorm, settlement.yNorm);
+    const firstStruct = settlement.districts.at(0)?.architecture.structure;
+    if (firstStruct && !dist.architecture.structure) {
+      dist.architecture.structure = firstStruct;
+    }
+    void runCityGeneration(dist.architecture, settlement.xNorm, settlement.yNorm).then(() => {
+      const builtStruct = dist.architecture.structure;
+      if (builtStruct) {
+        for (const item of settlement.districts) {
+          item.architecture.structure = builtStruct;
+        }
+      }
+    });
   }
 });
 
@@ -23726,13 +23771,14 @@ const devEditor = import.meta.env.DEV
 
 function switchView(view: 'map' | 'scene3d'): void {
   state.activeView = view;
+  mapPanelEl.classList.remove('hidden');
   if (view === 'map') {
     audio.stopAll();
     scene3d.clearPyrotechnics();
     workspaceEl.classList.remove('hidden');
+    workspaceEl.classList.remove('scene-mode');
     mapViewportEl.classList.remove('hidden');
     sceneContainer.classList.add('hidden');
-    mapPanelEl.classList.remove('hidden');
     firePanelEl.classList.add('hidden');
     backToMapBtn?.classList.add('hidden');
     resize();
@@ -23740,7 +23786,9 @@ function switchView(view: 'map' | 'scene3d'): void {
     const s = hud.getSelectedSettlement();
     const d = hud.getSelectedDistrict();
     if (!s || !d) return;
-    workspaceEl.classList.add('hidden');
+    workspaceEl.classList.remove('hidden');
+    workspaceEl.classList.add('scene-mode');
+    mapViewportEl.classList.add('hidden');
     sceneContainer.classList.remove('hidden');
     firePanelEl.classList.remove('hidden');
     if (backToMapBtn) {
@@ -23792,12 +23840,20 @@ function resize(): void {
   scene3d.resize();
 }
 
+new MapInputHandler(mapViewportEl, mapGlCanvas, state, devEditor, {
+  onRefreshUI: () => {
+    mapShader.markOverlayDirty();
+    hud.refresh();
+  },
+  onEnterScene: () => switchView('scene3d')
+});
+
 window.addEventListener('resize', resize);
 backToMapBtn?.addEventListener('click', () => switchView('map'));
 
 document.getElementById('enter-city-btn')?.addEventListener('click', () => {
   const s = hud.getSelectedSettlement();
-  if (s && !isWeatherLocked(s)) switchView('scene3d');
+  if (s) switchView('scene3d');
 });
 
 function triggerManualFire(): void {
@@ -23857,6 +23913,14 @@ window.addEventListener('pointerdown', unlockAudioOnFirstGesture, { passive: tru
 window.addEventListener('keydown', unlockAudioOnFirstGesture, { passive: true });
 
 window.addEventListener('keydown', (e) => {
+  if (e.code === 'Escape' && !e.repeat) {
+    if (document.querySelector('.dev-modal-backdrop:not(.hidden)')) return;
+    if (state.activeView === 'scene3d') {
+      e.preventDefault();
+      switchView('map');
+    }
+    return;
+  }
   if (e.code === 'Space' && !e.repeat) {
     const tag = (e.target as HTMLElement)?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -23907,7 +23971,17 @@ function loop(now: number): void {
     const d = hud.getSelectedDistrict();
     if (s && d) {
       const localH = getLocalHour(state, s.xNorm);
-      scene3d.setEnvironment(getLightMultiplier(localH), s.latitude, localH, s.yNorm, s.weather, s.cloudDensity);
+      const wind = getSettlementWind(state, s.xNorm, s.yNorm, elapsed);
+      scene3d.setEnvironment(
+        getLightMultiplier(localH),
+        s.latitude,
+        localH,
+        s.yNorm,
+        s.weather,
+        s.cloudDensity,
+        wind.vx,
+        wind.vy
+      );
       scene3d.updateAndRender(dt, elapsed, (shellId, distance, pan) =>
         audio.playExplosion(shellId, distance, pan)
       );
@@ -24064,12 +24138,13 @@ FILE: scene3d/FireworkScene.ts
 ================================================================================
 import { sampleBiomeAt, type BiomeSample } from '../data/planetMap';
 import { SHELL_CATALOG, type RocketTrailId, type ShellId } from '../types/fireworks';
-import type { DistrictArchitecture, LatitudeZone } from '../types/world';
+import type { DistrictArchitecture, LatitudeZone, WeatherHazard } from '../types/world';
 import { buildDistrictMesh, type CityMeshData } from './CityBuilder';
 import { mat4LookAt, mat4Multiply, mat4Perspective } from './mat4';
 import { MAX_3D_PARTICLES, ParticleSystem3D } from './ParticleSystem3D';
 import { SCENE_FS_SRC, SCENE_VS_SRC, SKY_FS_SRC, SKY_VS_SRC } from './sceneShaders';
 import { Starfield } from './Starfield';
+import { WeatherParticles3D } from './WeatherParticles3D';
 
 export class FireworkScene {
   private canvas: HTMLCanvasElement;
@@ -24105,11 +24180,18 @@ export class FireworkScene {
 
   private skyRgb = [0.02, 0.04, 0.08];
   private dayFactor = 0;
-  private cloudCover = 0.25;
-  private targetCloudCover = 0.25;
+  private activeWeather: WeatherHazard = 'clear';
+  private lightningFlash = 0;
+  private lightningTimer = 3.2;
+  private cloudCover = 0.08;
+  private targetCloudCover = 0.08;
+  private cloudDrift = [0, 0];
+  private windDir = [0.95, 0.3];
+  private windSpeed = 0.003;
   private sunDir = [0.3, 0.85, 0.4];
   private sunSkyDir = [0.3, 0.85, 0.4];
   private starfield!: Starfield;
+  private weatherParticles!: WeatherParticles3D;
   
   private burstPos = new Array(0, 0, 0);
   private burstCol = new Array(0, 0, 0);
@@ -24176,6 +24258,7 @@ export class FireworkScene {
     this.aNormLoc = gl.getAttribLocation(this.program, 'aNorm');
     this.aColLoc = gl.getAttribLocation(this.program, 'aCol');
     this.starfield = new Starfield(gl);
+    this.weatherParticles = new WeatherParticles3D(gl);
 
     const defaultArch: DistrictArchitecture = {
       seed: 1, layout: 'village', launchPos: { x: 0, y: 0.6, z: 0 }, maxHeight: 12, density: 1
@@ -24204,7 +24287,10 @@ export class FireworkScene {
   }
 
   private getCacheKey(arch: DistrictArchitecture, xNorm: number, yNorm: number): string {
-    return `${arch.cityId || ''}:${arch.seed}:${arch.tier || ''}:${arch.layout}:${arch.population || 0}:${xNorm.toFixed(3)}:${yNorm.toFixed(3)}`;
+    if (arch.cityId) {
+      return `city:${arch.cityId}:${arch.tier || ''}:${arch.layout}:${xNorm.toFixed(3)}:${yNorm.toFixed(3)}`;
+    }
+    return `${arch.seed}:${arch.tier || ''}:${arch.layout}:${arch.population || 0}:${xNorm.toFixed(3)}:${yNorm.toFixed(3)}`;
   }
 
   hasCachedDistrict(arch: DistrictArchitecture, xNorm: number, yNorm: number): boolean {
@@ -24279,13 +24365,26 @@ export class FireworkScene {
 
   setEnvironment(
     lightMult: number, latitude: LatitudeZone, localHour = 12, yNorm = 0.5,
-    weather = 'clear', cloudDensity = 0
+    weather: WeatherHazard = 'clear', cloudDensity = 0, windVx = 0.003, windVy = 0.001
   ): void {
+    this.activeWeather = weather;
     const dayFactor = Math.max(0, Math.min(1, (1 - lightMult) / 0.8));
     this.dayFactor = dayFactor;
 
-    const minCover = weather === 'blizzard' || weather === 'thunderstorm' ? 0.85 : weather === 'cloudy' ? 0.52 : 0.22;
-    this.targetCloudCover = Math.max(minCover, Math.min(0.96, cloudDensity * 1.15));
+    const wMag = Math.hypot(windVx, windVy);
+    if (wMag > 1e-6) {
+      this.windDir = [windVx / wMag, windVy / wMag];
+      this.windSpeed = wMag;
+    }
+
+    const minCover =
+      weather === 'blizzard' || weather === 'thunderstorm'
+        ? 0.88
+        : weather === 'cloudy'
+          ? 0.54
+          : 0.04;
+    const maxCover = weather === 'clear' ? 0.14 : 0.96;
+    this.targetCloudCover = Math.max(minCover, Math.min(maxCover, cloudDensity * 1.25));
 
     const hourAngle = ((localHour - 12) / 12) * Math.PI;
     const latAngle = (0.5 - yNorm) * Math.PI * 0.82;
@@ -24311,11 +24410,22 @@ export class FireworkScene {
     const clearB = baseB + dayFactor * 0.86;
     const overcast = 0.12 + dayFactor * 0.46;
     const mute = this.cloudCover * 0.68;
-    this.skyRgb = [
-      clearR * (1 - mute) + overcast * mute,
-      clearG * (1 - mute) + (overcast + 0.02) * mute,
-      clearB * (1 - mute) + (overcast + 0.05) * mute
-    ];
+    let sr = clearR * (1 - mute) + overcast * mute;
+    let sg = clearG * (1 - mute) + (overcast + 0.02) * mute;
+    let sb = clearB * (1 - mute) + (overcast + 0.05) * mute;
+
+    if (weather === 'blizzard') {
+      const snowSky = 0.24 + dayFactor * 0.48;
+      sr = sr * 0.35 + snowSky * 0.92 * 0.65;
+      sg = sg * 0.35 + snowSky * 0.96 * 0.65;
+      sb = sb * 0.35 + (snowSky + 0.06) * 0.65;
+    } else if (weather === 'thunderstorm') {
+      sr = sr * 0.55 + this.lightningFlash * 0.42;
+      sg = sg * 0.58 + this.lightningFlash * 0.46;
+      sb = sb * 0.68 + this.lightningFlash * 0.58;
+    }
+
+    this.skyRgb = [sr, sg, sb];
   }
 
   getCameraMetrics(wx: number, wy: number, wz: number): { dist: number; pan: number } {
@@ -24461,6 +24571,40 @@ export class FireworkScene {
     this.particles.update(dt, elapsed);
     this.burstIntensity = Math.max(0, this.burstIntensity - dt * 1.8);
     this.cloudCover += (this.targetCloudCover - this.cloudCover) * Math.min(1, dt * 0.45);
+    const windBoost = this.activeWeather === 'blizzard' ? 1.85 : this.activeWeather === 'thunderstorm' ? 1.45 : 1.0;
+    const driftScale = Math.max(0.018, Math.min(0.11, this.windSpeed * 11.5 * windBoost));
+    this.cloudDrift[0] += this.windDir[0] * driftScale * dt;
+    this.cloudDrift[1] += this.windDir[1] * driftScale * dt;
+
+    if (this.activeWeather === 'thunderstorm') {
+      this.lightningTimer -= dt;
+      if (this.lightningTimer <= 0) {
+        this.lightningFlash = 1.0;
+        this.lightningTimer = 2.4 + Math.random() * 5.2;
+        const angle = Math.random() * Math.PI * 2;
+        this.burstPos = [
+          this.lookTarget[0] + Math.cos(angle) * 55,
+          68,
+          this.lookTarget[2] + Math.sin(angle) * 55
+        ];
+        this.burstCol = [0.72, 0.84, 1.0];
+        this.burstIntensity = 1.15;
+      } else {
+        this.lightningFlash = Math.max(0, this.lightningFlash - dt * 4.2);
+      }
+    } else {
+      this.lightningFlash = 0;
+    }
+
+    this.weatherParticles.update(
+      dt,
+      elapsed,
+      this.activeWeather,
+      this.windDir,
+      this.lookTarget[0],
+      this.lookTarget[2],
+      this.dayFactor
+    );
 
     const gl = this.gl;
     gl.clearColor(this.skyRgb[0], this.skyRgb[1], this.skyRgb[2], 1.0);
@@ -24487,6 +24631,7 @@ export class FireworkScene {
       this.dayFactor, this.cloudCover, elapsed
     );
     this.drawBuffers();
+    this.weatherParticles.render(this.aPosLoc, this.aNormLoc, this.aColLoc, this.uPointLoc);
   }
 
   private drawBuffers(): void {
@@ -24586,6 +24731,8 @@ export class FireworkScene {
     gl.uniform1f(gl.getUniformLocation(this.skyProgram, 'uTime'), elapsed);
     gl.uniform1f(gl.getUniformLocation(this.skyProgram, 'uDayFactor'), this.dayFactor);
     gl.uniform1f(gl.getUniformLocation(this.skyProgram, 'uCloudCover'), this.cloudCover);
+    gl.uniform2f(gl.getUniformLocation(this.skyProgram, 'uCloudDrift'), this.cloudDrift[0], this.cloudDrift[1]);
+    gl.uniform2f(gl.getUniformLocation(this.skyProgram, 'uWindDir'), this.windDir[0], this.windDir[1]);
     gl.uniform3f(gl.getUniformLocation(this.skyProgram, 'uSunDir'), this.sunSkyDir[0], this.sunSkyDir[1], this.sunSkyDir[2]);
     gl.uniform3f(gl.getUniformLocation(this.skyProgram, 'uSkyCol'), this.skyRgb[0], this.skyRgb[1], this.skyRgb[2]);
 
@@ -25213,6 +25360,143 @@ export class Starfield {
     gl.drawArrays(gl.POINTS, 0, this.brightCount);
     gl.uniform1f(uPointLoc, 34.0);
     gl.drawArrays(gl.POINTS, this.brightCount, this.count - this.brightCount);
+    gl.depthMask(true);
+  }
+}
+
+================================================================================
+FILE: scene3d/WeatherParticles3D.ts
+================================================================================
+import type { WeatherHazard } from '../types/world';
+
+const MAX_WEATHER_PARTICLES = 2600;
+const BOX_HALF_XZ = 72;
+const BOX_MIN_Y = 0.2;
+const BOX_MAX_Y = 58;
+
+export class WeatherParticles3D {
+  private posBuf: WebGLBuffer;
+  private colBuf: WebGLBuffer;
+  private positions = new Float32Array(MAX_WEATHER_PARTICLES * 3);
+  private colors = new Float32Array(MAX_WEATHER_PARTICLES * 4);
+  private speeds = new Float32Array(MAX_WEATHER_PARTICLES);
+  private phases = new Float32Array(MAX_WEATHER_PARTICLES);
+  private activeCount = 0;
+  private currentType: WeatherHazard = 'clear';
+
+  constructor(private gl: WebGLRenderingContext) {
+    this.posBuf = gl.createBuffer()!;
+    this.colBuf = gl.createBuffer()!;
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.posBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, this.positions.byteLength, gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.colBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, this.colors.byteLength, gl.DYNAMIC_DRAW);
+  }
+
+  private seedParticles(type: WeatherHazard, centerX: number, centerZ: number): void {
+    this.currentType = type;
+    if (type !== 'blizzard' && type !== 'thunderstorm') {
+      this.activeCount = 0;
+      return;
+    }
+    this.activeCount = type === 'blizzard' ? 2400 : 1800;
+    for (let i = 0; i < this.activeCount; i++) {
+      this.positions[i * 3] = centerX + (Math.random() * 2 - 1) * BOX_HALF_XZ;
+      this.positions[i * 3 + 1] = BOX_MIN_Y + Math.random() * (BOX_MAX_Y - BOX_MIN_Y);
+      this.positions[i * 3 + 2] = centerZ + (Math.random() * 2 - 1) * BOX_HALF_XZ;
+      this.speeds[i] = 0.78 + Math.random() * 0.48;
+      this.phases[i] = Math.random() * Math.PI * 2;
+    }
+  }
+
+  update(
+    dt: number,
+    elapsed: number,
+    weather: WeatherHazard,
+    windDir: number[],
+    centerX: number,
+    centerZ: number,
+    dayFactor: number
+  ): void {
+    if (weather !== this.currentType) {
+      this.seedParticles(weather, centerX, centerZ);
+    }
+    if (this.activeCount === 0) return;
+
+    const isSnow = weather === 'blizzard';
+    const wx = windDir[0] ?? 0.9;
+    const wz = windDir[1] ?? 0.3;
+
+    // При метели сильный боковой ветер сносит снег под острым углом (горизонталь быстрее падения)
+    const horizSpeed = isSnow ? 29.0 : 14.5;
+    const fallSpeed = isSnow ? 11.5 : 34.0;
+
+    const r = isSnow ? 0.86 + dayFactor * 0.12 : 0.62 + dayFactor * 0.22;
+    const g = isSnow ? 0.92 + dayFactor * 0.07 : 0.74 + dayFactor * 0.18;
+    const b = isSnow ? 1.0 : 0.92 + dayFactor * 0.08;
+    const baseAlpha = isSnow ? 0.82 : 0.48;
+
+    for (let i = 0; i < this.activeCount; i++) {
+      const i3 = i * 3;
+      const i4 = i * 4;
+      const sp = this.speeds[i];
+      const ph = this.phases[i];
+
+      const swirl = isSnow ? Math.sin(elapsed * 3.4 + ph) * 2.8 : 0;
+      const perpX = -wz;
+      const perpZ = wx;
+
+      let px = this.positions[i3] + (wx * horizSpeed * sp + perpX * swirl) * dt;
+      let py = this.positions[i3 + 1] - fallSpeed * sp * dt;
+      let pz = this.positions[i3 + 2] + (wz * horizSpeed * sp + perpZ * swirl) * dt;
+
+      if (py < BOX_MIN_Y) {
+        py = BOX_MAX_Y - Math.random() * 4.0;
+        px = centerX + (Math.random() * 2 - 1) * BOX_HALF_XZ;
+        pz = centerZ + (Math.random() * 2 - 1) * BOX_HALF_XZ;
+      }
+
+      const dx = px - centerX;
+      const dz = pz - centerZ;
+      if (dx > BOX_HALF_XZ) px -= BOX_HALF_XZ * 2;
+      else if (dx < -BOX_HALF_XZ) px += BOX_HALF_XZ * 2;
+      if (dz > BOX_HALF_XZ) pz -= BOX_HALF_XZ * 2;
+      else if (dz < -BOX_HALF_XZ) pz += BOX_HALF_XZ * 2;
+
+      this.positions[i3] = px;
+      this.positions[i3 + 1] = py;
+      this.positions[i3 + 2] = pz;
+
+      const fadeH = Math.min(1, (py - BOX_MIN_Y) / 3.0) * Math.min(1, (BOX_MAX_Y - py) / 5.0);
+      this.colors[i4] = r;
+      this.colors[i4 + 1] = g;
+      this.colors[i4 + 2] = b;
+      this.colors[i4 + 3] = baseAlpha * fadeH;
+    }
+  }
+
+  render(aPosLoc: number, aNormLoc: number, aColLoc: number, uPointLoc: WebGLUniformLocation): void {
+    if (this.activeCount === 0) return;
+    const gl = this.gl;
+    const isSnow = this.currentType === 'blizzard';
+
+    gl.disableVertexAttribArray(aNormLoc);
+    gl.vertexAttrib3f(aNormLoc, 0, 1, 0);
+    gl.uniform1f(uPointLoc, isSnow ? 5.2 : 3.2);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.posBuf);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.positions.subarray(0, this.activeCount * 3));
+    gl.enableVertexAttribArray(aPosLoc);
+    gl.vertexAttribPointer(aPosLoc, 3, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.colBuf);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.colors.subarray(0, this.activeCount * 4));
+    gl.enableVertexAttribArray(aColLoc);
+    gl.vertexAttribPointer(aColLoc, 4, gl.FLOAT, false, 0, 0);
+
+    gl.depthMask(false);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.drawArrays(gl.POINTS, 0, this.activeCount);
     gl.depthMask(true);
   }
 }
@@ -26744,7 +27028,9 @@ export const SCENE_FS_SRC = `
       }
     } else {
       float horizDist = length(vWorldXZ);
-      float fogFactor = clamp((horizDist - 260.0) / 380.0, 0.0, 1.0);
+      float fogStart = mix(260.0, 180.0, smoothstep(0.65, 0.96, uCloudCover));
+      float fogSpan = mix(380.0, 320.0, smoothstep(0.65, 0.96, uCloudCover));
+      float fogFactor = clamp((horizDist - fogStart) / fogSpan, 0.0, 1.0);
       vec3 finalRgb = mix(vCol.rgb, uSkyCol, fogFactor);
       gl_FragColor = vec4(finalRgb, vCol.a);
     }
@@ -26771,6 +27057,8 @@ export const SKY_FS_SRC = `
   uniform float uTime;
   uniform float uDayFactor;
   uniform float uCloudCover;
+  uniform vec2 uCloudDrift;
+  uniform vec2 uWindDir;
   uniform vec3 uSunDir;
   uniform vec3 uSkyCol;
 
@@ -26824,27 +27112,29 @@ export const SKY_FS_SRC = `
     col += sunCol * (sunGlow + sunCore * 1.15) * sunVis;
 
     vec2 skyUv = dir.xz / (max(0.02, elev) + 0.20);
-    vec2 drift = vec2(uTime * 0.032, uTime * 0.014);
+    vec2 drift = uCloudDrift;
+    vec2 wDir = normalize(uWindDir + vec2(0.0001));
+    vec2 wPerp = vec2(-wDir.y, wDir.x);
     float horizonFade = smoothstep(-0.03, 0.11, elev);
 
-    // 1. Высокие перистые облака (вытянутые ветром волокна и перья, видны даже в ясный день)
-    vec2 cirrusUv = vec2(skyUv.x * 0.55 + skyUv.y * 0.35, skyUv.y * 2.4 - skyUv.x * 1.1);
-    float cStreak = fbm(cirrusUv * 1.35 + drift * 0.6);
-    float cWisps = fbm(cirrusUv * 3.6 - drift * 0.9 + vec2(5.2, 1.8));
-    float cirrusMask = smoothstep(0.44, 0.72, cStreak * 0.68 + cWisps * 0.32) * horizonFade * (1.0 - uCloudCover * 0.65);
-    vec3 cirrusCol = mix(vec3(0.14, 0.18, 0.28), vec3(0.98, 0.99, 1.0), uDayFactor);
-    col = mix(col, cirrusCol, cirrusMask * mix(0.28, 0.52, uDayFactor));
+    // 1. Высокие редкие перистые облака, вытянутые вдоль ветра (видны в ясную погоду)
+    vec2 cirrusUv = vec2(dot(skyUv, wDir) * 0.42, dot(skyUv, wPerp) * 2.6);
+    float cStreak = fbm(cirrusUv * 1.25 - vec2(length(drift) * 0.45, 0.0));
+    float cWisps = fbm(cirrusUv * 3.4 - vec2(length(drift) * 0.75, 0.0) + vec2(5.2, 1.8));
+    float cirrusMask = smoothstep(0.54, 0.78, cStreak * 0.68 + cWisps * 0.32) * horizonFade * (1.0 - uCloudCover * 0.75);
+    vec3 cirrusCol = mix(vec3(0.15, 0.20, 0.31), vec3(0.98, 0.99, 1.0), uDayFactor);
+    col = mix(col, cirrusCol, cirrusMask * mix(0.30, 0.56, uDayFactor));
 
-    // 2. Кучевые облака и наплывающий облачный фронт
-    float shape = fbm(skyUv * 0.95 + drift);
-    float puffs = fbm(skyUv * 2.55 - drift * 1.3 + vec2(3.1, 7.4));
-    float detail = noise(skyUv * 6.8 + drift * 2.0);
-    float frontGrad = clamp(0.5 + dot(normalize(dir.xz + vec2(0.0001)), vec2(0.7, 0.7)) * 0.35, 0.0, 1.0);
-    float localCover = clamp(uCloudCover * mix(0.75, 1.35, frontGrad), 0.0, 1.0);
+    // 2. Кучевые облака, летящие по ветру с карты (крайне редкие при ясно, плотные при облачно)
+    float shape = fbm(skyUv * 0.88 - drift);
+    float puffs = fbm(skyUv * 2.45 - drift * 1.22 + vec2(3.1, 7.4));
+    float detail = noise(skyUv * 6.5 - drift * 1.65);
+    float frontGrad = clamp(0.5 + dot(normalize(dir.xz + vec2(0.0001)), wDir) * 0.32, 0.0, 1.0);
+    float localCover = clamp(uCloudCover * mix(0.78, 1.32, frontGrad), 0.0, 1.0);
 
     float raw = shape * 0.64 + puffs * 0.26 + detail * 0.10;
-    float edge = mix(0.46, 0.22, localCover);
-    float alpha = smoothstep(edge, edge + 0.14, raw) * horizonFade;
+    float edge = mix(0.67, 0.24, smoothstep(0.12, 0.85, localCover));
+    float alpha = smoothstep(edge, edge + 0.13, raw) * horizonFade;
 
     float nightFactor = smoothstep(0.42, 0.04, uDayFactor);
     if (nightFactor > 0.01 && dir.y > 0.03) {
@@ -26901,6 +27191,7 @@ export function createInitialWorld(seeds: SettlementSeed[]): WorldState {
   const settlements: Settlement[] = seeds.map((s) => {
     const sharedPositions = s.districts.map((item) => ({ ...item.launchPos }));
     const totalPop = s.districts.reduce((acc, item) => acc + item.population, 0);
+    const citySeed = s.districts.at(0)?.seed ?? 1;
     return {
       id: s.id,
       xNorm: s.xNorm,
@@ -26916,7 +27207,7 @@ export function createInitialWorld(seeds: SettlementSeed[]): WorldState {
         optimalIntervalSec: d.optimalIntervalSec,
         architecture: {
           cityId: s.id,
-          seed: d.seed,
+          seed: citySeed,
           layout: d.layout,
           tier: s.tier,
           population: totalPop,
@@ -27328,6 +27619,7 @@ import {
 } from './FireworkEconomy';
 
 const SAVE_STORAGE_KEY = 'midnight-lights.save.v1';
+let isResettingProgress = false;
 
 interface SavedDistrictData {
   autoMortars: number;
@@ -27369,6 +27661,7 @@ function filterValidTrails(list: unknown): RocketTrailId[] {
 }
 
 export function saveWorldProgress(state: WorldState): void {
+  if (isResettingProgress) return;
   if (!state.settlements || state.settlements.length === 0) return;
   try {
     const districts: Record<string, SavedDistrictData> = {};
@@ -27492,6 +27785,7 @@ export function applySavedProgress(state: WorldState): boolean {
 }
 
 export function resetWorldProgress(): void {
+  isResettingProgress = true;
   try {
     window.localStorage.removeItem(SAVE_STORAGE_KEY);
   } catch {
@@ -27543,6 +27837,25 @@ export function getWindAt(xNorm: number, yNorm: number, elapsed: number): { vx: 
   const vx = 0.003 + Math.sin(yNorm * 5 + elapsed * 0.04) * 0.002;
   const vy = Math.cos(xNorm * 4 + elapsed * 0.03) * 0.0015;
   return { vx, vy };
+}
+
+export function getSettlementWind(
+  state: WorldState,
+  xNorm: number,
+  yNorm: number,
+  elapsed: number
+): { vx: number; vy: number } {
+  let bestCov = 0;
+  let bestWind: { vx: number; vy: number } | null = null;
+  for (let idx = 0; idx < state.clouds.length; idx++) {
+    const c = state.clouds.at(idx)!;
+    const cov = getCloudCoverageAt(c, idx, xNorm, yNorm);
+    if (cov > bestCov) {
+      bestCov = cov;
+      bestWind = { vx: c.vx, vy: c.vy };
+    }
+  }
+  return bestWind ?? getWindAt(xNorm, yNorm, elapsed);
 }
 
 export interface CloudLobe {
@@ -27704,6 +28017,28 @@ FILE: style.css
   margin: 0;
   padding: 0;
   user-select: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(88, 134, 214, 0.42) rgba(6, 13, 28, 0.45);
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(6, 13, 28, 0.45);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(88, 134, 214, 0.38);
+  border-radius: 999px;
+  border: 1px solid rgba(130, 180, 255, 0.14);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 168, 255, 0.65);
 }
 
 body, html {
@@ -27728,23 +28063,46 @@ body, html {
 
 
 .hud-top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px;
-  background: rgba(6, 12, 26, 0.88);
-  border-bottom: 1px solid rgba(130, 180, 255, 0.2);
+  padding: 8px 14px;
+  background: rgba(6, 12, 26, 0.9);
+  border: 1px solid rgba(130, 180, 255, 0.22);
+  border-radius: 12px;
 }
 
-.hud-left,
+.hud-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.hud-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
 .hud-right {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  justify-content: flex-end;
+  gap: 8px;
   pointer-events: auto;
+}
+
+.joy-center-pill {
+  padding: 7px 18px;
+  border-color: rgba(255, 208, 0, 0.45);
+  background: rgba(14, 26, 52, 0.95);
+  box-shadow: 0 0 18px rgba(255, 208, 0, 0.14);
 }
 
 .lang-picker {
@@ -27763,7 +28121,7 @@ body, html {
 .lang-popup {
   position: absolute;
   top: calc(100% + 6px);
-  inset-inline-start: 0;
+  inset-inline-end: 0;
   width: 220px;
   max-width: calc(100vw - 24px);
   background: rgba(8, 16, 32, 0.97);
@@ -27778,8 +28136,8 @@ body, html {
 }
 
 [dir="rtl"] .lang-popup {
-  left: auto;
-  right: 0;
+  right: auto;
+  left: 0;
 }
 
 .lang-search {
@@ -27833,8 +28191,7 @@ body, html {
   pointer-events: auto;
 }
 
-.sound-trigger,
-.freeze-time-btn {
+.sound-trigger {
   padding: 6px 10px;
   font-size: 0.85rem;
   line-height: 1.1;
@@ -27842,11 +28199,49 @@ body, html {
   pointer-events: auto;
 }
 
-.freeze-time-btn.active {
+.clock-freeze-btn {
+  padding: 2px 6px;
+  margin-inline-start: 4px;
+  font-size: 0.8rem;
+  line-height: 1.1;
+  border-radius: 6px;
+  opacity: 0.48;
+  background: rgba(25, 48, 88, 0.55);
+  border: 1px solid rgba(130, 180, 255, 0.25);
+  color: #cfe2ff;
+  pointer-events: auto;
+  transition: opacity 0.16s ease, border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.clock-freeze-btn:hover {
+  opacity: 0.95;
+  border-color: #ffd000;
+  color: #ffd000;
+}
+
+.clock-freeze-btn.active {
+  opacity: 0.95;
   border-color: #ffd000;
   background: #23437a;
   color: #ffd000;
-  font-weight: 700;
+}
+
+.sidebar-reset-btn {
+  margin-top: auto;
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  opacity: 0.42;
+  background: rgba(18, 28, 48, 0.65);
+  border-color: rgba(255, 110, 130, 0.3);
+  color: #c8d6ee;
+  transition: opacity 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.sidebar-reset-btn:hover {
+  opacity: 0.92;
+  border-color: rgba(255, 89, 110, 0.7);
+  color: #ff9fb0;
 }
 
 .sound-trigger.muted-state {
@@ -27857,7 +28252,7 @@ body, html {
 .sound-popover {
   position: absolute;
   top: calc(100% + 6px);
-  inset-inline-start: 0;
+  inset-inline-end: 0;
   background: rgba(8, 16, 32, 0.97);
   border: 1px solid rgba(130, 180, 255, 0.4);
   border-radius: 10px;
@@ -27874,8 +28269,8 @@ body, html {
 }
 
 [dir="rtl"] .sound-popover {
-  left: auto;
-  right: 0;
+  right: auto;
+  left: 0;
 }
 
 .sound-control::after {
@@ -28250,9 +28645,27 @@ body, html {
   pointer-events: auto;
 }
 
+.sidebar-city-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.sidebar-city-header #local-clock-pill {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  font-size: 0.82rem;
+}
+
 .side-panel h2 {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: #ffffff;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .side-panel h3 {
@@ -28274,13 +28687,138 @@ body, html {
   width: 100%;
 }
 
+#district-list {
+  height: 218px;
+  min-height: 218px;
+  max-height: 218px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.panel-actions.scene-placeholder {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.district-row-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #132544;
+  border: 1px solid #305288;
+}
+
+.district-row-card.active {
+  border-color: #ffd000;
+  background: #23437a;
+}
+
+.district-row-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: default;
+}
+
+.district-row-info.clickable {
+  cursor: pointer;
+}
+
+.district-row-info.clickable:hover .district-row-name {
+  color: #ffd000;
+}
+
+.district-row-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #eef5ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.district-row-pop {
+  font-size: 0.72rem;
+  font-family: monospace;
+  color: #9ec5ff;
+}
+
+.district-row-mortars {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.district-mortar-icon-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 6px;
+  color: #00ff88;
+  background: rgba(8, 17, 36, 0.82);
+  border: 1px dashed rgba(0, 255, 136, 0.42);
+}
+
+.district-mortar-icon-btn:disabled {
+  color: #6b86b3;
+  border-color: rgba(130, 180, 255, 0.25);
+}
+
+.district-mortar-icon-btn.filled {
+  border-style: solid;
+  border-color: rgba(255, 208, 0, 0.55);
+  background: rgba(20, 40, 78, 0.95);
+}
+
+.district-mortar-icon-btn:hover:not(:disabled) {
+  border-color: #ffd000;
+  background: #1f3c70;
+}
+
+.shop-section > h3 {
+  display: none;
+}
+
+.sidebar-tabs-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+}
+
+.sidebar-tab-btn {
+  padding: 7px 8px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  text-align: center;
+  background: rgba(12, 24, 48, 0.85);
+}
+
+.sidebar-tab-btn.active {
+  border-color: #ffd000;
+  background: #23437a;
+  color: #ffd000;
+}
+
 .shop-section {
   display: flex;
   flex-direction: column;
   gap: 6px;
   width: 100%;
   flex: 1 1 auto;
-  min-height: 170px;
+  min-height: 180px;
 }
 
 .shop-scroll-list,
@@ -28290,10 +28828,44 @@ body, html {
   gap: 6px;
   width: 100%;
   flex: 1 1 auto;
-  min-height: 140px;
-  max-height: max(140px, calc((100vh - 280px) * 0.5));
+  min-height: 160px;
+  max-height: none;
   overflow-y: auto;
   padding-right: 4px;
+}
+
+.scene-sidebar-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: rgba(6, 13, 28, 0.85);
+  border: 1px solid rgba(130, 180, 255, 0.22);
+}
+
+.scene-effects-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #8faad4;
+}
+
+.scene-sidebar-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-family: monospace;
+  color: #b8d4ff;
+}
+
+.mortar-slots-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
 }
 
 .shop-btn {
@@ -28314,8 +28886,23 @@ body, html {
 }
 
 .shop-btn-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-weight: 600;
   line-height: 1.25;
+}
+
+.shell-svg-icon {
+  flex: 0 0 auto;
+  display: block;
+}
+
+.shell-choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: start;
 }
 
 .shop-btn-desc {
@@ -28341,73 +28928,74 @@ body, html {
 
 .bottom-panel {
   position: fixed;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
   z-index: 35;
-  pointer-events: auto;
-  background: rgba(8, 16, 32, 0.9);
-  border: 1px solid rgba(130, 180, 255, 0.28);
-  border-radius: 12px;
-  padding: 12px 18px;
+  pointer-events: none;
+  background: transparent;
+  border: none;
+  padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  box-shadow: none;
 }
 
 .fire-header-row {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  border-bottom: 1px solid rgba(130, 180, 255, 0.16);
-  padding-bottom: 6px;
+  display: none !important;
 }
 
-.fire-location {
-  font-weight: 700;
-  font-size: 0.96rem;
-  color: #ffd000;
-  letter-spacing: 0.4px;
-}
-
-.fire-stats {
-  display: flex;
-  gap: 16px;
-  font-size: 0.84rem;
-  font-family: monospace;
-  color: #b8d4ff;
-}
-
-.fire-controls, .btn-row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.mortar-slots-bar {
+.fire-controls {
+  position: relative;
   display: flex;
   align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+#shell-selector {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.bottom-manual-card {
+  height: 46px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border-color: rgba(255, 208, 0, 0.48);
+  background: rgba(8, 16, 32, 0.92);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+#launch-btn {
+  padding: 12px 28px;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.btn-row {
+  display: flex;
   gap: 8px;
+  align-items: center;
   flex-wrap: wrap;
 }
 
 .mortar-slot-card {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
+  gap: 7px;
+  padding: 6px 8px;
   border-radius: 8px;
   background: rgba(14, 28, 56, 0.94);
   border: 1px solid rgba(255, 208, 0, 0.42);
   color: #eaf2ff;
-  font-size: 0.8rem;
-  min-width: 118px;
+  font-size: 0.78rem;
+  min-width: 0;
   text-align: start;
 }
 
@@ -28836,21 +29424,9 @@ export class GuideModal {
 FILE: ui/HudController.ts
 ================================================================================
 import { tCityName, tDistrictName, tUi, type UiKey } from '../i18n';
-import {
-  assignAutoMortar,
-  getFreeMortars,
-  getManualCooldownLeft,
-  MAX_DISTRICT_AUTO_MORTARS
-} from '../sim/FireworkEconomy';
+import { getManualCooldownLeft } from '../sim/FireworkEconomy';
 import { resetWorldProgress, saveWorldProgress } from '../sim/SaveManager';
-import {
-  formatAutoMortarWindow,
-  getLightMultiplier,
-  getLocalHour,
-  isAutoMortarWindowActive,
-  isWeatherLocked
-} from '../sim/WorldSim';
-import type { ShellId } from '../types/fireworks';
+import { getLocalHour, isWeatherLocked } from '../sim/WorldSim';
 import type { District, Settlement, WorldState } from '../types/world';
 import { HudPanels } from './HudPanels';
 
@@ -28875,6 +29451,8 @@ export class HudController {
   private panels: HudPanels;
 
   constructor(private state: WorldState, private callbacks: HudCallbacks) {
+    this.organizeTopHud();
+    this.assignAutoBtn?.classList.add('hidden');
     this.panels = new HudPanels(
       state,
       (w) => this.formatWeather(w),
@@ -28882,66 +29460,78 @@ export class HudController {
       callbacks.onSelectDistrictInScene
     );
     this.ensureFreezeTimeButton();
-    this.assignAutoBtn?.addEventListener('click', () => {
-      const s = this.getSelectedSettlement();
-      const d = this.getSelectedDistrict();
-      if (
-        !s ||
-        !d ||
-        this.state.totalMortars < 2 ||
-        getFreeMortars(this.state) <= 0 ||
-        d.autoMortars >= MAX_DISTRICT_AUTO_MORTARS
-      ) {
-        return;
-      }
+  }
 
-      if (this.state.unlockedShells.length <= 1) {
-        const onlyShell = this.state.unlockedShells[0] || 'spherical_burst';
-        if (assignAutoMortar(this.state, s.id, d.id, onlyShell)) {
-          this.refresh();
-        }
-        return;
-      }
+  private organizeTopHud(): void {
+    const hudTop = document.querySelector('.hud-top');
+    const hudLeft = hudTop?.querySelector('.hud-left');
+    const hudRight = hudTop?.querySelector('.hud-right');
+    if (!hudTop || !hudLeft || !hudRight) return;
 
-      this.openAutoMortarShellDialog(s, d);
-    });
+    let hudCenter = hudTop.querySelector<HTMLElement>('.hud-center');
+    if (!hudCenter) {
+      hudCenter = document.createElement('div');
+      hudCenter.className = 'hud-center';
+      hudTop.insertBefore(hudCenter, hudRight);
+    }
+
+    const backBtn = document.getElementById('back-to-map-btn');
+    if (backBtn) hudLeft.appendChild(backBtn);
+
+    const mapPanel = document.getElementById('map-panel');
+    if (mapPanel && this.selectedNameEl && this.localClockPillEl) {
+      let titleRow = mapPanel.querySelector<HTMLElement>('.sidebar-city-header');
+      if (!titleRow) {
+        titleRow = document.createElement('div');
+        titleRow.className = 'sidebar-city-header';
+        this.selectedNameEl.parentElement?.insertBefore(titleRow, this.selectedNameEl);
+      }
+      titleRow.append(this.selectedNameEl, this.localClockPillEl);
+    }
+
+    const joyPill =
+      this.joyValueEl?.closest<HTMLElement>('.stat-pill') ||
+      document.querySelector<HTMLElement>('.joy-badge')?.closest<HTMLElement>('.stat-pill');
+    if (joyPill) {
+      joyPill.classList.add('joy-center-pill');
+      hudCenter.appendChild(joyPill);
+    }
+
+    const langEl = document.getElementById('lang-switcher');
+    const soundEl = document.querySelector<HTMLElement>('.sound-control');
+    const guideBtn = document.getElementById('guide-trigger-btn');
+    if (langEl) hudRight.appendChild(langEl);
+    if (soundEl) hudRight.appendChild(soundEl);
+    if (guideBtn) hudRight.appendChild(guideBtn);
   }
 
   private ensureFreezeTimeButton(): void {
-    const joyPill =
-      this.joyValueEl?.closest('.stat-pill') ||
-      document.querySelector('.joy-badge')?.closest('.stat-pill') ||
-      document.querySelector('.joy-badge');
-    const host =
-      joyPill?.parentElement ||
-      document.querySelector('.hud-right') ||
-      document.querySelector('.hud-top');
-    if (!host) return;
+    this.organizeTopHud();
+    const clockHost = this.localClockPillEl || document.querySelector<HTMLElement>('.hud-left');
+    const mapPanel = document.getElementById('map-panel');
+    if (!clockHost) return;
 
     if (!this.freezeTimeBtn && !document.getElementById('freeze-time-btn')) {
       const btn = document.createElement('button');
       btn.id = 'freeze-time-btn';
       btn.type = 'button';
-      btn.className = 'freeze-time-btn';
-      btn.onclick = () => {
+      btn.className = 'clock-freeze-btn';
+      btn.onclick = (e) => {
+        e.stopPropagation();
         this.state.timeFrozen = !this.state.timeFrozen;
         this.refresh();
       };
-      if (joyPill && joyPill.parentElement === host) {
-        host.insertBefore(btn, joyPill);
-      } else {
-        host.appendChild(btn);
-      }
+      clockHost.appendChild(btn);
       this.freezeTimeBtn = btn;
     }
 
-    if (!this.resetProgressBtn && !document.getElementById('reset-progress-btn') && this.freezeTimeBtn) {
+    if (mapPanel && !this.resetProgressBtn && !document.getElementById('reset-progress-btn')) {
       const resetBtn = document.createElement('button');
       resetBtn.id = 'reset-progress-btn';
       resetBtn.type = 'button';
-      resetBtn.className = 'freeze-time-btn reset-progress-btn';
+      resetBtn.className = 'sidebar-reset-btn';
       resetBtn.onclick = () => this.openResetConfirmDialog();
-      host.insertBefore(resetBtn, this.freezeTimeBtn);
+      mapPanel.appendChild(resetBtn);
       this.resetProgressBtn = resetBtn;
     }
   }
@@ -28990,55 +29580,6 @@ export class HudController {
     document.body.appendChild(backdrop);
   }
 
-  private openAutoMortarShellDialog(s: Settlement, d: District): void {
-    const backdrop = document.createElement('div');
-    backdrop.className = 'dev-modal-backdrop';
-
-    const card = document.createElement('div');
-    card.className = 'dev-modal-card';
-    card.style.maxWidth = '380px';
-
-    const title = document.createElement('h3');
-    title.style.color = '#ffd000';
-    title.style.fontSize = '1rem';
-    title.textContent = `${tCityName(s.id)} — ${tDistrictName(d.id)}`;
-
-    const desc = document.createElement('div');
-    desc.className = 'muted';
-    desc.textContent = tUi('map.assign_auto', { free: getFreeMortars(this.state) });
-
-    const list = document.createElement('div');
-    list.className = 'district-list';
-    for (const shellId of this.state.unlockedShells) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = `🎆 ${tUi(`shell.${shellId}` as UiKey)}`;
-      btn.onclick = () => {
-        if (assignAutoMortar(this.state, s.id, d.id, shellId as ShellId)) {
-          backdrop.remove();
-          this.refresh();
-        }
-      };
-      list.appendChild(btn);
-    }
-
-    const actions = document.createElement('div');
-    actions.className = 'dev-modal-actions';
-    const cancelBtn = document.createElement('button');
-    cancelBtn.type = 'button';
-    cancelBtn.textContent = '✕';
-    cancelBtn.onclick = () => backdrop.remove();
-    actions.appendChild(cancelBtn);
-
-    backdrop.onclick = (e) => {
-      if (e.target === backdrop) backdrop.remove();
-    };
-
-    card.append(title, desc, list, actions);
-    backdrop.appendChild(card);
-    document.body.appendChild(backdrop);
-  }
-
   getSelectedSettlement(): Settlement | undefined {
     return this.state.settlements.find((s) => s.id === this.state.selectedSettlementId);
   }
@@ -29056,13 +29597,14 @@ export class HudController {
         ? '⏸ (+0.0/с)'
         : `(+${this.state.totalJoyRate.toFixed(1)}/с)`;
     }
+    this.panels.updateAffordability();
     this.updateSceneClock();
     this.updateLaunchCooldown(nowSec);
   }
 
   private updateSceneClock(): void {
     const s = this.getSelectedSettlement();
-    const show = this.state.activeView === 'scene3d' && Boolean(s);
+    const show = Boolean(s);
     this.localClockPillEl?.classList.toggle('hidden', !show);
     if (show && s && this.localClockValueEl) {
       const localH = getLocalHour(this.state, s.xNorm);
@@ -29129,7 +29671,7 @@ export class HudController {
       if (key) el.textContent = tUi(key);
     });
     const backBtn = document.getElementById('back-to-map-btn');
-    if (backBtn) backBtn.textContent = tUi('hud.back_to_map');
+    if (backBtn) backBtn.textContent = `${tUi('hud.back_to_map')} (Esc)`;
     const enterBtn = document.getElementById('enter-city-btn');
     if (enterBtn) enterBtn.textContent = tUi('map.enter_city');
     const workshopTitle = document.querySelector('.shop-section h3');
@@ -29142,9 +29684,12 @@ export class HudController {
       this.resetProgressBtn.title = tUi('hud.reset_title');
     }
     if (this.freezeTimeBtn) {
-      this.freezeTimeBtn.textContent = this.state.timeFrozen
+      const tipText = this.state.timeFrozen
         ? tUi('hud.resume_time')
         : tUi('hud.freeze_time');
+      this.freezeTimeBtn.textContent = this.state.timeFrozen ? '▶' : '⏸';
+      this.freezeTimeBtn.title = tipText;
+      this.freezeTimeBtn.setAttribute('aria-label', tipText);
       this.freezeTimeBtn.classList.toggle('active', this.state.timeFrozen);
     }
   }
@@ -29163,50 +29708,23 @@ export class HudController {
     const d = this.getSelectedDistrict();
 
     if (s) {
-      const localH = getLocalHour(this.state, s.xNorm);
-      const mult = getLightMultiplier(localH);
-      const hh = Math.floor(localH).toString().padStart(2, '0');
-      const mm = Math.floor((localH % 1) * 60).toString().padStart(2, '0');
       if (this.selectedNameEl) this.selectedNameEl.textContent = tCityName(s.id);
       if (this.selectedInfoEl) {
-        const baseInfo = tUi('map.local_time_info', {
-          time: `${hh}:${mm}`,
-          mult: mult.toFixed(2),
-          weather: this.formatWeather(s.weather)
-        });
-        const winStr = formatAutoMortarWindow(this.state.autoMortarDurationMinutes);
-        const winActive = isAutoMortarWindowActive(localH, this.state.autoMortarDurationMinutes);
-        this.selectedInfoEl.textContent = `${baseInfo} • 🤖 ${winStr}${winActive ? ' 🔥' : ''}`;
+        const totalPop = s.districts.reduce((acc, item) => acc + item.population, 0);
+        this.selectedInfoEl.textContent = `👥 ${totalPop.toLocaleString('ru-RU')} • ${this.formatWeather(s.weather)}`;
       }
+      const isScene = this.state.activeView === 'scene3d';
       this.mapActionsEl?.classList.remove('hidden');
+      this.mapActionsEl?.classList.toggle('scene-placeholder', isScene);
       if (this.enterCityBtn) {
-        const isDev = Boolean(document.getElementById('dev-toggle-btn')?.classList.contains('active'));
-        const locked = !isDev && isWeatherLocked(s);
-        this.enterCityBtn.disabled = locked;
-        this.enterCityBtn.textContent = locked ? this.formatWeather(s.weather) : tUi('map.enter_city');
+        this.enterCityBtn.disabled = false;
+        this.enterCityBtn.textContent = tUi('map.enter_city');
       }
 
       if (this.districtListEl) {
-        this.districtListEl.innerHTML = '';
-        for (const dist of s.districts) {
-          const chip = document.createElement('button');
-          chip.className = dist.id === d?.id ? 'active' : '';
-          chip.textContent = `${tDistrictName(dist.id)} (🤖 ${dist.autoMortars}/${MAX_DISTRICT_AUTO_MORTARS} | +${dist.currentJoyRate.toFixed(1)}/с)`;
-          chip.onclick = () => {
-            this.state.selectedDistrictId = dist.id;
-            this.refresh();
-          };
-          this.districtListEl.appendChild(chip);
-        }
+        this.panels.renderDistrictList(this.districtListEl, s, d);
       }
-
-      const free = getFreeMortars(this.state);
-      if (this.assignAutoBtn) {
-        const isDistrictFull = Boolean(d && d.autoMortars >= MAX_DISTRICT_AUTO_MORTARS);
-        const distSuffix = d ? ` → ${tDistrictName(d.id)} (${d.autoMortars}/${MAX_DISTRICT_AUTO_MORTARS})` : '';
-        this.assignAutoBtn.textContent = `${tUi('map.assign_auto', { free })}${distSuffix}`;
-        this.assignAutoBtn.disabled = this.state.totalMortars < 2 || free <= 0 || isDistrictFull;
-      }
+      this.assignAutoBtn?.classList.add('hidden');
     } else {
       if (this.selectedNameEl) this.selectedNameEl.textContent = tUi('map.unselected_title');
       if (this.selectedInfoEl) this.selectedInfoEl.textContent = tUi('map.unselected_desc');
@@ -29249,6 +29767,7 @@ import {
 import { formatAutoMortarWindow, getLightMultiplier, getLocalHour } from '../sim/WorldSim';
 import { ROCKET_TRAIL_CATALOG, SHELL_CATALOG, type ShellId } from '../types/fireworks';
 import type { District, ResearchId, Settlement, WorldState } from '../types/world';
+import { createShellSvgIcon } from './shellIcons';
 
 export class HudPanels {
   private shopUpgradesEl = document.getElementById('shop-mortars');
@@ -29261,7 +29780,11 @@ export class HudPanels {
   private localCadenceStatEl = document.getElementById('local-cadence-stat');
   private localVarietyStatEl = document.getElementById('local-variety-stat');
   private shellSelectorEl = document.getElementById('shell-selector');
-  private mortarSlotsEl: HTMLElement | null = null;
+  private sceneSidebarBoxEl: HTMLElement | null = null;
+  private sceneEffectsTitleEl: HTMLElement | null = null;
+  private sceneStatsRowEl: HTMLElement | null = null;
+  private activeSidebarTab: 'workshop' | 'research' = 'workshop';
+  private sidebarTabsBarEl: HTMLElement | null = null;
 
   constructor(
     private state: WorldState,
@@ -29271,22 +29794,52 @@ export class HudPanels {
   ) {
     this.ensureWorkshopScrollContainer();
     this.ensureResearchSection();
-    this.ensureMortarSlotsBar();
+    this.ensureSidebarTabs();
+    this.ensureSceneSidebarControls();
   }
 
-  private ensureMortarSlotsBar(): void {
-    const firePanel = document.getElementById('fire-panel');
-    if (!firePanel || document.getElementById('local-auto-mortars')) return;
-    const bar = document.createElement('div');
-    bar.id = 'local-auto-mortars';
-    bar.className = 'mortar-slots-bar';
-    const controls = firePanel.querySelector('.fire-controls');
-    if (controls) {
-      firePanel.insertBefore(bar, controls);
-    } else {
-      firePanel.appendChild(bar);
-    }
-    this.mortarSlotsEl = bar;
+  private ensureSidebarTabs(): void {
+    const shopSection = this.shopShellsEl?.closest<HTMLElement>('.shop-section') || this.shopUpgradesEl?.closest<HTMLElement>('.shop-section');
+    const researchSection = document.getElementById('research-section');
+    const parent = shopSection?.parentElement;
+    if (!parent || !shopSection || !researchSection || document.getElementById('sidebar-tabs-bar')) return;
+
+    const tabsBar = document.createElement('div');
+    tabsBar.id = 'sidebar-tabs-bar';
+    tabsBar.className = 'sidebar-tabs-bar';
+
+    const shopTab = document.createElement('button');
+    shopTab.type = 'button';
+    shopTab.className = 'sidebar-tab-btn active';
+    shopTab.dataset.tab = 'workshop';
+    shopTab.onclick = () => {
+      this.activeSidebarTab = 'workshop';
+      this.syncSidebarTabVisibility();
+    };
+
+    const resTab = document.createElement('button');
+    resTab.type = 'button';
+    resTab.className = 'sidebar-tab-btn';
+    resTab.dataset.tab = 'research';
+    resTab.onclick = () => {
+      this.activeSidebarTab = 'research';
+      this.syncSidebarTabVisibility();
+    };
+
+    tabsBar.append(shopTab, resTab);
+    parent.insertBefore(tabsBar, shopSection);
+    this.sidebarTabsBarEl = tabsBar;
+    this.syncSidebarTabVisibility();
+  }
+
+  private syncSidebarTabVisibility(): void {
+    const shopSection = this.shopShellsEl?.closest<HTMLElement>('.shop-section') || this.shopUpgradesEl?.closest<HTMLElement>('.shop-section');
+    const researchSection = document.getElementById('research-section');
+    if (shopSection) shopSection.classList.toggle('hidden', this.activeSidebarTab !== 'workshop');
+    if (researchSection) researchSection.classList.toggle('hidden', this.activeSidebarTab !== 'research');
+    this.sidebarTabsBarEl?.querySelectorAll<HTMLButtonElement>('.sidebar-tab-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === this.activeSidebarTab);
+    });
   }
 
   private ensureWorkshopScrollContainer(): void {
@@ -29306,12 +29859,17 @@ export class HudPanels {
     priceText: string,
     disabled: boolean,
     onClick: () => void,
-    description?: string
+    description?: string,
+    costValue?: number,
+    iconEl?: SVGElement
   ): HTMLButtonElement {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'shop-btn';
     btn.disabled = disabled;
+    if (costValue !== undefined && Number.isFinite(costValue)) {
+      btn.dataset.cost = String(costValue);
+    }
     if (description) btn.title = description;
 
     const leftSpan = document.createElement('span');
@@ -29319,7 +29877,11 @@ export class HudPanels {
 
     const titleSpan = document.createElement('span');
     titleSpan.className = 'shop-btn-title';
-    titleSpan.textContent = label;
+    if (iconEl) {
+      titleSpan.append(iconEl, document.createTextNode(label));
+    } else {
+      titleSpan.textContent = label;
+    }
     leftSpan.appendChild(titleSpan);
 
     if (description) {
@@ -29343,14 +29905,12 @@ export class HudPanels {
     const parent = shopSection?.parentElement;
     if (!parent || document.getElementById('research-section')) return;
 
-    const divider = document.createElement('hr');
-    divider.className = 'divider';
-
     const section = document.createElement('div');
     section.id = 'research-section';
     section.className = 'shop-section';
 
     const title = document.createElement('h3');
+    title.className = 'hidden';
     this.researchTitleEl = title;
 
     const list = document.createElement('div');
@@ -29358,19 +29918,60 @@ export class HudPanels {
     this.researchListEl = list;
 
     section.append(title, list);
-    parent.append(divider, section);
+    parent.append(section);
+  }
+
+  private ensureSceneSidebarControls(): void {
+    const mapPanel = document.getElementById('map-panel');
+    const districtList = document.getElementById('district-list');
+    if (!mapPanel || !districtList || document.getElementById('scene-sidebar-controls')) return;
+
+    const box = document.createElement('div');
+    box.id = 'scene-sidebar-controls';
+    box.className = 'scene-sidebar-box hidden';
+
+    const effectsTitle = document.createElement('div');
+    effectsTitle.className = 'scene-effects-title';
+
+    const statsRow = document.createElement('div');
+    statsRow.className = 'scene-sidebar-stats';
+    if (this.localLightStatEl) statsRow.appendChild(this.localLightStatEl);
+    if (this.localCadenceStatEl) statsRow.appendChild(this.localCadenceStatEl);
+    if (this.localVarietyStatEl) statsRow.appendChild(this.localVarietyStatEl);
+
+    box.append(effectsTitle, statsRow);
+
+    const fireControls = document.querySelector<HTMLElement>('#fire-panel .fire-controls');
+    if (fireControls && this.shellSelectorEl) {
+      fireControls.insertBefore(this.shellSelectorEl, fireControls.firstChild);
+    }
+
+    districtList.insertAdjacentElement('beforebegin', box);
+    this.sceneSidebarBoxEl = box;
+    this.sceneEffectsTitleEl = effectsTitle;
+    this.sceneStatsRowEl = statsRow;
   }
 
   renderWorkshop(): void {
+    this.ensureSidebarTabs();
+    const shopTab = this.sidebarTabsBarEl?.querySelector<HTMLButtonElement>('[data-tab="workshop"]');
+    const resTab = this.sidebarTabsBarEl?.querySelector<HTMLButtonElement>('[data-tab="research"]');
+    if (shopTab) shopTab.textContent = `🧨 ${tUi('workshop.title')}`;
+    if (resTab) resTab.textContent = `🔬 ${tUi('research.title')}`;
+    this.syncSidebarTabVisibility();
+
     if (this.shopUpgradesEl) {
       this.shopUpgradesEl.innerHTML = '';
       const mortarCost = getNewMortarCost(this.state);
+      const freeMortars = getFreeMortars(this.state);
       const rawMortarTitle = tUi('workshop.buy_mortar', { cost: mortarCost }).replace(/\s*\([^)]*✨\)\s*$/, '');
       const buyMortarBtn = this.createShopButton(
-        rawMortarTitle,
+        `${rawMortarTitle} (${freeMortars})`,
         `${mortarCost.toLocaleString()} ✨`,
         this.state.joy < mortarCost,
-        () => { if (buyNewMortar(this.state)) this.onRefresh(); }
+        () => { if (buyNewMortar(this.state)) this.onRefresh(); },
+        undefined,
+        mortarCost
       );
       this.shopUpgradesEl.appendChild(buyMortarBtn);
 
@@ -29379,10 +29980,12 @@ export class HudPanels {
       const windowLabel = formatAutoMortarWindow(this.state.autoMortarDurationMinutes);
       const stepHours = Math.round(AUTO_MORTAR_DURATION_STEP_MIN / 60);
       const durBtn = this.createShopButton(
-        `⏱ 🤖 +${stepHours}h (${windowLabel})`,
+        `⏱ +${stepHours}h (${windowLabel})`,
         isMaxDur ? 'MAX' : `${durCost.toLocaleString()} ✨`,
         isMaxDur || this.state.joy < durCost,
-        () => { if (buyAutoDurationUpgrade(this.state)) this.onRefresh(); }
+        () => { if (buyAutoDurationUpgrade(this.state)) this.onRefresh(); },
+        undefined,
+        isMaxDur ? undefined : durCost
       );
       this.shopUpgradesEl.appendChild(durBtn);
 
@@ -29393,7 +29996,9 @@ export class HudPanels {
         `${tUi('workshop.quick_fuse')} (${fuseLvl}/${MAX_QUICK_FUSE_LEVEL})`,
         isMaxFuse ? 'MAX' : `${fuseCost.toLocaleString()} ✨`,
         isMaxFuse || this.state.joy < fuseCost,
-        () => { if (buyQuickFuseUpgrade(this.state)) this.onRefresh(); }
+        () => { if (buyQuickFuseUpgrade(this.state)) this.onRefresh(); },
+        undefined,
+        isMaxFuse ? undefined : fuseCost
       );
       this.shopUpgradesEl.appendChild(fuseBtn);
     }
@@ -29403,10 +30008,13 @@ export class HudPanels {
       for (const spec of SHELL_CATALOG) {
         if (this.state.unlockedShells.includes(spec.id)) continue;
         const btn = this.createShopButton(
-          `🎆 ${tUi(`shell.${spec.id}` as UiKey)}`,
+          tUi(`shell.${spec.id}` as UiKey),
           `${spec.cost.toLocaleString()} ✨`,
           this.state.joy < spec.cost,
-          () => { if (unlockShell(this.state, spec.id)) this.onRefresh(); }
+          () => { if (unlockShell(this.state, spec.id)) this.onRefresh(); },
+          undefined,
+          spec.cost,
+          createShellSvgIcon(spec.id, 18)
         );
         this.shopShellsEl.appendChild(btn);
       }
@@ -29418,7 +30026,8 @@ export class HudPanels {
           `${trail.cost.toLocaleString()} ✨`,
           this.state.joy < trail.cost,
           () => { if (unlockRocketTrail(this.state, trail.id)) this.onRefresh(); },
-          tUi(`trail.${trail.id}.desc` as UiKey)
+          tUi(`trail.${trail.id}.desc` as UiKey),
+          trail.cost
         );
         this.shopShellsEl.appendChild(btn);
       }
@@ -29446,13 +30055,34 @@ export class HudPanels {
         isMax ? 'MAX' : `${cost.toLocaleString()} ✨`,
         isMax || this.state.joy < cost,
         () => { if (buyResearch(this.state, spec.id as ResearchId)) this.onRefresh(); },
-        desc
+        desc,
+        isMax ? undefined : cost
       );
       this.researchListEl.appendChild(btn);
     }
   }
 
+  updateAffordability(): void {
+    const joy = this.state.joy;
+    const containers = [this.shopUpgradesEl, this.shopShellsEl, this.researchListEl];
+    for (const container of containers) {
+      if (!container) continue;
+      container.querySelectorAll<HTMLButtonElement>('button.shop-btn').forEach((btn) => {
+        if (!btn.dataset.cost) return;
+        const cost = Number(btn.dataset.cost);
+        btn.disabled = joy < cost;
+      });
+    }
+  }
+
   renderSceneBar(s: Settlement | undefined, d: District | undefined): void {
+    this.ensureSceneSidebarControls();
+    const hasSelection = Boolean(s && d);
+    this.sceneSidebarBoxEl?.classList.toggle('hidden', !hasSelection);
+    if (this.sceneEffectsTitleEl) {
+      this.sceneEffectsTitleEl.textContent = tUi('scene.effects');
+    }
+
     if (s && d) {
       const localH = getLocalHour(this.state, s.xNorm);
       const mult = getLightMultiplier(localH);
@@ -29465,7 +30095,7 @@ export class HudPanels {
         const baseVar = tUi('scene.variety', { cur: uniqueCount, req: d.varietyRequired });
         this.localVarietyStatEl.textContent = `${baseVar} (×${varietyMult.toFixed(2)})`;
       }
-      this.renderMortarSlots(s, d);
+      this.sceneStatsRowEl?.classList.toggle('hidden', !hasSelection);
       this.renderDistrictSwitcher(s, d);
     }
 
@@ -29473,11 +30103,11 @@ export class HudPanels {
       this.shellSelectorEl.innerHTML = '';
       const manualCard = document.createElement('button');
       manualCard.type = 'button';
-      manualCard.className = 'mortar-slot-card';
+      manualCard.className = 'mortar-slot-card bottom-manual-card';
 
       const icon = document.createElement('span');
       icon.className = 'mortar-slot-icon';
-      icon.textContent = '🧨';
+      icon.appendChild(createShellSvgIcon(this.state.selectedShell, 22));
 
       const meta = document.createElement('span');
       meta.className = 'mortar-slot-meta';
@@ -29505,18 +30135,28 @@ export class HudPanels {
     card.className = 'dev-modal-card';
     card.style.maxWidth = '380px';
 
+    const head = document.createElement('div');
+    head.className = 'dev-modal-head';
+
     const title = document.createElement('h3');
     title.style.color = '#ffd000';
     title.style.fontSize = '1rem';
     title.textContent = `🧨 #1 — ${tUi(`shell.${this.state.selectedShell}` as UiKey)}`;
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.textContent = '✕';
+    closeBtn.onclick = () => backdrop.remove();
+
+    head.append(title, closeBtn);
 
     const list = document.createElement('div');
     list.className = 'district-list';
     for (const shellId of this.state.unlockedShells) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      if (shellId === this.state.selectedShell) btn.className = 'active';
-      btn.textContent = `🎆 ${tUi(`shell.${shellId}` as UiKey)}`;
+      btn.className = `shell-choice-btn${shellId === this.state.selectedShell ? ' active' : ''}`;
+      btn.append(createShellSvgIcon(shellId as ShellId, 20), document.createTextNode(tUi(`shell.${shellId}` as UiKey)));
       btn.onclick = () => {
         this.state.selectedShell = shellId as ShellId;
         backdrop.remove();
@@ -29525,64 +30165,82 @@ export class HudPanels {
       list.appendChild(btn);
     }
 
-    const actions = document.createElement('div');
-    actions.className = 'dev-modal-actions';
-    const cancelBtn = document.createElement('button');
-    cancelBtn.type = 'button';
-    cancelBtn.textContent = '✕';
-    cancelBtn.onclick = () => backdrop.remove();
-    actions.appendChild(cancelBtn);
-
     backdrop.onclick = (e) => {
       if (e.target === backdrop) backdrop.remove();
     };
 
-    card.append(title, list, actions);
+    card.append(head, list);
     backdrop.appendChild(card);
     document.body.appendChild(backdrop);
   }
 
-  private renderMortarSlots(s: Settlement, d: District): void {
-    this.ensureMortarSlotsBar();
-    if (!this.mortarSlotsEl) return;
-    this.mortarSlotsEl.innerHTML = '';
-
+  renderDistrictList(container: HTMLElement, s: Settlement, activeDistrict: District | undefined): void {
+    container.innerHTML = '';
+    const isScene = this.state.activeView === 'scene3d';
     const freeCount = getFreeMortars(this.state);
-    for (let i = 0; i < MAX_DISTRICT_AUTO_MORTARS; i++) {
-      const hasMortar = i < d.autoMortars;
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = hasMortar ? 'mortar-slot-card' : 'mortar-slot-card empty-slot';
 
-      const icon = document.createElement('span');
-      icon.className = 'mortar-slot-icon';
-      icon.textContent = hasMortar ? '🎆' : '🤖';
+    for (const dist of s.districts) {
+      const row = document.createElement('div');
+      const isSelected = isScene && dist.id === activeDistrict?.id;
+      row.className = `district-row-card${isSelected ? ' active' : ''}`;
 
-      const meta = document.createElement('span');
-      meta.className = 'mortar-slot-meta';
+      const infoEl = document.createElement('div');
+      infoEl.className = `district-row-info${isScene ? ' clickable' : ''}`;
 
-      const num = document.createElement('span');
-      num.className = 'mortar-slot-num';
-      num.textContent = `🤖 #${i + 1}`;
+      const nameEl = document.createElement('div');
+      nameEl.className = 'district-row-name';
+      nameEl.textContent = tDistrictName(dist.id);
 
-      const shellLabel = document.createElement('span');
-      shellLabel.className = 'mortar-slot-shell';
-      if (hasMortar) {
-        const shellId = d.autoMortarShells[i] || 'spherical_burst';
-        shellLabel.textContent = tUi(`shell.${shellId}` as UiKey);
-        card.onclick = () => this.openMortarSlotDialog(s, d, i);
-      } else {
-        const canPlace = this.state.totalMortars >= 2 && freeCount > 0;
-        shellLabel.textContent = canPlace ? `+ (${freeCount})` : '—';
-        card.disabled = !canPlace;
-        if (canPlace) {
-          card.onclick = () => this.openMortarSlotDialog(s, d, null);
-        }
+      const popEl = document.createElement('div');
+      popEl.className = 'district-row-pop';
+      popEl.textContent = `👥 ${dist.population.toLocaleString('ru-RU')}`;
+
+      infoEl.append(nameEl, popEl);
+      if (isScene) {
+        infoEl.onclick = () => {
+          if (this.state.selectedDistrictId === dist.id) return;
+          this.state.selectedDistrictId = dist.id;
+          this.onSelectDistrictInScene(dist, s);
+          this.onRefresh();
+        };
       }
 
-      meta.append(num, shellLabel);
-      card.append(icon, meta);
-      this.mortarSlotsEl.appendChild(card);
+      const slotsWrap = document.createElement('div');
+      slotsWrap.className = 'district-row-mortars';
+
+      for (let i = 0; i < MAX_DISTRICT_AUTO_MORTARS; i++) {
+        const hasMortar = i < dist.autoMortars;
+        const slotBtn = document.createElement('button');
+        slotBtn.type = 'button';
+        slotBtn.className = `district-mortar-icon-btn${hasMortar ? ' filled' : ''}`;
+
+        if (hasMortar) {
+          const shellId = dist.autoMortarShells[i] || 'spherical_burst';
+          slotBtn.textContent = '';
+          slotBtn.appendChild(createShellSvgIcon(shellId, 18));
+          slotBtn.title = `#${i + 1}: ${tUi(`shell.${shellId}` as UiKey)}`;
+          slotBtn.onclick = (e) => {
+            e.stopPropagation();
+            this.openMortarSlotDialog(s, dist, i);
+          };
+        } else {
+          const canPlace = this.state.totalMortars >= 2 && freeCount > 0;
+          slotBtn.textContent = '+';
+          slotBtn.disabled = !canPlace;
+          slotBtn.title = canPlace ? tUi('map.assign_auto', { free: freeCount }) : `#${i + 1}`;
+          if (canPlace) {
+            slotBtn.onclick = (e) => {
+              e.stopPropagation();
+              this.openMortarSlotDialog(s, dist, null);
+            };
+          }
+        }
+
+        slotsWrap.appendChild(slotBtn);
+      }
+
+      row.append(infoEl, slotsWrap);
+      container.appendChild(row);
     }
   }
 
@@ -29594,11 +30252,21 @@ export class HudPanels {
     card.className = 'dev-modal-card';
     card.style.maxWidth = '380px';
 
+    const head = document.createElement('div');
+    head.className = 'dev-modal-head';
+
     const title = document.createElement('h3');
     title.style.color = '#ffd000';
     title.style.fontSize = '1rem';
     const slotNum = slotIndex !== null ? slotIndex + 1 : d.autoMortars + 1;
-    title.textContent = `${tDistrictName(d.id)} • 🤖 #${slotNum}`;
+    title.textContent = `${tDistrictName(d.id)} • #${slotNum}`;
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.textContent = '✕';
+    closeBtn.onclick = () => backdrop.remove();
+
+    head.append(title, closeBtn);
 
     const list = document.createElement('div');
     list.className = 'district-list';
@@ -29607,8 +30275,8 @@ export class HudPanels {
     for (const shellId of this.state.unlockedShells) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      if (shellId === currentShell) btn.className = 'active';
-      btn.textContent = `🎆 ${tUi(`shell.${shellId}` as UiKey)}`;
+      btn.className = `shell-choice-btn${shellId === currentShell ? ' active' : ''}`;
+      btn.append(createShellSvgIcon(shellId as ShellId, 20), document.createTextNode(tUi(`shell.${shellId}` as UiKey)));
       btn.onclick = () => {
         const ok =
           slotIndex !== null
@@ -29622,19 +30290,11 @@ export class HudPanels {
       list.appendChild(btn);
     }
 
-    const actions = document.createElement('div');
-    actions.className = 'dev-modal-actions';
-    const cancelBtn = document.createElement('button');
-    cancelBtn.type = 'button';
-    cancelBtn.textContent = '✕';
-    cancelBtn.onclick = () => backdrop.remove();
-    actions.appendChild(cancelBtn);
-
     backdrop.onclick = (e) => {
       if (e.target === backdrop) backdrop.remove();
     };
 
-    card.append(title, list, actions);
+    card.append(head, list);
     backdrop.appendChild(card);
     document.body.appendChild(backdrop);
   }
@@ -29943,8 +30603,6 @@ export class MapInputHandler {
           this.state.selectedDistrictId = best.districts.at(0)?.id || null;
         }
         this.callbacks.onRefreshUI();
-        const allowLockedInDev = Boolean(this.devEditor && this.devEditor.enabled);
-        if (!allowLockedInDev && isWeatherLocked(best)) return;
         this.callbacks.onEnterScene();
       }
     });
@@ -30719,4 +31377,124 @@ export const MAP_COMPOSE_FS_SRC = `
     gl_FragColor = vec4(color, 1.0);
   }
 `;
+
+================================================================================
+FILE: ui/shellIcons.ts
+================================================================================
+import type { ShellId } from '../types/fireworks';
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+const SHELL_SVG_BODY: Record<ShellId, string> = {
+  spherical_burst: `
+    <circle cx="12" cy="12" r="2.2" fill="#ffd000"/>
+    <g fill="#ff3b5c">
+      <circle cx="12" cy="6.2" r="1.3"/><circle cx="17.8" cy="12" r="1.3"/>
+      <circle cx="12" cy="17.8" r="1.3"/><circle cx="6.2" cy="12" r="1.3"/>
+      <circle cx="16.1" cy="7.9" r="1.2"/><circle cx="16.1" cy="16.1" r="1.2"/>
+      <circle cx="7.9" cy="16.1" r="1.2"/><circle cx="7.9" cy="7.9" r="1.2"/>
+    </g>
+    <g fill="#4cc9f0">
+      <circle cx="12" cy="2.6" r="1.15"/><circle cx="21.4" cy="12" r="1.15"/>
+      <circle cx="12" cy="21.4" r="1.15"/><circle cx="2.6" cy="12" r="1.15"/>
+      <circle cx="18.6" cy="5.4" r="1.1"/><circle cx="18.6" cy="18.6" r="1.1"/>
+      <circle cx="5.4" cy="18.6" r="1.1"/><circle cx="5.4" cy="5.4" r="1.1"/>
+    </g>
+  `,
+  chrysanthemum: `
+    <g stroke-linecap="round" stroke-width="1.35">
+      <line x1="12" y1="12" x2="12" y2="2.5" stroke="#00ff88"/>
+      <line x1="12" y1="12" x2="18.7" y2="5.3" stroke="#ffd000"/>
+      <line x1="12" y1="12" x2="21.5" y2="12" stroke="#00bbff"/>
+      <line x1="12" y1="12" x2="18.7" y2="18.7" stroke="#ff3b5c"/>
+      <line x1="12" y1="12" x2="12" y2="21.5" stroke="#00ff88"/>
+      <line x1="12" y1="12" x2="5.3" y2="18.7" stroke="#ffd000"/>
+      <line x1="12" y1="12" x2="2.5" y2="12" stroke="#00bbff"/>
+      <line x1="12" y1="12" x2="5.3" y2="5.3" stroke="#ff3b5c"/>
+      <line x1="12" y1="12" x2="15.6" y2="3.2" stroke="#ffffff" stroke-width="1"/>
+      <line x1="12" y1="12" x2="20.8" y2="15.6" stroke="#ffffff" stroke-width="1"/>
+      <line x1="12" y1="12" x2="8.4" y2="20.8" stroke="#ffffff" stroke-width="1"/>
+      <line x1="12" y1="12" x2="3.2" y2="8.4" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <circle cx="12" cy="12" r="2.2" fill="#ffffff"/>
+  `,
+  saturn_ring: `
+    <circle cx="12" cy="12" r="4.2" fill="#ff44aa" fill-opacity="0.35"/>
+    <circle cx="12" cy="12" r="2.6" fill="#ffe066"/>
+    <ellipse cx="12" cy="12" rx="10.2" ry="3.4" transform="rotate(-24 12 12)" fill="none" stroke="#ffaa00" stroke-width="1.6"/>
+    <ellipse cx="12" cy="12" rx="8.4" ry="2.6" transform="rotate(-24 12 12)" fill="none" stroke="#88ddff" stroke-width="1.1" stroke-dasharray="2 2"/>
+  `,
+  palm_tree: `
+    <path d="M12 21.5 V11.5" stroke="#ffb347" stroke-width="1.6" stroke-linecap="round"/>
+    <g fill="none" stroke-linecap="round" stroke-width="1.5">
+      <path d="M12 11.5 Q7.5 6.5 3.2 12.5" stroke="#ffc857"/>
+      <path d="M12 11.5 Q16.5 6.5 20.8 12.5" stroke="#ffc857"/>
+      <path d="M12 11.5 Q8.8 4.2 5.2 8.2" stroke="#52b788"/>
+      <path d="M12 11.5 Q15.2 4.2 18.8 8.2" stroke="#52b788"/>
+      <path d="M12 11.5 Q12 4.5 12 3.2" stroke="#ffe699"/>
+    </g>
+    <circle cx="12" cy="11.3" r="1.8" fill="#fff1c1"/>
+  `,
+  comet_sphere: `
+    <g fill="none" stroke-linecap="round" stroke-width="1.5">
+      <path d="M12 12 Q10 6.5 12 2.6" stroke="#ff3344"/>
+      <path d="M12 12 Q16.5 8 20.6 7" stroke="#33ff66"/>
+      <path d="M12 12 Q17 14 20.4 17.5" stroke="#3377ff"/>
+      <path d="M12 12 Q10 17.5 12 21.4" stroke="#ffcc33"/>
+      <path d="M12 12 Q7 14 3.6 17.5" stroke="#ff3344"/>
+      <path d="M12 12 Q7.5 8 3.4 7" stroke="#33ff66"/>
+    </g>
+    <g fill="#ffffff">
+      <circle cx="12" cy="2.6" r="1.25"/><circle cx="20.6" cy="7" r="1.25"/>
+      <circle cx="20.4" cy="17.5" r="1.25"/><circle cx="12" cy="21.4" r="1.25"/>
+      <circle cx="3.6" cy="17.5" r="1.25"/><circle cx="3.4" cy="7" r="1.25"/>
+    </g>
+  `,
+  ring_bouquet: `
+    <g stroke="#fff3b0" stroke-width="1" stroke-dasharray="1.5 1.5">
+      <line x1="12" y1="12" x2="6.2" y2="6.2"/><line x1="12" y1="12" x2="17.8" y2="6.2"/>
+      <line x1="12" y1="12" x2="17.8" y2="17.8"/><line x1="12" y1="12" x2="6.2" y2="17.8"/>
+    </g>
+    <circle cx="6.2" cy="6.2" r="2.7" fill="none" stroke="#ff4d6d" stroke-width="1.4" stroke-dasharray="1.4 1.2"/>
+    <circle cx="6.2" cy="6.2" r="1.1" fill="#ff4d6d"/>
+    <circle cx="17.8" cy="6.2" r="2.7" fill="none" stroke="#ffd166" stroke-width="1.4" stroke-dasharray="1.4 1.2"/>
+    <circle cx="17.8" cy="6.2" r="1.1" fill="#ffd166"/>
+    <circle cx="17.8" cy="17.8" r="2.7" fill="none" stroke="#06d6a0" stroke-width="1.4" stroke-dasharray="1.4 1.2"/>
+    <circle cx="17.8" cy="17.8" r="1.1" fill="#06d6a0"/>
+    <circle cx="6.2" cy="17.8" r="2.7" fill="none" stroke="#4cc9f0" stroke-width="1.4" stroke-dasharray="1.4 1.2"/>
+    <circle cx="6.2" cy="17.8" r="1.1" fill="#4cc9f0"/>
+  `,
+  weeping_willow: `
+    <g fill="none" stroke-linecap="round" stroke-width="1.35">
+      <path d="M12 7.5 Q6 7.5 4.2 19.5" stroke="#ffd166"/>
+      <path d="M12 7.5 Q18 7.5 19.8 19.5" stroke="#ffd166"/>
+      <path d="M12 7.5 Q8.2 8.5 7.4 21" stroke="#ff9f1c"/>
+      <path d="M12 7.5 Q15.8 8.5 16.6 21" stroke="#ff9f1c"/>
+      <path d="M12 7.5 Q10.5 10 10.3 21.5" stroke="#ffe8a3"/>
+      <path d="M12 7.5 Q13.5 10 13.7 21.5" stroke="#ffe8a3"/>
+    </g>
+    <circle cx="12" cy="7.4" r="2" fill="#fff3c4"/>
+  `,
+  strobe_finale: `
+    <circle cx="12" cy="12" r="4.8" fill="none" stroke="#ff2424" stroke-width="1.3" stroke-dasharray="1.5 2"/>
+    <circle cx="12" cy="12" r="8.4" fill="none" stroke="#55ccff" stroke-width="1.3" stroke-dasharray="1.5 2.4"/>
+    <g stroke="#ffffff" stroke-width="1.4" stroke-linecap="round">
+      <line x1="12" y1="2.2" x2="12" y2="5.4"/><line x1="10.4" y1="3.8" x2="13.6" y2="3.8"/>
+      <line x1="19.6" y1="12" x2="21.8" y2="12"/><line x1="20.7" y1="10.9" x2="20.7" y2="13.1"/>
+      <line x1="4.4" y1="16.5" x2="6.6" y2="16.5"/><line x1="5.5" y1="15.4" x2="5.5" y2="17.6"/>
+    </g>
+    <circle cx="12" cy="12" r="2.2" fill="#ffd000"/>
+  `
+};
+
+export function createShellSvgIcon(shellId: ShellId, size = 18): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', String(size));
+  svg.setAttribute('height', String(size));
+  svg.classList.add('shell-svg-icon');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = SHELL_SVG_BODY[shellId] || SHELL_SVG_BODY.spherical_burst;
+  return svg;
+}
 

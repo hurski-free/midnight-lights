@@ -90,6 +90,7 @@ export const SCENE_FS_SRC = `
   varying float vIsPoint;
   varying vec2 vWorldXZ;
   uniform vec3 uSkyCol;
+  uniform float uCloudCover;
   void main() {
     if (vIsPoint > 0.5) {
       float dist = length(gl_PointCoord - vec2(0.5));
@@ -107,7 +108,9 @@ export const SCENE_FS_SRC = `
       }
     } else {
       float horizDist = length(vWorldXZ);
-      float fogFactor = clamp((horizDist - 260.0) / 380.0, 0.0, 1.0);
+      float fogStart = mix(260.0, 180.0, smoothstep(0.65, 0.96, uCloudCover));
+      float fogSpan = mix(380.0, 320.0, smoothstep(0.65, 0.96, uCloudCover));
+      float fogFactor = clamp((horizDist - fogStart) / fogSpan, 0.0, 1.0);
       vec3 finalRgb = mix(vCol.rgb, uSkyCol, fogFactor);
       gl_FragColor = vec4(finalRgb, vCol.a);
     }
@@ -134,6 +137,9 @@ export const SKY_FS_SRC = `
   uniform float uTime;
   uniform float uDayFactor;
   uniform float uCloudCover;
+  uniform float uIsStorm;
+  uniform vec2 uCloudDrift;
+  uniform vec2 uWindDir;
   uniform vec3 uSunDir;
   uniform vec3 uSkyCol;
 
@@ -187,27 +193,29 @@ export const SKY_FS_SRC = `
     col += sunCol * (sunGlow + sunCore * 1.15) * sunVis;
 
     vec2 skyUv = dir.xz / (max(0.02, elev) + 0.20);
-    vec2 drift = vec2(uTime * 0.032, uTime * 0.014);
+    vec2 drift = uCloudDrift;
+    vec2 wDir = normalize(uWindDir + vec2(0.0001));
+    vec2 wPerp = vec2(-wDir.y, wDir.x);
     float horizonFade = smoothstep(-0.03, 0.11, elev);
 
-    // 1. Высокие перистые облака (вытянутые ветром волокна и перья, видны даже в ясный день)
-    vec2 cirrusUv = vec2(skyUv.x * 0.55 + skyUv.y * 0.35, skyUv.y * 2.4 - skyUv.x * 1.1);
-    float cStreak = fbm(cirrusUv * 1.35 + drift * 0.6);
-    float cWisps = fbm(cirrusUv * 3.6 - drift * 0.9 + vec2(5.2, 1.8));
-    float cirrusMask = smoothstep(0.44, 0.72, cStreak * 0.68 + cWisps * 0.32) * horizonFade * (1.0 - uCloudCover * 0.65);
-    vec3 cirrusCol = mix(vec3(0.14, 0.18, 0.28), vec3(0.98, 0.99, 1.0), uDayFactor);
-    col = mix(col, cirrusCol, cirrusMask * mix(0.28, 0.52, uDayFactor));
+    // 1. Высокие редкие перистые облака, вытянутые вдоль ветра (видны в ясную погоду)
+    vec2 cirrusUv = vec2(dot(skyUv, wDir) * 0.42, dot(skyUv, wPerp) * 2.6);
+    float cStreak = fbm(cirrusUv * 1.25 - vec2(length(drift) * 0.45, 0.0));
+    float cWisps = fbm(cirrusUv * 3.4 - vec2(length(drift) * 0.75, 0.0) + vec2(5.2, 1.8));
+    float cirrusMask = smoothstep(0.54, 0.78, cStreak * 0.68 + cWisps * 0.32) * horizonFade * (1.0 - uCloudCover * 0.75);
+    vec3 cirrusCol = mix(vec3(0.15, 0.20, 0.31), vec3(0.98, 0.99, 1.0), uDayFactor);
+    col = mix(col, cirrusCol, cirrusMask * mix(0.30, 0.56, uDayFactor));
 
-    // 2. Кучевые облака и наплывающий облачный фронт
-    float shape = fbm(skyUv * 0.95 + drift);
-    float puffs = fbm(skyUv * 2.55 - drift * 1.3 + vec2(3.1, 7.4));
-    float detail = noise(skyUv * 6.8 + drift * 2.0);
-    float frontGrad = clamp(0.5 + dot(normalize(dir.xz + vec2(0.0001)), vec2(0.7, 0.7)) * 0.35, 0.0, 1.0);
-    float localCover = clamp(uCloudCover * mix(0.75, 1.35, frontGrad), 0.0, 1.0);
+    // 2. Кучевые облака, летящие по ветру с карты (крайне редкие при ясно, плотные при облачно)
+    float shape = fbm(skyUv * 0.88 - drift);
+    float puffs = fbm(skyUv * 2.45 - drift * 1.22 + vec2(3.1, 7.4));
+    float detail = noise(skyUv * 6.5 - drift * 1.65);
+    float frontGrad = clamp(0.5 + dot(normalize(dir.xz + vec2(0.0001)), wDir) * 0.32, 0.0, 1.0);
+    float localCover = clamp(uCloudCover * mix(0.78, 1.32, frontGrad), 0.0, 1.0);
 
     float raw = shape * 0.64 + puffs * 0.26 + detail * 0.10;
-    float edge = mix(0.46, 0.22, localCover);
-    float alpha = smoothstep(edge, edge + 0.14, raw) * horizonFade;
+    float edge = mix(0.67, 0.24, smoothstep(0.12, 0.85, localCover));
+    float alpha = smoothstep(edge, edge + 0.13, raw) * horizonFade;
 
     float nightFactor = smoothstep(0.42, 0.04, uDayFactor);
     if (nightFactor > 0.01 && dir.y > 0.03) {
@@ -234,6 +242,12 @@ export const SKY_FS_SRC = `
     vec3 cDark = mix(vec3(0.06, 0.08, 0.14), mix(vec3(0.52, 0.60, 0.72), vec3(0.26, 0.30, 0.38), localCover), uDayFactor);
     vec3 cBright = mix(vec3(0.20, 0.24, 0.35), vec3(1.0, 0.99, 0.97), uDayFactor);
     vec3 cloudCol = mix(cDark, cBright, clamp(topLight + sunRim * 0.35 * uDayFactor, 0.0, 1.0));
+
+    vec3 stormDark = mix(vec3(0.03, 0.035, 0.05), vec3(0.11, 0.12, 0.15), uDayFactor);
+    vec3 stormMid = mix(vec3(0.07, 0.08, 0.11), vec3(0.21, 0.23, 0.27), uDayFactor);
+    vec3 stormCol = mix(stormDark, stormMid, topLight * 0.65);
+    cloudCol = mix(cloudCol, stormCol, uIsStorm);
+
     col = mix(col, cloudCol, alpha * 0.96);
 
     col = mix(uSkyCol, col, smoothstep(-0.06, 0.03, elev));

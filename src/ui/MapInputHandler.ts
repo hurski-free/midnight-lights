@@ -146,8 +146,6 @@ export class MapInputHandler {
           this.state.selectedDistrictId = best.districts.at(0)?.id || null;
         }
         this.callbacks.onRefreshUI();
-        const allowLockedInDev = Boolean(this.devEditor && this.devEditor.enabled);
-        if (!allowLockedInDev && isWeatherLocked(best)) return;
         this.callbacks.onEnterScene();
       }
     });

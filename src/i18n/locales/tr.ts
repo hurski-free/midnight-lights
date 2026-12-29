@@ -44,6 +44,7 @@ export const TR_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Bulutlu',
   'weather.blizzard': '❄️ Tipi (fırlatma kapalı)',
   'weather.thunderstorm': '⚡ Gök gürültülü fırtına (fırlatma kapalı)',
+  'scene.effects': 'Etkiler',
   'scene.light': 'Işık: ×{mult}',
   'scene.weather': 'Hava: {weather}',
   'scene.variety': 'Çeşitlilik: {cur} / {req}',
@@ -63,6 +64,6 @@ export const TR_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Orta hızda sönen renkli parçacıklardan oluşan bir iz bırakır.',
   'trail.sparkle_flash': '✨ Kıvılcımlı İz',
   'trail.sparkle_flash.desc': 'Güçlü titreşimli ve yüksek hızlı kıvılcımlar çok kısa sürede kaybolur.',
-  'trail.dna_helix': '🧬 Çift Sarmal "DNA" İzi',
-  'trail.dna_helix.desc': 'Mermi dönerek yanlara çift parçacık püskürtür ve DNA sarmalı oluşturur.'
+  'trail.dna_helix': '🧬 Çift İz',
+  'trail.dna_helix.desc': 'Mermi dönerek yanlara çift parçacık püskürtür ve çift sarmal oluşturur.'
 };

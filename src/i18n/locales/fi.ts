@@ -44,6 +44,7 @@ export const FI_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Pilvistä',
   'weather.blizzard': '❄️ Lumimyrsky (laukaisu suljettu)',
   'weather.thunderstorm': '⚡ Ukkosmyrsky (laukaisu suljettu)',
+  'scene.effects': 'Tehosteet',
   'scene.light': 'Valaistus: ×{mult}',
   'scene.weather': 'Sää: {weather}',
   'scene.variety': 'Monipuolisuus: {cur} / {req}',
@@ -63,6 +64,6 @@ export const FI_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Jättää värikkään hiukkasvanan, joka hiipuu keskinopeasti.',
   'trail.sparkle_flash': '✨ Kipinöivä vana',
   'trail.sparkle_flash.desc': 'Voimakas välke ja nopeat kipinät, jotka katoavat erittäin nopeasti.',
-  'trail.dna_helix': '🧬 Kaksoiskierre ”DNA”',
+  'trail.dna_helix': '🧬 Kaksoisvana',
   'trail.dna_helix.desc': 'Raketti pyörii ja ampuu sivuille kahta hiukkassuihkua muodostaen kaksoiskierteen.'
 };

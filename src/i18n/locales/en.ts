@@ -44,6 +44,7 @@ export const EN_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Cloudy',
   'weather.blizzard': '❄️ Blizzard (launch closed)',
   'weather.thunderstorm': '⚡ Thunderstorm (launch closed)',
+  'scene.effects': 'Effects',
   'scene.light': 'Light: ×{mult}',
   'scene.weather': 'Weather: {weather}',
   'scene.variety': 'Variety: {cur} / {req}',
@@ -63,6 +64,6 @@ export const EN_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Leaves a colorful ribbon of particles that fade out at a moderate pace.',
   'trail.sparkle_flash': '✨ Sparkling Flash Trail',
   'trail.sparkle_flash.desc': 'Intense strobing sparks ejected at high speed with very rapid fade-out.',
-  'trail.dna_helix': '🧬 Double "DNA" Helix Trail',
-  'trail.dna_helix.desc': 'Spins while firing twin particle jets sideways, forming a double DNA spiral.'
+  'trail.dna_helix': '🧬 Double Helix Trail',
+  'trail.dna_helix.desc': 'Spins while firing twin particle jets sideways, forming a double spiral.'
 };

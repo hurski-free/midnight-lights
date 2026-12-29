@@ -13,6 +13,7 @@ import {
 } from './FireworkEconomy';
 
 const SAVE_STORAGE_KEY = 'midnight-lights.save.v1';
+let isResettingProgress = false;
 
 interface SavedDistrictData {
   autoMortars: number;
@@ -54,6 +55,7 @@ function filterValidTrails(list: unknown): RocketTrailId[] {
 }
 
 export function saveWorldProgress(state: WorldState): void {
+  if (isResettingProgress) return;
   if (!state.settlements || state.settlements.length === 0) return;
   try {
     const districts: Record<string, SavedDistrictData> = {};
@@ -177,6 +179,7 @@ export function applySavedProgress(state: WorldState): boolean {
 }
 
 export function resetWorldProgress(): void {
+  isResettingProgress = true;
   try {
     window.localStorage.removeItem(SAVE_STORAGE_KEY);
   } catch {

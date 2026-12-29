@@ -44,6 +44,7 @@ export const ID_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Berawan',
   'weather.blizzard': '❄️ Badai salju (peluncuran ditutup)',
   'weather.thunderstorm': '⚡ Badai petir (peluncuran ditutup)',
+  'scene.effects': 'Efek',
   'scene.light': 'Cahaya: ×{mult}',
   'scene.weather': 'Cuaca: {weather}',
   'scene.variety': 'Variasi: {cur} / {req}',
@@ -63,6 +64,6 @@ export const ID_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Meninggalkan jejak partikel berwarna yang memudar dengan kecepatan sedang.',
   'trail.sparkle_flash': '✨ Jejak Berkilau',
   'trail.sparkle_flash.desc': 'Kedipan kuat dan percikan cepat yang menghilang dengan sangat singkat.',
-  'trail.dna_helix': '🧬 Jejak Ganda "DNA"',
+  'trail.dna_helix': '🧬 Jejak Ganda',
   'trail.dna_helix.desc': 'Roket berputar sambil menembakkan partikel ke samping membentuk spiral ganda.'
 };

@@ -14,6 +14,7 @@ import { applySavedProgress, saveWorldProgress } from './sim/SaveManager';
 import {
   getLightMultiplier,
   getLocalHour,
+  getSettlementWind,
   isWeatherLocked,
   updateWorldSim
 } from './sim/WorldSim';
@@ -98,13 +99,14 @@ const devEditor = import.meta.env.DEV
 
 function switchView(view: 'map' | 'scene3d'): void {
   state.activeView = view;
+  mapPanelEl.classList.remove('hidden');
   if (view === 'map') {
     audio.stopAll();
     scene3d.clearPyrotechnics();
     workspaceEl.classList.remove('hidden');
+    workspaceEl.classList.remove('scene-mode');
     mapViewportEl.classList.remove('hidden');
     sceneContainer.classList.add('hidden');
-    mapPanelEl.classList.remove('hidden');
     firePanelEl.classList.add('hidden');
     backToMapBtn?.classList.add('hidden');
     resize();
@@ -112,7 +114,9 @@ function switchView(view: 'map' | 'scene3d'): void {
     const s = hud.getSelectedSettlement();
     const d = hud.getSelectedDistrict();
     if (!s || !d) return;
-    workspaceEl.classList.add('hidden');
+    workspaceEl.classList.remove('hidden');
+    workspaceEl.classList.add('scene-mode');
+    mapViewportEl.classList.add('hidden');
     sceneContainer.classList.remove('hidden');
     firePanelEl.classList.remove('hidden');
     if (backToMapBtn) {
@@ -177,7 +181,7 @@ backToMapBtn?.addEventListener('click', () => switchView('map'));
 
 document.getElementById('enter-city-btn')?.addEventListener('click', () => {
   const s = hud.getSelectedSettlement();
-  if (s && !isWeatherLocked(s)) switchView('scene3d');
+  if (s) switchView('scene3d');
 });
 
 function triggerManualFire(): void {
@@ -237,6 +241,14 @@ window.addEventListener('pointerdown', unlockAudioOnFirstGesture, { passive: tru
 window.addEventListener('keydown', unlockAudioOnFirstGesture, { passive: true });
 
 window.addEventListener('keydown', (e) => {
+  if (e.code === 'Escape' && !e.repeat) {
+    if (document.querySelector('.dev-modal-backdrop:not(.hidden)')) return;
+    if (state.activeView === 'scene3d') {
+      e.preventDefault();
+      switchView('map');
+    }
+    return;
+  }
   if (e.code === 'Space' && !e.repeat) {
     const tag = (e.target as HTMLElement)?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -287,7 +299,17 @@ function loop(now: number): void {
     const d = hud.getSelectedDistrict();
     if (s && d) {
       const localH = getLocalHour(state, s.xNorm);
-      scene3d.setEnvironment(getLightMultiplier(localH), s.latitude, localH, s.yNorm, s.weather, s.cloudDensity);
+      const wind = getSettlementWind(state, s.xNorm, s.yNorm, elapsed);
+      scene3d.setEnvironment(
+        getLightMultiplier(localH),
+        s.latitude,
+        localH,
+        s.yNorm,
+        s.weather,
+        s.cloudDensity,
+        wind.vx,
+        wind.vy
+      );
       scene3d.updateAndRender(dt, elapsed, (shellId, distance, pan) =>
         audio.playExplosion(shellId, distance, pan)
       );

@@ -44,6 +44,7 @@ export const BG_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Облачно',
   'weather.blizzard': '❄️ Виелица (изстрелването затворено)',
   'weather.thunderstorm': '⚡ Гръмотевична буря (изстрелването затворено)',
+  'scene.effects': 'Ефекти',
   'scene.light': 'Осветеност: ×{mult}',
   'scene.weather': 'Време: {weather}',
   'scene.variety': 'Разнообразие: {cur} / {req}',
@@ -63,6 +64,6 @@ export const BG_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Оставя цветна пътека от частици, които затихват със средна скорост.',
   'trail.sparkle_flash': '✨ Искряща диря',
   'trail.sparkle_flash.desc': 'Силно премигване и висока скорост на искрите с много бързо изчезване.',
-  'trail.dna_helix': '🧬 Двойна диря „ДНК“',
-  'trail.dna_helix.desc': 'Снарядът се върти и изстрелва встрани две струи частици във форма на спирала.'
+  'trail.dna_helix': '🧬 Двойна диря',
+  'trail.dna_helix.desc': 'Снарядът се върти и изстрелва встрани две струи частици във форма на двойна спирала.'
 };

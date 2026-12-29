@@ -44,6 +44,7 @@ export const HU_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Felhős',
   'weather.blizzard': '❄️ Hóvihar (indítás zárva)',
   'weather.thunderstorm': '⚡ Zivatar (indítás zárva)',
+  'scene.effects': 'Hatások',
   'scene.light': 'Fényerő: ×{mult}',
   'scene.weather': 'Időjárás: {weather}',
   'scene.variety': 'Változatosság: {cur} / {req}',
@@ -63,6 +64,6 @@ export const HU_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Közepes sebességgel halványuló színes részecskecsíkot hagy maga után.',
   'trail.sparkle_flash': '✨ Szikrázó csóva',
   'trail.sparkle_flash.desc': 'Erős villogás és nagy sebességű szikrák, amelyek nagyon gyorsan eltűnnek.',
-  'trail.dna_helix': '🧬 Kettős „DNS” csóva',
+  'trail.dna_helix': '🧬 Kettős csóva',
   'trail.dna_helix.desc': 'A rakéta forogva kétoldalt részecskéket lő ki, kettős spirált rajzolva.'
 };

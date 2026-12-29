@@ -44,6 +44,7 @@ export const KK_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Бұлтты',
   'weather.blizzard': '❄️ Боран (ұшыру жабық)',
   'weather.thunderstorm': '⚡ Найзағай (ұшыру жабық)',
+  'scene.effects': 'Әсерлер',
   'scene.light': 'Жарықтық: ×{mult}',
   'scene.weather': 'Ауа райы: {weather}',
   'scene.variety': 'Әртүрлілік: {cur} / {req}',
@@ -63,6 +64,6 @@ export const KK_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Орташа жылдамдықпен сөнетін түрлі-түсті бөлшектер жолағын қалдырады.',
   'trail.sparkle_flash': '✨ Жарқыраған із',
   'trail.sparkle_flash.desc': 'Қатты жыпылықтайтын әрі өте тез жоғалатын жылдам ұшқындар ізі.',
-  'trail.dna_helix': '🧬 «ДНҚ» қос ізі',
+  'trail.dna_helix': '🧬 Қос із',
   'trail.dna_helix.desc': 'Снаряд айналып, екі жаққа бөлшектер шашып, қос спираль жасайды.'
 };

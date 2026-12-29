@@ -44,6 +44,7 @@ export const EL_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Συννεφιά',
   'weather.blizzard': '❄️ Χιονοθύελλα (κλειστή εκτόξευση)',
   'weather.thunderstorm': '⚡ Καταιγίδα (κλειστή εκτόξευση)',
+  'scene.effects': 'Επιδράσεις',
   'scene.light': 'Φωτισμός: ×{mult}',
   'scene.weather': 'Καιρός: {weather}',
   'scene.variety': 'Ποικιλία: {cur} / {req}',
@@ -63,6 +64,6 @@ export const EL_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Αφήνει μια έγχρωμη ουρά σωματιδίων που σβήνουν με μέτρια ταχύτητα.',
   'trail.sparkle_flash': '✨ Σπινθηροβόλο ίχνος',
   'trail.sparkle_flash.desc': 'Έντονο τρεμόπαιγμα και υψηλή ταχύτητα σπινθήρων που χάνονται πολύ γρήγορα.',
-  'trail.dna_helix': '🧬 Διπλό ίχνος «DNA»',
+  'trail.dna_helix': '🧬 Διπλό ίχνος',
   'trail.dna_helix.desc': 'Ο πύραυλος περιστρέφεται εκτοξεύοντας πλευρικά δύο δέσμες σωματιδίων σε διπλή έλικα.'
 };

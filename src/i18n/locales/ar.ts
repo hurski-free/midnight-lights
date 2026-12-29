@@ -44,6 +44,7 @@ export const AR_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ غائم',
   'weather.blizzard': '❄️ عاصفة ثلجية (الإطلاق مغلق)',
   'weather.thunderstorm': '⚡ عاصفة رعدية (الإطلاق مغلق)',
+  'scene.effects': 'التأثيرات',
   'scene.light': 'الإضاءة: ×{mult}',
   'scene.weather': 'الطقس: {weather}',
   'scene.variety': 'التنوع: {cur} / {req}',
@@ -63,6 +64,6 @@ export const AR_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'يترك ذيلاً ملوناً من الجسيمات المتلاشية بسرعة متوسطة أثناء الصعود.',
   'trail.sparkle_flash': '✨ أثر متلألئ',
   'trail.sparkle_flash.desc': 'شرارات سريعة عالية الوميض تتلاشى بسرعة كبيرة خلف الصاروخ.',
-  'trail.dna_helix': '🧬 أثر حلزون الحمض النووي',
+  'trail.dna_helix': '🧬 أثر مزدوج',
   'trail.dna_helix.desc': 'يدور الصاروخ ويطلق جسيمات جانبية مزدوجة تشكل حلزوناً مزدوجاً.'
 };

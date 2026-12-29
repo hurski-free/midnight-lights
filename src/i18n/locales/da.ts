@@ -44,6 +44,7 @@ export const DA_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Skyet',
   'weather.blizzard': '❄️ Snestorm (affyringsstop)',
   'weather.thunderstorm': '⚡ Tordenvejr (affyringsstop)',
+  'scene.effects': 'Effekter',
   'scene.light': 'Lys: ×{mult}',
   'scene.weather': 'Vejr: {weather}',
   'scene.variety': 'Variation: {cur} / {req}',
@@ -63,6 +64,6 @@ export const DA_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Efterlader et farvet spor af partikler, der fader med middel hastighed.',
   'trail.sparkle_flash': '✨ Gnistrende spor',
   'trail.sparkle_flash.desc': 'Kraftig flimren og høj gnistfart, der forsvinder meget hurtigt.',
-  'trail.dna_helix': '🧬 Dobbeltspor «DNA»',
+  'trail.dna_helix': '🧬 Dobbeltspor',
   'trail.dna_helix.desc': 'Raketten roterer og skyder partikler ud til siderne i en dobbeltspiral.'
 };

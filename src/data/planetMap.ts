@@ -46,7 +46,7 @@ export const PLANET_TERRAIN: PlanetTerrainModel = {
   waterLevel: 0.44,
   polarSnowStart: 0.12,
   polarSnowFull: 0.04,
-  coldLatitudeThreshold: 0.28,
+  coldLatitudeThreshold: 0.15,
   tropicalBandWidth: 0.22,
   mountainPower: 2.5,
   mountainHeight: 0.36,

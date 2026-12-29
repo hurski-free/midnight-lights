@@ -44,6 +44,7 @@ export const RO_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Înnorat',
   'weather.blizzard': '❄️ Viscol (lansare închisă)',
   'weather.thunderstorm': '⚡ Furtună (lansare închisă)',
+  'scene.effects': 'Efecte',
   'scene.light': 'Lumină: ×{mult}',
   'scene.weather': 'Vreme: {weather}',
   'scene.variety': 'Varietate: {cur} / {req}',
@@ -63,6 +64,6 @@ export const RO_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Lasă o dâră colorată de particule care se sting cu viteză medie.',
   'trail.sparkle_flash': '✨ Urmă scânteietoare',
   'trail.sparkle_flash.desc': 'Pâlpâire puternică și scântei rapide care dispar foarte repede.',
-  'trail.dna_helix': '🧬 Urmă dublă „ADN”',
+  'trail.dna_helix': '🧬 Urmă dublă',
   'trail.dna_helix.desc': 'Proiectilul se rotește și aruncă lateral două jeturi de particule în spirală dublă.'
 };

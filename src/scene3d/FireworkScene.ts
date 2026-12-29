@@ -1,11 +1,12 @@
 import { sampleBiomeAt, type BiomeSample } from '../data/planetMap';
 import { SHELL_CATALOG, type RocketTrailId, type ShellId } from '../types/fireworks';
-import type { DistrictArchitecture, LatitudeZone } from '../types/world';
+import type { DistrictArchitecture, LatitudeZone, WeatherHazard } from '../types/world';
 import { buildDistrictMesh, type CityMeshData } from './CityBuilder';
 import { mat4LookAt, mat4Multiply, mat4Perspective } from './mat4';
 import { MAX_3D_PARTICLES, ParticleSystem3D } from './ParticleSystem3D';
 import { SCENE_FS_SRC, SCENE_VS_SRC, SKY_FS_SRC, SKY_VS_SRC } from './sceneShaders';
 import { Starfield } from './Starfield';
+import { WeatherParticles3D } from './WeatherParticles3D';
 
 export class FireworkScene {
   private canvas: HTMLCanvasElement;
@@ -41,11 +42,18 @@ export class FireworkScene {
 
   private skyRgb = [0.02, 0.04, 0.08];
   private dayFactor = 0;
-  private cloudCover = 0.25;
-  private targetCloudCover = 0.25;
+  private activeWeather: WeatherHazard = 'clear';
+  private lightningFlash = 0;
+  private lightningTimer = 3.2;
+  private cloudCover = 0.08;
+  private targetCloudCover = 0.08;
+  private cloudDrift = [0, 0];
+  private windDir = [0.95, 0.3];
+  private windSpeed = 0.003;
   private sunDir = [0.3, 0.85, 0.4];
   private sunSkyDir = [0.3, 0.85, 0.4];
   private starfield!: Starfield;
+  private weatherParticles!: WeatherParticles3D;
   
   private burstPos = new Array(0, 0, 0);
   private burstCol = new Array(0, 0, 0);
@@ -112,6 +120,7 @@ export class FireworkScene {
     this.aNormLoc = gl.getAttribLocation(this.program, 'aNorm');
     this.aColLoc = gl.getAttribLocation(this.program, 'aCol');
     this.starfield = new Starfield(gl);
+    this.weatherParticles = new WeatherParticles3D(gl);
 
     const defaultArch: DistrictArchitecture = {
       seed: 1, layout: 'village', launchPos: { x: 0, y: 0.6, z: 0 }, maxHeight: 12, density: 1
@@ -218,13 +227,26 @@ export class FireworkScene {
 
   setEnvironment(
     lightMult: number, latitude: LatitudeZone, localHour = 12, yNorm = 0.5,
-    weather = 'clear', cloudDensity = 0
+    weather: WeatherHazard = 'clear', cloudDensity = 0, windVx = 0.003, windVy = 0.001
   ): void {
+    this.activeWeather = weather;
     const dayFactor = Math.max(0, Math.min(1, (1 - lightMult) / 0.8));
     this.dayFactor = dayFactor;
 
-    const minCover = weather === 'blizzard' || weather === 'thunderstorm' ? 0.85 : weather === 'cloudy' ? 0.52 : 0.22;
-    this.targetCloudCover = Math.max(minCover, Math.min(0.96, cloudDensity * 1.15));
+    const wMag = Math.hypot(windVx, windVy);
+    if (wMag > 1e-6) {
+      this.windDir = [windVx / wMag, windVy / wMag];
+      this.windSpeed = wMag;
+    }
+
+    const minCover =
+      weather === 'blizzard' || weather === 'thunderstorm'
+        ? 0.88
+        : weather === 'cloudy'
+          ? 0.54
+          : 0.04;
+    const maxCover = weather === 'clear' ? 0.14 : 0.96;
+    this.targetCloudCover = Math.max(minCover, Math.min(maxCover, cloudDensity * 1.25));
 
     const hourAngle = ((localHour - 12) / 12) * Math.PI;
     const latAngle = (0.5 - yNorm) * Math.PI * 0.82;
@@ -250,11 +272,22 @@ export class FireworkScene {
     const clearB = baseB + dayFactor * 0.86;
     const overcast = 0.12 + dayFactor * 0.46;
     const mute = this.cloudCover * 0.68;
-    this.skyRgb = [
-      clearR * (1 - mute) + overcast * mute,
-      clearG * (1 - mute) + (overcast + 0.02) * mute,
-      clearB * (1 - mute) + (overcast + 0.05) * mute
-    ];
+    let sr = clearR * (1 - mute) + overcast * mute;
+    let sg = clearG * (1 - mute) + (overcast + 0.02) * mute;
+    let sb = clearB * (1 - mute) + (overcast + 0.05) * mute;
+
+    if (weather === 'blizzard') {
+      const snowSky = 0.24 + dayFactor * 0.48;
+      sr = sr * 0.35 + snowSky * 0.92 * 0.65;
+      sg = sg * 0.35 + snowSky * 0.96 * 0.65;
+      sb = sb * 0.35 + (snowSky + 0.06) * 0.65;
+    } else if (weather === 'thunderstorm') {
+      sr = sr * 0.55 + this.lightningFlash * 0.42;
+      sg = sg * 0.58 + this.lightningFlash * 0.46;
+      sb = sb * 0.68 + this.lightningFlash * 0.58;
+    }
+
+    this.skyRgb = [sr, sg, sb];
   }
 
   getCameraMetrics(wx: number, wy: number, wz: number): { dist: number; pan: number } {
@@ -400,6 +433,40 @@ export class FireworkScene {
     this.particles.update(dt, elapsed);
     this.burstIntensity = Math.max(0, this.burstIntensity - dt * 1.8);
     this.cloudCover += (this.targetCloudCover - this.cloudCover) * Math.min(1, dt * 0.45);
+    const windBoost = this.activeWeather === 'blizzard' ? 1.85 : this.activeWeather === 'thunderstorm' ? 1.45 : 1.0;
+    const driftScale = Math.max(0.018, Math.min(0.11, this.windSpeed * 11.5 * windBoost));
+    this.cloudDrift[0] += this.windDir[0] * driftScale * dt;
+    this.cloudDrift[1] += this.windDir[1] * driftScale * dt;
+
+    if (this.activeWeather === 'thunderstorm') {
+      this.lightningTimer -= dt;
+      if (this.lightningTimer <= 0) {
+        this.lightningFlash = 1.0;
+        this.lightningTimer = 2.4 + Math.random() * 5.2;
+        const angle = Math.random() * Math.PI * 2;
+        this.burstPos = [
+          this.lookTarget[0] + Math.cos(angle) * 55,
+          68,
+          this.lookTarget[2] + Math.sin(angle) * 55
+        ];
+        this.burstCol = [0.72, 0.84, 1.0];
+        this.burstIntensity = 1.15;
+      } else {
+        this.lightningFlash = Math.max(0, this.lightningFlash - dt * 4.2);
+      }
+    } else {
+      this.lightningFlash = 0;
+    }
+
+    this.weatherParticles.update(
+      dt,
+      elapsed,
+      this.activeWeather,
+      this.windDir,
+      this.lookTarget[0],
+      this.lookTarget[2],
+      this.dayFactor
+    );
 
     const gl = this.gl;
     gl.clearColor(this.skyRgb[0], this.skyRgb[1], this.skyRgb[2], 1.0);
@@ -426,6 +493,7 @@ export class FireworkScene {
       this.dayFactor, this.cloudCover, elapsed
     );
     this.drawBuffers();
+    this.weatherParticles.render(this.aPosLoc, this.aNormLoc, this.aColLoc, this.uPointLoc);
   }
 
   private drawBuffers(): void {
@@ -525,6 +593,9 @@ export class FireworkScene {
     gl.uniform1f(gl.getUniformLocation(this.skyProgram, 'uTime'), elapsed);
     gl.uniform1f(gl.getUniformLocation(this.skyProgram, 'uDayFactor'), this.dayFactor);
     gl.uniform1f(gl.getUniformLocation(this.skyProgram, 'uCloudCover'), this.cloudCover);
+    gl.uniform1f(gl.getUniformLocation(this.skyProgram, 'uIsStorm'), this.activeWeather === 'thunderstorm' ? 1.0 : 0.0);
+    gl.uniform2f(gl.getUniformLocation(this.skyProgram, 'uCloudDrift'), this.cloudDrift[0], this.cloudDrift[1]);
+    gl.uniform2f(gl.getUniformLocation(this.skyProgram, 'uWindDir'), this.windDir[0], this.windDir[1]);
     gl.uniform3f(gl.getUniformLocation(this.skyProgram, 'uSunDir'), this.sunSkyDir[0], this.sunSkyDir[1], this.sunSkyDir[2]);
     gl.uniform3f(gl.getUniformLocation(this.skyProgram, 'uSkyCol'), this.skyRgb[0], this.skyRgb[1], this.skyRgb[2]);
 

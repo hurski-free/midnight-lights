@@ -55,6 +55,7 @@ export type UiKey =
   | 'weather.cloudy'
   | 'weather.blizzard'
   | 'weather.thunderstorm'
+  | 'scene.effects'
   | 'scene.light'
   | 'scene.weather'
   | 'scene.variety'

@@ -44,6 +44,7 @@ export const IT_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Nuvoloso',
   'weather.blizzard': '❄️ Bufera di neve (lancio chiuso)',
   'weather.thunderstorm': '⚡ Temporale (lancio chiuso)',
+  'scene.effects': 'Effetti',
   'scene.light': 'Luce: ×{mult}',
   'scene.weather': 'Meteo: {weather}',
   'scene.variety': 'Varietà: {cur} / {req}',
@@ -63,6 +64,6 @@ export const IT_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Lascia una scia di particelle colorate che svaniscono a velocità media.',
   'trail.sparkle_flash': '✨ Scia scintillante',
   'trail.sparkle_flash.desc': 'Forte sfarfallio e scintille ad alta velocità che svaniscono molto rapidamente.',
-  'trail.dna_helix': '🧬 Doppia scia «DNA»',
+  'trail.dna_helix': '🧬 Doppia scia',
   'trail.dna_helix.desc': 'Il razzo ruota sparando due getti laterali che disegnano una doppia elica.'
 };

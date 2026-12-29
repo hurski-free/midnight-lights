@@ -44,6 +44,7 @@ export const SV_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Molnigt',
   'weather.blizzard': '❄️ Snöstorm (avfyrning stängd)',
   'weather.thunderstorm': '⚡ Åskväder (avfyrning stängd)',
+  'scene.effects': 'Effekter',
   'scene.light': 'Ljus: ×{mult}',
   'scene.weather': 'Väder: {weather}',
   'scene.variety': 'Variation: {cur} / {req}',
@@ -63,6 +64,6 @@ export const SV_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Lämnar ett färgglatt spår av partiklar som tonar ut i medelsnabb takt.',
   'trail.sparkle_flash': '✨ Gnistrande spår',
   'trail.sparkle_flash.desc': 'Kraftigt flimmer och snabba gnistor som försvinner mycket snabbt.',
-  'trail.dna_helix': '🧬 Dubbelspår ”DNA”',
+  'trail.dna_helix': '🧬 Dubbelspår',
   'trail.dna_helix.desc': 'Raketen roterar och skjuter partiklar åt sidorna i en dubbelspiral.'
 };

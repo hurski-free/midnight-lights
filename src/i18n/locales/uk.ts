@@ -44,6 +44,7 @@ export const UK_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Хмарно',
   'weather.blizzard': '❄️ Заметіль (запуск закрито)',
   'weather.thunderstorm': '⚡ Гроза (запуск закрито)',
+  'scene.effects': 'Ефекти',
   'scene.light': 'Освітленість: ×{mult}',
   'scene.weather': 'Погода: {weather}',
   'scene.variety': 'Різноманіття: {cur} / {req}',
@@ -63,6 +64,6 @@ export const UK_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Залишає кольоровий шлейф частинок, що згасають із середньою швидкістю.',
   'trail.sparkle_flash': '✨ Іскристий слід',
   'trail.sparkle_flash.desc': 'Сильне мерехтіння та висока швидкість іскор із дуже швидким зникненням.',
-  'trail.dna_helix': '🧬 Подвійний слід «ДНК»',
-  'trail.dna_helix.desc': 'Снаряд обертається та вистрілює в боки два струмені частинок, утворюючи спіраль ДНК.'
+  'trail.dna_helix': '🧬 Подвійний слід',
+  'trail.dna_helix.desc': 'Снаряд обертається та вистрілює в боки два струмені частинок, утворюючи подвійну спіраль.'
 };

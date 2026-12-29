@@ -44,6 +44,7 @@ export const HE_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ מעונן',
   'weather.blizzard': '❄️ סופת שלגים (השיגור סגור)',
   'weather.thunderstorm': '⚡ סופת רעמים (השיגור סגור)',
+  'scene.effects': 'אפקטים',
   'scene.light': 'תאורה: ×{mult}',
   'scene.weather': 'מזג אוויר: {weather}',
   'scene.variety': 'גיוון: {cur} / {req}',
@@ -63,6 +64,6 @@ export const HE_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'משאיר שובל צבעוני של חלקיקים הדועכים בקצב בינוני.',
   'trail.sparkle_flash': '✨ שובל ניצוצות',
   'trail.sparkle_flash.desc': 'הבהוב חזק וניצוצות מהירים הנעלמים במהירות רבה.',
-  'trail.dna_helix': '🧬 שובל סליל DNA כפול',
+  'trail.dna_helix': '🧬 שובל כפול',
   'trail.dna_helix.desc': 'הרקטה מסתובבת ויורה חלקיקים לצדדים ליצירת סליל כפול.'
 };

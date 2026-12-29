@@ -44,6 +44,7 @@ export const JA_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ 曇り',
   'weather.blizzard': '❄️ 猛吹雪 (打上中止)',
   'weather.thunderstorm': '⚡ 雷雨 (打上中止)',
+  'scene.effects': '効果',
   'scene.light': '明るさ: ×{mult}',
   'scene.weather': '天気: {weather}',
   'scene.variety': '多様性: {cur} / {req}',
@@ -63,6 +64,6 @@ export const JA_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': '中程度の速さで消える色鮮やかな粒子の尾を引きます。',
   'trail.sparkle_flash': '✨ スパークル軌跡',
   'trail.sparkle_flash.desc': '激しく点滅しながら高速で飛び散り、一瞬で消える火花を残します。',
-  'trail.dna_helix': '🧬 二重らせん「DNA」軌跡',
+  'trail.dna_helix': '🧬 二重軌跡',
   'trail.dna_helix.desc': '回転しながら左右に粒子を噴射し、二重らせん状の軌跡を描きます。'
 };

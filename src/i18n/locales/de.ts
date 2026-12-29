@@ -44,6 +44,7 @@ export const DE_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Bewölkt',
   'weather.blizzard': '❄️ Schneesturm (Start gesperrt)',
   'weather.thunderstorm': '⚡ Gewitter (Start gesperrt)',
+  'scene.effects': 'Effekte',
   'scene.light': 'Licht: ×{mult}',
   'scene.weather': 'Wetter: {weather}',
   'scene.variety': 'Vielfalt: {cur} / {req}',
@@ -63,6 +64,6 @@ export const DE_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Hinterlässt eine farbige Partikelspur, die mittelmäßig schnell verblasst.',
   'trail.sparkle_flash': '✨ Funkenschweif',
   'trail.sparkle_flash.desc': 'Starkes Flackern und hohe Funkengeschwindigkeit bei sehr schnellem Verlöschen.',
-  'trail.dna_helix': '🧬 Doppelschweif „DNA“',
+  'trail.dna_helix': '🧬 Doppelschweif',
   'trail.dna_helix.desc': 'Die Rakete rotiert und schießt seitlich zwei Partikelstrahlen als Doppelhelix aus.'
 };

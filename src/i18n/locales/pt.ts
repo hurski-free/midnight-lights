@@ -44,6 +44,7 @@ export const PT_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Nublado',
   'weather.blizzard': '❄️ Nevasca (lançamento fechado)',
   'weather.thunderstorm': '⚡ Tempestade (lançamento fechado)',
+  'scene.effects': 'Efeitos',
   'scene.light': 'Luz: ×{mult}',
   'scene.weather': 'Clima: {weather}',
   'scene.variety': 'Variedade: {cur} / {req}',
@@ -63,6 +64,6 @@ export const PT_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Deixa um rastro colorido de partículas que desaparecem em ritmo médio.',
   'trail.sparkle_flash': '✨ Rastro cintilante',
   'trail.sparkle_flash.desc': 'Forte cintilação e faíscas rápidas que somem muito depressa.',
-  'trail.dna_helix': '🧬 Rastro duplo "DNA"',
-  'trail.dna_helix.desc': 'O foguete gira disparando jatos laterais duplos que formam espirais de DNA.'
+  'trail.dna_helix': '🧬 Rastro duplo',
+  'trail.dna_helix.desc': 'O foguete gira disparando jatos laterais duplos que formam uma espiral dupla.'
 };

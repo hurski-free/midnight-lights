@@ -44,6 +44,7 @@ export const HI_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ बादल',
   'weather.blizzard': '❄️ बर्फीला तूफान (प्रक्षेपण बंद)',
   'weather.thunderstorm': '⚡ आंधी-तूफान (प्रक्षेपण बंद)',
+  'scene.effects': 'प्रभाव',
   'scene.light': 'रोशनी: ×{mult}',
   'scene.weather': 'मौसम: {weather}',
   'scene.variety': 'विविधता: {cur} / {req}',
@@ -63,6 +64,6 @@ export const HI_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'मध्यम गति से फीके पड़ने वाले रंगीन कणों की लकीर छोड़ता है।',
   'trail.sparkle_flash': '✨ चमकती चिंगारी पूंछ',
   'trail.sparkle_flash.desc': 'तेज़ झिलमिलाहट और उच्च गति की चिंगारियां जो बहुत जल्दी गायब हो जाती हैं।',
-  'trail.dna_helix': '🧬 दोहरी "DNA" सर्पिल पूंछ',
-  'trail.dna_helix.desc': 'रॉकेट घूमते हुए दोनों तरफ कण छोड़ता है जिससे DNA जैसी दोहरी सर्पिल बनती है।'
+  'trail.dna_helix': '🧬 दोहरी पूंछ',
+  'trail.dna_helix.desc': 'रॉकेट घूमते हुए दोनों तरफ कण छोड़ता है जिससे दोहरी सर्पिल बनती है।'
 };

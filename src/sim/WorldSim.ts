@@ -40,6 +40,25 @@ export function getWindAt(xNorm: number, yNorm: number, elapsed: number): { vx: 
   return { vx, vy };
 }
 
+export function getSettlementWind(
+  state: WorldState,
+  xNorm: number,
+  yNorm: number,
+  elapsed: number
+): { vx: number; vy: number } {
+  let bestCov = 0;
+  let bestWind: { vx: number; vy: number } | null = null;
+  for (let idx = 0; idx < state.clouds.length; idx++) {
+    const c = state.clouds.at(idx)!;
+    const cov = getCloudCoverageAt(c, idx, xNorm, yNorm);
+    if (cov > bestCov) {
+      bestCov = cov;
+      bestWind = { vx: c.vx, vy: c.vy };
+    }
+  }
+  return bestWind ?? getWindAt(xNorm, yNorm, elapsed);
+}
+
 export interface CloudLobe {
   lx: number;
   ly: number;

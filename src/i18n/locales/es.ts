@@ -44,6 +44,7 @@ export const ES_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Nublado',
   'weather.blizzard': '❄️ Ventisca (lanzamiento cerrado)',
   'weather.thunderstorm': '⚡ Tormenta eléctrica (lanzamiento cerrado)',
+  'scene.effects': 'Efectos',
   'scene.light': 'Luz: ×{mult}',
   'scene.weather': 'Clima: {weather}',
   'scene.variety': 'Variedad: {cur} / {req}',
@@ -63,6 +64,6 @@ export const ES_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Deja una estela colorida de partículas que se desvanecen a velocidad media.',
   'trail.sparkle_flash': '✨ Estela chispeante',
   'trail.sparkle_flash.desc': 'Fuerte parpadeo y chispas a gran velocidad que desaparecen muy rápido.',
-  'trail.dna_helix': '🧬 Doble hélice «ADN»',
-  'trail.dna_helix.desc': 'El cohete gira disparando chorros laterales dobles que forman espirales de ADN.'
+  'trail.dna_helix': '🧬 Doble estela',
+  'trail.dna_helix.desc': 'El cohete gira disparando chorros laterales dobles que forman una doble espiral.'
 };

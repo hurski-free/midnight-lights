@@ -44,6 +44,7 @@ export const TH_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ มีเมฆมาก',
   'weather.blizzard': '❄️ พายุหิมะ (ปิดการยิง)',
   'weather.thunderstorm': '⚡ พายุฝนฟ้าคะนอง (ปิดการยิง)',
+  'scene.effects': 'เอฟเฟกต์',
   'scene.light': 'แสงสว่าง: ×{mult}',
   'scene.weather': 'สภาพอากาศ: {weather}',
   'scene.variety': 'ความหลากหลาย: {cur} / {req}',
@@ -63,6 +64,6 @@ export const TH_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'ทิ้งรอยอนุภาคหลากสีที่ค่อยๆ จางหายไปด้วยความเร็วปานกลาง',
   'trail.sparkle_flash': '✨ หางประกายไฟระยิบระยับ',
   'trail.sparkle_flash.desc': 'ประกายไฟกะพริบถี่และพุ่งเร็วมาก ก่อนจะจางหายไปในพริบตา',
-  'trail.dna_helix': '🧬 หางเกลียวคู่ "DNA"',
-  'trail.dna_helix.desc': 'พลุหมุนตัวพร้อมยิงอนุภาคออกด้านข้างสองสายเกิดเป็นเกลียวคู่ DNA'
+  'trail.dna_helix': '🧬 หางคู่',
+  'trail.dna_helix.desc': 'พลุหมุนตัวพร้อมยิงอนุภาคออกด้านข้างสองสายเกิดเป็นเกลียวคู่'
 };

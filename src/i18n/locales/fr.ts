@@ -44,6 +44,7 @@ export const FR_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Nuageux',
   'weather.blizzard': '❄️ Blizzard (tir fermé)',
   'weather.thunderstorm': '⚡ Orage (tir fermé)',
+  'scene.effects': 'Effets',
   'scene.light': 'Luminosité : ×{mult}',
   'scene.weather': 'Météo : {weather}',
   'scene.variety': 'Variété : {cur} / {req}',
@@ -63,6 +64,6 @@ export const FR_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Laisse un sillage coloré de particules qui s’estompent à vitesse moyenne.',
   'trail.sparkle_flash': '✨ Traînée étincelante',
   'trail.sparkle_flash.desc': 'Forte scintillation et étincelles rapides qui disparaissent très vite.',
-  'trail.dna_helix': '🧬 Double hélice « ADN »',
+  'trail.dna_helix': '🧬 Double traînée',
   'trail.dna_helix.desc': 'La fusée pivote en projetant deux jets latéraux formant une double spirale.'
 };

@@ -1,19 +1,7 @@
 import { tCityName, tDistrictName, tUi, type UiKey } from '../i18n';
-import {
-  assignAutoMortar,
-  getFreeMortars,
-  getManualCooldownLeft,
-  MAX_DISTRICT_AUTO_MORTARS
-} from '../sim/FireworkEconomy';
+import { getManualCooldownLeft } from '../sim/FireworkEconomy';
 import { resetWorldProgress, saveWorldProgress } from '../sim/SaveManager';
-import {
-  formatAutoMortarWindow,
-  getLightMultiplier,
-  getLocalHour,
-  isAutoMortarWindowActive,
-  isWeatherLocked
-} from '../sim/WorldSim';
-import type { ShellId } from '../types/fireworks';
+import { getLocalHour, isWeatherLocked } from '../sim/WorldSim';
 import type { District, Settlement, WorldState } from '../types/world';
 import { HudPanels } from './HudPanels';
 
@@ -38,6 +26,8 @@ export class HudController {
   private panels: HudPanels;
 
   constructor(private state: WorldState, private callbacks: HudCallbacks) {
+    this.organizeTopHud();
+    this.assignAutoBtn?.classList.add('hidden');
     this.panels = new HudPanels(
       state,
       (w) => this.formatWeather(w),
@@ -45,66 +35,78 @@ export class HudController {
       callbacks.onSelectDistrictInScene
     );
     this.ensureFreezeTimeButton();
-    this.assignAutoBtn?.addEventListener('click', () => {
-      const s = this.getSelectedSettlement();
-      const d = this.getSelectedDistrict();
-      if (
-        !s ||
-        !d ||
-        this.state.totalMortars < 2 ||
-        getFreeMortars(this.state) <= 0 ||
-        d.autoMortars >= MAX_DISTRICT_AUTO_MORTARS
-      ) {
-        return;
-      }
+  }
 
-      if (this.state.unlockedShells.length <= 1) {
-        const onlyShell = this.state.unlockedShells[0] || 'spherical_burst';
-        if (assignAutoMortar(this.state, s.id, d.id, onlyShell)) {
-          this.refresh();
-        }
-        return;
-      }
+  private organizeTopHud(): void {
+    const hudTop = document.querySelector('.hud-top');
+    const hudLeft = hudTop?.querySelector('.hud-left');
+    const hudRight = hudTop?.querySelector('.hud-right');
+    if (!hudTop || !hudLeft || !hudRight) return;
 
-      this.openAutoMortarShellDialog(s, d);
-    });
+    let hudCenter = hudTop.querySelector<HTMLElement>('.hud-center');
+    if (!hudCenter) {
+      hudCenter = document.createElement('div');
+      hudCenter.className = 'hud-center';
+      hudTop.insertBefore(hudCenter, hudRight);
+    }
+
+    const backBtn = document.getElementById('back-to-map-btn');
+    if (backBtn) hudLeft.appendChild(backBtn);
+
+    const mapPanel = document.getElementById('map-panel');
+    if (mapPanel && this.selectedNameEl && this.localClockPillEl) {
+      let titleRow = mapPanel.querySelector<HTMLElement>('.sidebar-city-header');
+      if (!titleRow) {
+        titleRow = document.createElement('div');
+        titleRow.className = 'sidebar-city-header';
+        this.selectedNameEl.parentElement?.insertBefore(titleRow, this.selectedNameEl);
+      }
+      titleRow.append(this.selectedNameEl, this.localClockPillEl);
+    }
+
+    const joyPill =
+      this.joyValueEl?.closest<HTMLElement>('.stat-pill') ||
+      document.querySelector<HTMLElement>('.joy-badge')?.closest<HTMLElement>('.stat-pill');
+    if (joyPill) {
+      joyPill.classList.add('joy-center-pill');
+      hudCenter.appendChild(joyPill);
+    }
+
+    const langEl = document.getElementById('lang-switcher');
+    const soundEl = document.querySelector<HTMLElement>('.sound-control');
+    const guideBtn = document.getElementById('guide-trigger-btn');
+    if (langEl) hudRight.appendChild(langEl);
+    if (soundEl) hudRight.appendChild(soundEl);
+    if (guideBtn) hudRight.appendChild(guideBtn);
   }
 
   private ensureFreezeTimeButton(): void {
-    const joyPill =
-      this.joyValueEl?.closest('.stat-pill') ||
-      document.querySelector('.joy-badge')?.closest('.stat-pill') ||
-      document.querySelector('.joy-badge');
-    const host =
-      joyPill?.parentElement ||
-      document.querySelector('.hud-right') ||
-      document.querySelector('.hud-top');
-    if (!host) return;
+    this.organizeTopHud();
+    const clockHost = this.localClockPillEl || document.querySelector<HTMLElement>('.hud-left');
+    const mapPanel = document.getElementById('map-panel');
+    if (!clockHost) return;
 
     if (!this.freezeTimeBtn && !document.getElementById('freeze-time-btn')) {
       const btn = document.createElement('button');
       btn.id = 'freeze-time-btn';
       btn.type = 'button';
-      btn.className = 'freeze-time-btn';
-      btn.onclick = () => {
+      btn.className = 'clock-freeze-btn';
+      btn.onclick = (e) => {
+        e.stopPropagation();
         this.state.timeFrozen = !this.state.timeFrozen;
         this.refresh();
       };
-      if (joyPill && joyPill.parentElement === host) {
-        host.insertBefore(btn, joyPill);
-      } else {
-        host.appendChild(btn);
-      }
+      clockHost.appendChild(btn);
       this.freezeTimeBtn = btn;
     }
 
-    if (!this.resetProgressBtn && !document.getElementById('reset-progress-btn') && this.freezeTimeBtn) {
+    if (mapPanel && !this.resetProgressBtn && !document.getElementById('reset-progress-btn')) {
       const resetBtn = document.createElement('button');
       resetBtn.id = 'reset-progress-btn';
       resetBtn.type = 'button';
-      resetBtn.className = 'freeze-time-btn reset-progress-btn';
+      resetBtn.className = 'sidebar-reset-btn';
       resetBtn.onclick = () => this.openResetConfirmDialog();
-      host.insertBefore(resetBtn, this.freezeTimeBtn);
+      mapPanel.appendChild(resetBtn);
       this.resetProgressBtn = resetBtn;
     }
   }
@@ -153,55 +155,6 @@ export class HudController {
     document.body.appendChild(backdrop);
   }
 
-  private openAutoMortarShellDialog(s: Settlement, d: District): void {
-    const backdrop = document.createElement('div');
-    backdrop.className = 'dev-modal-backdrop';
-
-    const card = document.createElement('div');
-    card.className = 'dev-modal-card';
-    card.style.maxWidth = '380px';
-
-    const title = document.createElement('h3');
-    title.style.color = '#ffd000';
-    title.style.fontSize = '1rem';
-    title.textContent = `${tCityName(s.id)} — ${tDistrictName(d.id)}`;
-
-    const desc = document.createElement('div');
-    desc.className = 'muted';
-    desc.textContent = tUi('map.assign_auto', { free: getFreeMortars(this.state) });
-
-    const list = document.createElement('div');
-    list.className = 'district-list';
-    for (const shellId of this.state.unlockedShells) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = `🎆 ${tUi(`shell.${shellId}` as UiKey)}`;
-      btn.onclick = () => {
-        if (assignAutoMortar(this.state, s.id, d.id, shellId as ShellId)) {
-          backdrop.remove();
-          this.refresh();
-        }
-      };
-      list.appendChild(btn);
-    }
-
-    const actions = document.createElement('div');
-    actions.className = 'dev-modal-actions';
-    const cancelBtn = document.createElement('button');
-    cancelBtn.type = 'button';
-    cancelBtn.textContent = '✕';
-    cancelBtn.onclick = () => backdrop.remove();
-    actions.appendChild(cancelBtn);
-
-    backdrop.onclick = (e) => {
-      if (e.target === backdrop) backdrop.remove();
-    };
-
-    card.append(title, desc, list, actions);
-    backdrop.appendChild(card);
-    document.body.appendChild(backdrop);
-  }
-
   getSelectedSettlement(): Settlement | undefined {
     return this.state.settlements.find((s) => s.id === this.state.selectedSettlementId);
   }
@@ -220,13 +173,24 @@ export class HudController {
         : `(+${this.state.totalJoyRate.toFixed(1)}/с)`;
     }
     this.panels.updateAffordability();
+    this.updateSelectedHeaderInfo();
     this.updateSceneClock();
     this.updateLaunchCooldown(nowSec);
   }
 
+  private updateSelectedHeaderInfo(): void {
+    const s = this.getSelectedSettlement();
+    if (!s || !this.selectedInfoEl) return;
+    const totalPop = s.districts.reduce((acc, item) => acc + item.population, 0);
+    const nextText = `👥 ${totalPop.toLocaleString('ru-RU')} • ${this.formatWeather(s.weather)}`;
+    if (this.selectedInfoEl.textContent !== nextText) {
+      this.selectedInfoEl.textContent = nextText;
+    }
+  }
+
   private updateSceneClock(): void {
     const s = this.getSelectedSettlement();
-    const show = this.state.activeView === 'scene3d' && Boolean(s);
+    const show = Boolean(s);
     this.localClockPillEl?.classList.toggle('hidden', !show);
     if (show && s && this.localClockValueEl) {
       const localH = getLocalHour(this.state, s.xNorm);
@@ -293,7 +257,7 @@ export class HudController {
       if (key) el.textContent = tUi(key);
     });
     const backBtn = document.getElementById('back-to-map-btn');
-    if (backBtn) backBtn.textContent = tUi('hud.back_to_map');
+    if (backBtn) backBtn.textContent = `${tUi('hud.back_to_map')} (Esc)`;
     const enterBtn = document.getElementById('enter-city-btn');
     if (enterBtn) enterBtn.textContent = tUi('map.enter_city');
     const workshopTitle = document.querySelector('.shop-section h3');
@@ -306,9 +270,12 @@ export class HudController {
       this.resetProgressBtn.title = tUi('hud.reset_title');
     }
     if (this.freezeTimeBtn) {
-      this.freezeTimeBtn.textContent = this.state.timeFrozen
+      const tipText = this.state.timeFrozen
         ? tUi('hud.resume_time')
         : tUi('hud.freeze_time');
+      this.freezeTimeBtn.textContent = this.state.timeFrozen ? '▶' : '⏸';
+      this.freezeTimeBtn.title = tipText;
+      this.freezeTimeBtn.setAttribute('aria-label', tipText);
       this.freezeTimeBtn.classList.toggle('active', this.state.timeFrozen);
     }
   }
@@ -327,50 +294,23 @@ export class HudController {
     const d = this.getSelectedDistrict();
 
     if (s) {
-      const localH = getLocalHour(this.state, s.xNorm);
-      const mult = getLightMultiplier(localH);
-      const hh = Math.floor(localH).toString().padStart(2, '0');
-      const mm = Math.floor((localH % 1) * 60).toString().padStart(2, '0');
       if (this.selectedNameEl) this.selectedNameEl.textContent = tCityName(s.id);
       if (this.selectedInfoEl) {
-        const baseInfo = tUi('map.local_time_info', {
-          time: `${hh}:${mm}`,
-          mult: mult.toFixed(2),
-          weather: this.formatWeather(s.weather)
-        });
-        const winStr = formatAutoMortarWindow(this.state.autoMortarDurationMinutes);
-        const winActive = isAutoMortarWindowActive(localH, this.state.autoMortarDurationMinutes);
-        this.selectedInfoEl.textContent = `${baseInfo} • 🤖 ${winStr}${winActive ? ' 🔥' : ''}`;
+        const totalPop = s.districts.reduce((acc, item) => acc + item.population, 0);
+        this.selectedInfoEl.textContent = `👥 ${totalPop.toLocaleString('ru-RU')} • ${this.formatWeather(s.weather)}`;
       }
+      const isScene = this.state.activeView === 'scene3d';
       this.mapActionsEl?.classList.remove('hidden');
+      this.mapActionsEl?.classList.toggle('scene-placeholder', isScene);
       if (this.enterCityBtn) {
-        const isDev = Boolean(document.getElementById('dev-toggle-btn')?.classList.contains('active'));
-        const locked = !isDev && isWeatherLocked(s);
-        this.enterCityBtn.disabled = locked;
-        this.enterCityBtn.textContent = locked ? this.formatWeather(s.weather) : tUi('map.enter_city');
+        this.enterCityBtn.disabled = false;
+        this.enterCityBtn.textContent = tUi('map.enter_city');
       }
 
       if (this.districtListEl) {
-        this.districtListEl.innerHTML = '';
-        for (const dist of s.districts) {
-          const chip = document.createElement('button');
-          chip.className = dist.id === d?.id ? 'active' : '';
-          chip.textContent = `${tDistrictName(dist.id)} (🤖 ${dist.autoMortars}/${MAX_DISTRICT_AUTO_MORTARS} | +${dist.currentJoyRate.toFixed(1)}/с)`;
-          chip.onclick = () => {
-            this.state.selectedDistrictId = dist.id;
-            this.refresh();
-          };
-          this.districtListEl.appendChild(chip);
-        }
+        this.panels.renderDistrictList(this.districtListEl, s, d);
       }
-
-      const free = getFreeMortars(this.state);
-      if (this.assignAutoBtn) {
-        const isDistrictFull = Boolean(d && d.autoMortars >= MAX_DISTRICT_AUTO_MORTARS);
-        const distSuffix = d ? ` → ${tDistrictName(d.id)} (${d.autoMortars}/${MAX_DISTRICT_AUTO_MORTARS})` : '';
-        this.assignAutoBtn.textContent = `${tUi('map.assign_auto', { free })}${distSuffix}`;
-        this.assignAutoBtn.disabled = this.state.totalMortars < 2 || free <= 0 || isDistrictFull;
-      }
+      this.assignAutoBtn?.classList.add('hidden');
     } else {
       if (this.selectedNameEl) this.selectedNameEl.textContent = tUi('map.unselected_title');
       if (this.selectedInfoEl) this.selectedInfoEl.textContent = tUi('map.unselected_desc');

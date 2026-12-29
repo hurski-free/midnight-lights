@@ -24,6 +24,7 @@ import {
 import { formatAutoMortarWindow, getLightMultiplier, getLocalHour } from '../sim/WorldSim';
 import { ROCKET_TRAIL_CATALOG, SHELL_CATALOG, type ShellId } from '../types/fireworks';
 import type { District, ResearchId, Settlement, WorldState } from '../types/world';
+import { createShellSvgIcon } from './shellIcons';
 
 export class HudPanels {
   private shopUpgradesEl = document.getElementById('shop-mortars');
@@ -36,7 +37,11 @@ export class HudPanels {
   private localCadenceStatEl = document.getElementById('local-cadence-stat');
   private localVarietyStatEl = document.getElementById('local-variety-stat');
   private shellSelectorEl = document.getElementById('shell-selector');
-  private mortarSlotsEl: HTMLElement | null = null;
+  private sceneSidebarBoxEl: HTMLElement | null = null;
+  private sceneEffectsTitleEl: HTMLElement | null = null;
+  private sceneStatsRowEl: HTMLElement | null = null;
+  private activeSidebarTab: 'workshop' | 'research' = 'workshop';
+  private sidebarTabsBarEl: HTMLElement | null = null;
 
   constructor(
     private state: WorldState,
@@ -46,22 +51,52 @@ export class HudPanels {
   ) {
     this.ensureWorkshopScrollContainer();
     this.ensureResearchSection();
-    this.ensureMortarSlotsBar();
+    this.ensureSidebarTabs();
+    this.ensureSceneSidebarControls();
   }
 
-  private ensureMortarSlotsBar(): void {
-    const firePanel = document.getElementById('fire-panel');
-    if (!firePanel || document.getElementById('local-auto-mortars')) return;
-    const bar = document.createElement('div');
-    bar.id = 'local-auto-mortars';
-    bar.className = 'mortar-slots-bar';
-    const controls = firePanel.querySelector('.fire-controls');
-    if (controls) {
-      firePanel.insertBefore(bar, controls);
-    } else {
-      firePanel.appendChild(bar);
-    }
-    this.mortarSlotsEl = bar;
+  private ensureSidebarTabs(): void {
+    const shopSection = this.shopShellsEl?.closest<HTMLElement>('.shop-section') || this.shopUpgradesEl?.closest<HTMLElement>('.shop-section');
+    const researchSection = document.getElementById('research-section');
+    const parent = shopSection?.parentElement;
+    if (!parent || !shopSection || !researchSection || document.getElementById('sidebar-tabs-bar')) return;
+
+    const tabsBar = document.createElement('div');
+    tabsBar.id = 'sidebar-tabs-bar';
+    tabsBar.className = 'sidebar-tabs-bar';
+
+    const shopTab = document.createElement('button');
+    shopTab.type = 'button';
+    shopTab.className = 'sidebar-tab-btn active';
+    shopTab.dataset.tab = 'workshop';
+    shopTab.onclick = () => {
+      this.activeSidebarTab = 'workshop';
+      this.syncSidebarTabVisibility();
+    };
+
+    const resTab = document.createElement('button');
+    resTab.type = 'button';
+    resTab.className = 'sidebar-tab-btn';
+    resTab.dataset.tab = 'research';
+    resTab.onclick = () => {
+      this.activeSidebarTab = 'research';
+      this.syncSidebarTabVisibility();
+    };
+
+    tabsBar.append(shopTab, resTab);
+    parent.insertBefore(tabsBar, shopSection);
+    this.sidebarTabsBarEl = tabsBar;
+    this.syncSidebarTabVisibility();
+  }
+
+  private syncSidebarTabVisibility(): void {
+    const shopSection = this.shopShellsEl?.closest<HTMLElement>('.shop-section') || this.shopUpgradesEl?.closest<HTMLElement>('.shop-section');
+    const researchSection = document.getElementById('research-section');
+    if (shopSection) shopSection.classList.toggle('hidden', this.activeSidebarTab !== 'workshop');
+    if (researchSection) researchSection.classList.toggle('hidden', this.activeSidebarTab !== 'research');
+    this.sidebarTabsBarEl?.querySelectorAll<HTMLButtonElement>('.sidebar-tab-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === this.activeSidebarTab);
+    });
   }
 
   private ensureWorkshopScrollContainer(): void {
@@ -82,7 +117,8 @@ export class HudPanels {
     disabled: boolean,
     onClick: () => void,
     description?: string,
-    costValue?: number
+    costValue?: number,
+    iconEl?: SVGElement
   ): HTMLButtonElement {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -98,7 +134,11 @@ export class HudPanels {
 
     const titleSpan = document.createElement('span');
     titleSpan.className = 'shop-btn-title';
-    titleSpan.textContent = label;
+    if (iconEl) {
+      titleSpan.append(iconEl, document.createTextNode(label));
+    } else {
+      titleSpan.textContent = label;
+    }
     leftSpan.appendChild(titleSpan);
 
     if (description) {
@@ -122,14 +162,12 @@ export class HudPanels {
     const parent = shopSection?.parentElement;
     if (!parent || document.getElementById('research-section')) return;
 
-    const divider = document.createElement('hr');
-    divider.className = 'divider';
-
     const section = document.createElement('div');
     section.id = 'research-section';
     section.className = 'shop-section';
 
     const title = document.createElement('h3');
+    title.className = 'hidden';
     this.researchTitleEl = title;
 
     const list = document.createElement('div');
@@ -137,16 +175,55 @@ export class HudPanels {
     this.researchListEl = list;
 
     section.append(title, list);
-    parent.append(divider, section);
+    parent.append(section);
+  }
+
+  private ensureSceneSidebarControls(): void {
+    const mapPanel = document.getElementById('map-panel');
+    const districtList = document.getElementById('district-list');
+    if (!mapPanel || !districtList || document.getElementById('scene-sidebar-controls')) return;
+
+    const box = document.createElement('div');
+    box.id = 'scene-sidebar-controls';
+    box.className = 'scene-sidebar-box hidden';
+
+    const effectsTitle = document.createElement('div');
+    effectsTitle.className = 'scene-effects-title';
+
+    const statsRow = document.createElement('div');
+    statsRow.className = 'scene-sidebar-stats';
+    if (this.localLightStatEl) statsRow.appendChild(this.localLightStatEl);
+    if (this.localCadenceStatEl) statsRow.appendChild(this.localCadenceStatEl);
+    if (this.localVarietyStatEl) statsRow.appendChild(this.localVarietyStatEl);
+
+    box.append(effectsTitle, statsRow);
+
+    const fireControls = document.querySelector<HTMLElement>('#fire-panel .fire-controls');
+    if (fireControls && this.shellSelectorEl) {
+      fireControls.insertBefore(this.shellSelectorEl, fireControls.firstChild);
+    }
+
+    districtList.insertAdjacentElement('beforebegin', box);
+    this.sceneSidebarBoxEl = box;
+    this.sceneEffectsTitleEl = effectsTitle;
+    this.sceneStatsRowEl = statsRow;
   }
 
   renderWorkshop(): void {
+    this.ensureSidebarTabs();
+    const shopTab = this.sidebarTabsBarEl?.querySelector<HTMLButtonElement>('[data-tab="workshop"]');
+    const resTab = this.sidebarTabsBarEl?.querySelector<HTMLButtonElement>('[data-tab="research"]');
+    if (shopTab) shopTab.textContent = `🧨 ${tUi('workshop.title')}`;
+    if (resTab) resTab.textContent = `🔬 ${tUi('research.title')}`;
+    this.syncSidebarTabVisibility();
+
     if (this.shopUpgradesEl) {
       this.shopUpgradesEl.innerHTML = '';
       const mortarCost = getNewMortarCost(this.state);
+      const freeMortars = getFreeMortars(this.state);
       const rawMortarTitle = tUi('workshop.buy_mortar', { cost: mortarCost }).replace(/\s*\([^)]*✨\)\s*$/, '');
       const buyMortarBtn = this.createShopButton(
-        rawMortarTitle,
+        `${rawMortarTitle} (${freeMortars})`,
         `${mortarCost.toLocaleString()} ✨`,
         this.state.joy < mortarCost,
         () => { if (buyNewMortar(this.state)) this.onRefresh(); },
@@ -160,7 +237,7 @@ export class HudPanels {
       const windowLabel = formatAutoMortarWindow(this.state.autoMortarDurationMinutes);
       const stepHours = Math.round(AUTO_MORTAR_DURATION_STEP_MIN / 60);
       const durBtn = this.createShopButton(
-        `⏱ 🤖 +${stepHours}h (${windowLabel})`,
+        `⏱ +${stepHours}h (${windowLabel})`,
         isMaxDur ? 'MAX' : `${durCost.toLocaleString()} ✨`,
         isMaxDur || this.state.joy < durCost,
         () => { if (buyAutoDurationUpgrade(this.state)) this.onRefresh(); },
@@ -188,12 +265,13 @@ export class HudPanels {
       for (const spec of SHELL_CATALOG) {
         if (this.state.unlockedShells.includes(spec.id)) continue;
         const btn = this.createShopButton(
-          `🎆 ${tUi(`shell.${spec.id}` as UiKey)}`,
+          tUi(`shell.${spec.id}` as UiKey),
           `${spec.cost.toLocaleString()} ✨`,
           this.state.joy < spec.cost,
           () => { if (unlockShell(this.state, spec.id)) this.onRefresh(); },
           undefined,
-          spec.cost
+          spec.cost,
+          createShellSvgIcon(spec.id, 18)
         );
         this.shopShellsEl.appendChild(btn);
       }
@@ -255,6 +333,13 @@ export class HudPanels {
   }
 
   renderSceneBar(s: Settlement | undefined, d: District | undefined): void {
+    this.ensureSceneSidebarControls();
+    const hasSelection = Boolean(s && d);
+    this.sceneSidebarBoxEl?.classList.toggle('hidden', !hasSelection);
+    if (this.sceneEffectsTitleEl) {
+      this.sceneEffectsTitleEl.textContent = tUi('scene.effects');
+    }
+
     if (s && d) {
       const localH = getLocalHour(this.state, s.xNorm);
       const mult = getLightMultiplier(localH);
@@ -267,7 +352,7 @@ export class HudPanels {
         const baseVar = tUi('scene.variety', { cur: uniqueCount, req: d.varietyRequired });
         this.localVarietyStatEl.textContent = `${baseVar} (×${varietyMult.toFixed(2)})`;
       }
-      this.renderMortarSlots(s, d);
+      this.sceneStatsRowEl?.classList.toggle('hidden', !hasSelection);
       this.renderDistrictSwitcher(s, d);
     }
 
@@ -275,11 +360,11 @@ export class HudPanels {
       this.shellSelectorEl.innerHTML = '';
       const manualCard = document.createElement('button');
       manualCard.type = 'button';
-      manualCard.className = 'mortar-slot-card';
+      manualCard.className = 'mortar-slot-card bottom-manual-card';
 
       const icon = document.createElement('span');
       icon.className = 'mortar-slot-icon';
-      icon.textContent = '🧨';
+      icon.appendChild(createShellSvgIcon(this.state.selectedShell, 22));
 
       const meta = document.createElement('span');
       meta.className = 'mortar-slot-meta';
@@ -307,18 +392,28 @@ export class HudPanels {
     card.className = 'dev-modal-card';
     card.style.maxWidth = '380px';
 
+    const head = document.createElement('div');
+    head.className = 'dev-modal-head';
+
     const title = document.createElement('h3');
     title.style.color = '#ffd000';
     title.style.fontSize = '1rem';
     title.textContent = `🧨 #1 — ${tUi(`shell.${this.state.selectedShell}` as UiKey)}`;
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.textContent = '✕';
+    closeBtn.onclick = () => backdrop.remove();
+
+    head.append(title, closeBtn);
 
     const list = document.createElement('div');
     list.className = 'district-list';
     for (const shellId of this.state.unlockedShells) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      if (shellId === this.state.selectedShell) btn.className = 'active';
-      btn.textContent = `🎆 ${tUi(`shell.${shellId}` as UiKey)}`;
+      btn.className = `shell-choice-btn${shellId === this.state.selectedShell ? ' active' : ''}`;
+      btn.append(createShellSvgIcon(shellId as ShellId, 20), document.createTextNode(tUi(`shell.${shellId}` as UiKey)));
       btn.onclick = () => {
         this.state.selectedShell = shellId as ShellId;
         backdrop.remove();
@@ -327,64 +422,82 @@ export class HudPanels {
       list.appendChild(btn);
     }
 
-    const actions = document.createElement('div');
-    actions.className = 'dev-modal-actions';
-    const cancelBtn = document.createElement('button');
-    cancelBtn.type = 'button';
-    cancelBtn.textContent = '✕';
-    cancelBtn.onclick = () => backdrop.remove();
-    actions.appendChild(cancelBtn);
-
     backdrop.onclick = (e) => {
       if (e.target === backdrop) backdrop.remove();
     };
 
-    card.append(title, list, actions);
+    card.append(head, list);
     backdrop.appendChild(card);
     document.body.appendChild(backdrop);
   }
 
-  private renderMortarSlots(s: Settlement, d: District): void {
-    this.ensureMortarSlotsBar();
-    if (!this.mortarSlotsEl) return;
-    this.mortarSlotsEl.innerHTML = '';
-
+  renderDistrictList(container: HTMLElement, s: Settlement, activeDistrict: District | undefined): void {
+    container.innerHTML = '';
+    const isScene = this.state.activeView === 'scene3d';
     const freeCount = getFreeMortars(this.state);
-    for (let i = 0; i < MAX_DISTRICT_AUTO_MORTARS; i++) {
-      const hasMortar = i < d.autoMortars;
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = hasMortar ? 'mortar-slot-card' : 'mortar-slot-card empty-slot';
 
-      const icon = document.createElement('span');
-      icon.className = 'mortar-slot-icon';
-      icon.textContent = hasMortar ? '🎆' : '🤖';
+    for (const dist of s.districts) {
+      const row = document.createElement('div');
+      const isSelected = isScene && dist.id === activeDistrict?.id;
+      row.className = `district-row-card${isSelected ? ' active' : ''}`;
 
-      const meta = document.createElement('span');
-      meta.className = 'mortar-slot-meta';
+      const infoEl = document.createElement('div');
+      infoEl.className = `district-row-info${isScene ? ' clickable' : ''}`;
 
-      const num = document.createElement('span');
-      num.className = 'mortar-slot-num';
-      num.textContent = `🤖 #${i + 1}`;
+      const nameEl = document.createElement('div');
+      nameEl.className = 'district-row-name';
+      nameEl.textContent = tDistrictName(dist.id);
 
-      const shellLabel = document.createElement('span');
-      shellLabel.className = 'mortar-slot-shell';
-      if (hasMortar) {
-        const shellId = d.autoMortarShells[i] || 'spherical_burst';
-        shellLabel.textContent = tUi(`shell.${shellId}` as UiKey);
-        card.onclick = () => this.openMortarSlotDialog(s, d, i);
-      } else {
-        const canPlace = this.state.totalMortars >= 2 && freeCount > 0;
-        shellLabel.textContent = canPlace ? `+ (${freeCount})` : '—';
-        card.disabled = !canPlace;
-        if (canPlace) {
-          card.onclick = () => this.openMortarSlotDialog(s, d, null);
-        }
+      const popEl = document.createElement('div');
+      popEl.className = 'district-row-pop';
+      popEl.textContent = `👥 ${dist.population.toLocaleString('ru-RU')}`;
+
+      infoEl.append(nameEl, popEl);
+      if (isScene) {
+        infoEl.onclick = () => {
+          if (this.state.selectedDistrictId === dist.id) return;
+          this.state.selectedDistrictId = dist.id;
+          this.onSelectDistrictInScene(dist, s);
+          this.onRefresh();
+        };
       }
 
-      meta.append(num, shellLabel);
-      card.append(icon, meta);
-      this.mortarSlotsEl.appendChild(card);
+      const slotsWrap = document.createElement('div');
+      slotsWrap.className = 'district-row-mortars';
+
+      for (let i = 0; i < MAX_DISTRICT_AUTO_MORTARS; i++) {
+        const hasMortar = i < dist.autoMortars;
+        const slotBtn = document.createElement('button');
+        slotBtn.type = 'button';
+        slotBtn.className = `district-mortar-icon-btn${hasMortar ? ' filled' : ''}`;
+
+        if (hasMortar) {
+          const shellId = dist.autoMortarShells[i] || 'spherical_burst';
+          slotBtn.textContent = '';
+          slotBtn.appendChild(createShellSvgIcon(shellId, 18));
+          slotBtn.title = `#${i + 1}: ${tUi(`shell.${shellId}` as UiKey)}`;
+          slotBtn.onclick = (e) => {
+            e.stopPropagation();
+            this.openMortarSlotDialog(s, dist, i);
+          };
+        } else {
+          const canPlace = this.state.totalMortars >= 2 && freeCount > 0;
+          slotBtn.textContent = '+';
+          slotBtn.disabled = !canPlace;
+          slotBtn.title = canPlace ? tUi('map.assign_auto', { free: freeCount }) : `#${i + 1}`;
+          if (canPlace) {
+            slotBtn.onclick = (e) => {
+              e.stopPropagation();
+              this.openMortarSlotDialog(s, dist, null);
+            };
+          }
+        }
+
+        slotsWrap.appendChild(slotBtn);
+      }
+
+      row.append(infoEl, slotsWrap);
+      container.appendChild(row);
     }
   }
 
@@ -396,11 +509,21 @@ export class HudPanels {
     card.className = 'dev-modal-card';
     card.style.maxWidth = '380px';
 
+    const head = document.createElement('div');
+    head.className = 'dev-modal-head';
+
     const title = document.createElement('h3');
     title.style.color = '#ffd000';
     title.style.fontSize = '1rem';
     const slotNum = slotIndex !== null ? slotIndex + 1 : d.autoMortars + 1;
-    title.textContent = `${tDistrictName(d.id)} • 🤖 #${slotNum}`;
+    title.textContent = `${tDistrictName(d.id)} • #${slotNum}`;
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.textContent = '✕';
+    closeBtn.onclick = () => backdrop.remove();
+
+    head.append(title, closeBtn);
 
     const list = document.createElement('div');
     list.className = 'district-list';
@@ -409,8 +532,8 @@ export class HudPanels {
     for (const shellId of this.state.unlockedShells) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      if (shellId === currentShell) btn.className = 'active';
-      btn.textContent = `🎆 ${tUi(`shell.${shellId}` as UiKey)}`;
+      btn.className = `shell-choice-btn${shellId === currentShell ? ' active' : ''}`;
+      btn.append(createShellSvgIcon(shellId as ShellId, 20), document.createTextNode(tUi(`shell.${shellId}` as UiKey)));
       btn.onclick = () => {
         const ok =
           slotIndex !== null
@@ -424,19 +547,11 @@ export class HudPanels {
       list.appendChild(btn);
     }
 
-    const actions = document.createElement('div');
-    actions.className = 'dev-modal-actions';
-    const cancelBtn = document.createElement('button');
-    cancelBtn.type = 'button';
-    cancelBtn.textContent = '✕';
-    cancelBtn.onclick = () => backdrop.remove();
-    actions.appendChild(cancelBtn);
-
     backdrop.onclick = (e) => {
       if (e.target === backdrop) backdrop.remove();
     };
 
-    card.append(title, list, actions);
+    card.append(head, list);
     backdrop.appendChild(card);
     document.body.appendChild(backdrop);
   }

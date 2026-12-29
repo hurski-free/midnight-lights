@@ -44,6 +44,7 @@ export const NL_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Bewolkt',
   'weather.blizzard': '❄️ Sneeuwstorm (lancering gesloten)',
   'weather.thunderstorm': '⚡ Onweer (lancering gesloten)',
+  'scene.effects': 'Effecten',
   'scene.light': 'Licht: ×{mult}',
   'scene.weather': 'Weer: {weather}',
   'scene.variety': 'Variatie: {cur} / {req}',
@@ -63,6 +64,6 @@ export const NL_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Laat een kleurrijk spoor van deeltjes achter dat gematigd snel vervaagt.',
   'trail.sparkle_flash': '✨ Vonkenspoor',
   'trail.sparkle_flash.desc': 'Sterk flikkerende vonken met hoge snelheid die razendsnel verdwijnen.',
-  'trail.dna_helix': '🧬 Dubbel "DNA"-spoor',
-  'trail.dna_helix.desc': 'De vuurpijl draait en schiet zijwaarts twee deeltjesstralen als DNA-spiraal.'
+  'trail.dna_helix': '🧬 Dubbel spoor',
+  'trail.dna_helix.desc': 'De vuurpijl draait en schiet zijwaarts twee deeltjesstralen als dubbele spiraal.'
 };

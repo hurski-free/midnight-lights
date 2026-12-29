@@ -44,6 +44,7 @@ export const PL_UI_DICT: Record<UiKey, string> = {
   'weather.cloudy': '☁️ Pochmurno',
   'weather.blizzard': '❄️ Zamieć (start zamknięty)',
   'weather.thunderstorm': '⚡ Burza (start zamknięty)',
+  'scene.effects': 'Efekty',
   'scene.light': 'Oświetlenie: ×{mult}',
   'scene.weather': 'Pogoda: {weather}',
   'scene.variety': 'Różnorodność: {cur} / {req}',
@@ -63,6 +64,6 @@ export const PL_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Pozostawia barwną smugę cząsteczek wygasających ze średnią prędkością.',
   'trail.sparkle_flash': '✨ Iskrzący ślad',
   'trail.sparkle_flash.desc': 'Silne migotanie i szybkie iskry znikające w mgnieniu oka.',
-  'trail.dna_helix': '🧬 Podwójny ślad „DNA”',
-  'trail.dna_helix.desc': 'Pocisk obraca się, wystrzeliwując na boki dwa strumienie tworzące spiralę DNA.'
+  'trail.dna_helix': '🧬 Podwójny ślad',
+  'trail.dna_helix.desc': 'Pocisk obraca się, wystrzeliwując na boki dwa strumienie tworzące podwójną spiralę.'
 };
