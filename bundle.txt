@@ -1,0 +1,4741 @@
+ROOT: d:\creative-common-projects\midnight-lights\src
+TOTAL FILES: 24
+
+================================================================================
+FILE: audio/AudioSynth.ts
+================================================================================
+export class AudioSynth {
+  private ctx: AudioContext | null = null;
+
+  private ensure(): AudioContext {
+    if (!this.ctx) this.ctx = new AudioContext();
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  }
+
+  playLaunch(): void {
+    const ctx = this.ensure();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(140, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(38, ctx.currentTime + 0.25);
+    gain.gain.setValueAtTime(0.25, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.27);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.28);
+  }
+
+  playExplosion(): void {
+    const ctx = this.ensure();
+    const bufferSize = Math.floor(ctx.sampleRate * 0.45);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.14));
+    }
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(420, ctx.currentTime);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.35, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.44);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start();
+  }
+}
+
+================================================================================
+FILE: data/cityBlueprints.ts
+================================================================================
+import type { CityBlueprint, RoadPolyline } from '../types/world';
+
+function makeRingRoad(cx: number, cz: number, r: number, segs: number, halfW: number, startA = 0, endA = Math.PI * 2): RoadPolyline {
+  const pts: { x: number; z: number }[] = new Array();
+  for (let i = 0; i <= segs; i++) {
+    const a = startA + (i / segs) * (endA - startA);
+    pts.push({ x: cx + Math.cos(a) * r, z: cz + Math.sin(a) * r });
+  }
+  return { halfW, closed: Math.abs(endA - startA - Math.PI * 2) < 0.01, points: pts };
+}
+
+export const CITY_BLUEPRINTS: Record<string, CityBlueprint> = {
+  c01: {
+    seed: 11,
+    water: new Array({ x1: -700, z1: -32, x2: 700, z2: -18 }),
+    roads: new Array({
+      halfW: 2.1,
+      points: new Array(
+        { x: -95, z: 22 }, { x: -48, z: 12 }, { x: 0, z: 8 },
+        { x: 42, z: -8 }, { x: 65, z: -45 }, { x: 95, z: -62 }
+      )
+    }),
+    zones: new Array({
+      kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 7, step: 11, offsetFromRoad: 7.2
+    })
+  },
+  c02: {
+    seed: 24,
+    water: new Array(),
+    roads: new Array(
+      makeRingRoad(0, 0, 26, 8, 2.2, 0.39, Math.PI * 2 + 0.39),
+      makeRingRoad(0, 0, 52, 8, 2.2, 0.39, Math.PI * 2 + 0.39),
+      makeRingRoad(0, 0, 78, 8, 2.2, 0.39, Math.PI * 2 + 0.39),
+      { halfW: 2.3, points: new Array({ x: -72, z: -72 }, { x: 72, z: 72 }) },
+      { halfW: 2.3, points: new Array({ x: -72, z: 72 }, { x: 72, z: -72 }) }
+    ),
+    zones: new Array(
+      { kind: 'ring', buildingStyle: 'towers', minHeight: 11, maxHeight: 17, step: 9.5, center: { x: 0, z: 0 }, radius: 39 },
+      { kind: 'ring', buildingStyle: 'panels', minHeight: 6, maxHeight: 9, step: 10.5, center: { x: 0, z: 0 }, radius: 65 }
+    )
+  },
+  c03: {
+    seed: 37,
+    water: new Array({ x1: -700, z1: 12, x2: 700, z2: 700 }),
+    roads: new Array(
+      { halfW: 2.6, points: new Array({ x: -125, z: 8 }, { x: 125, z: 8 }) },
+      { halfW: 2.2, points: new Array({ x: -125, z: -24 }, { x: 125, z: -24 }) },
+      { halfW: 2.1, points: new Array({ x: -125, z: -56 }, { x: 125, z: -56 }) },
+      { halfW: 2.1, points: new Array({ x: -45, z: 8 }, { x: -45, z: -85 }) },
+      { halfW: 2.1, points: new Array({ x: 45, z: 8 }, { x: 45, z: -85 }) },
+      { halfW: 2.4, points: new Array({ x: -25, z: 8 }, { x: -25, z: 34 }) },
+      { halfW: 2.4, points: new Array({ x: 12, z: 8 }, { x: 12, z: 34 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'mixed', minHeight: 6, maxHeight: 18, step: 11, bounds: { x1: -108, z1: -74, x2: 108, z2: -4 } }
+    )
+  },
+  c04: {
+    seed: 89,
+    water: new Array(),
+    roads: new Array(
+      makeRingRoad(0, 0, 28, 48, 2.4),
+      makeRingRoad(0, 0, 62, 48, 2.4),
+      makeRingRoad(0, 0, 98, 48, 2.4),
+      makeRingRoad(0, 0, 136, 48, 2.4),
+      makeRingRoad(0, 0, 174, 48, 2.4),
+      { halfW: 2.3, points: new Array({ x: -195, z: 0 }, { x: 195, z: 0 }) },
+      { halfW: 2.3, points: new Array({ x: 0, z: -195 }, { x: 0, z: 195 }) },
+      { halfW: 2.2, points: new Array({ x: -138, z: -138 }, { x: 138, z: 138 }) },
+      { halfW: 2.2, points: new Array({ x: -138, z: 138 }, { x: 138, z: -138 }) }
+    ),
+    zones: new Array(
+      { kind: 'ring', buildingStyle: 'skyscrapers', minHeight: 20, maxHeight: 35, step: 7.8, center: { x: 0, z: 0 }, radius: 21 },
+      { kind: 'ring', buildingStyle: 'skyscrapers', minHeight: 18, maxHeight: 32, step: 8.2, center: { x: 0, z: 0 }, radius: 35 },
+      { kind: 'ring', buildingStyle: 'towers', minHeight: 14, maxHeight: 22, step: 8.8, center: { x: 0, z: 0 }, radius: 55 },
+      { kind: 'ring', buildingStyle: 'mixed', minHeight: 8, maxHeight: 18, step: 9.2, center: { x: 0, z: 0 }, radius: 69 },
+      { kind: 'ring', buildingStyle: 'panels', minHeight: 6, maxHeight: 11, step: 9.6, center: { x: 0, z: 0 }, radius: 91 },
+      { kind: 'ring', buildingStyle: 'panels', minHeight: 6, maxHeight: 11, step: 9.6, center: { x: 0, z: 0 }, radius: 105 },
+      { kind: 'ring', buildingStyle: 'panels', minHeight: 6, maxHeight: 10, step: 10.0, center: { x: 0, z: 0 }, radius: 129 },
+      { kind: 'ring', buildingStyle: 'panels', minHeight: 6, maxHeight: 10, step: 10.0, center: { x: 0, z: 0 }, radius: 143 },
+      { kind: 'ring', buildingStyle: 'panels', minHeight: 6, maxHeight: 9, step: 10.2, center: { x: 0, z: 0 }, radius: 167 },
+      { kind: 'ring', buildingStyle: 'panels', minHeight: 6, maxHeight: 9, step: 10.2, center: { x: 0, z: 0 }, radius: 182 }
+    )
+  },
+  c05: {
+    seed: 104,
+    water: new Array({ x1: -8, z1: -700, x2: 8, z2: 700 }),
+    roads: new Array(
+      { halfW: 2.2, points: new Array({ x: -48, z: -110 }, { x: -48, z: 110 }) },
+      { halfW: 2.2, points: new Array({ x: -14, z: -110 }, { x: -14, z: 110 }) },
+      { halfW: 2.2, points: new Array({ x: 14, z: -110 }, { x: 14, z: 110 }) },
+      { halfW: 2.2, points: new Array({ x: 48, z: -110 }, { x: 48, z: 110 }) },
+      { halfW: 2.2, points: new Array({ x: -95, z: -60 }, { x: 95, z: -60 }) },
+      { halfW: 2.2, points: new Array({ x: -95, z: 0 }, { x: 95, z: 0 }) },
+      { halfW: 2.2, points: new Array({ x: -95, z: 60 }, { x: 95, z: 60 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'panels', minHeight: 6, maxHeight: 10, step: 12, bounds: { x1: -82, z1: -90, x2: -22, z2: 90 } },
+      { kind: 'grid', buildingStyle: 'towers', minHeight: 11, maxHeight: 19, step: 12, bounds: { x1: 22, z1: -90, x2: 82, z2: 90 } }
+    )
+  },
+  c06: {
+    seed: 112,
+    water: new Array(),
+    roads: new Array({
+      halfW: 2.0,
+      points: new Array(
+        { x: -85, z: -55 }, { x: 65, z: -35 }, { x: -70, z: -5 },
+        { x: 75, z: 18 }, { x: -60, z: 48 }, { x: 80, z: 68 }
+      )
+    }),
+    zones: new Array({
+      kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 8, step: 10, offsetFromRoad: 6.8
+    })
+  },
+  c07: {
+    seed: 125,
+    water: new Array(),
+    roads: new Array(
+      makeRingRoad(0, 0, 22, 24, 2.2),
+      { halfW: 2.4, points: new Array({ x: 19, z: -11 }, { x: 108, z: -62 }) },
+      { halfW: 2.4, points: new Array({ x: 0, z: 22 }, { x: 0, z: 125 }) },
+      { halfW: 2.4, points: new Array({ x: -19, z: -11 }, { x: -108, z: -62 }) }
+    ),
+    zones: new Array(
+      { kind: 'along_roads', buildingStyle: 'mixed', minHeight: 6, maxHeight: 16, step: 10, offsetFromRoad: 6.8 },
+      { kind: 'along_roads', buildingStyle: 'panels', minHeight: 6, maxHeight: 10, step: 11, offsetFromRoad: 14.5 }
+    )
+  },
+  c08: {
+    seed: 138,
+    water: new Array({ x1: -110, z1: -110, x2: 110, z2: -18 }),
+    roads: new Array(
+      { halfW: 2.4, points: new Array({ x: -115, z: -12 }, { x: 115, z: -12 }) },
+      { halfW: 2.2, points: new Array({ x: -115, z: 16 }, { x: 115, z: 16 }) },
+      { halfW: 2.1, points: new Array({ x: -115, z: 44 }, { x: 115, z: 44 }) },
+      { halfW: 2.1, points: new Array({ x: -65, z: -12 }, { x: -65, z: 72 }) },
+      { halfW: 2.1, points: new Array({ x: 0, z: -12 }, { x: 0, z: 72 }) },
+      { halfW: 2.1, points: new Array({ x: 65, z: -12 }, { x: 65, z: 72 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'mixed', minHeight: 6, maxHeight: 17, step: 11, bounds: { x1: -102, z1: -6, x2: 102, z2: 64 } }
+    )
+  },
+  c09: {
+    seed: 149,
+    water: new Array(),
+    roads: new Array(
+      { halfW: 2.3, points: new Array({ x: -108, z: -36 }, { x: 108, z: 36 }) },
+      { halfW: 2.3, points: new Array({ x: 42, z: -106 }, { x: -42, z: 106 }) }
+    ),
+    zones: new Array(
+      { kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 8, step: 10, offsetFromRoad: 6.6 },
+      { kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 7, step: 11, offsetFromRoad: 14.0 }
+    )
+  },
+  c10: {
+    seed: 161,
+    water: new Array(),
+    roads: new Array(
+      { halfW: 2.2, points: new Array({ x: -95, z: -35 }, { x: 95, z: 35 }) },
+      { halfW: 2.2, points: new Array({ x: -95, z: 5 }, { x: 95, z: 75 }) },
+      { halfW: 2.2, points: new Array({ x: -95, z: -75 }, { x: 95, z: -5 }) },
+      { halfW: 2.2, points: new Array({ x: -35, z: 95 }, { x: 35, z: -95 }) },
+      { halfW: 2.2, points: new Array({ x: 5, z: 95 }, { x: 75, z: -95 }) },
+      { halfW: 2.2, points: new Array({ x: -75, z: 95 }, { x: -5, z: -95 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'mixed', minHeight: 6, maxHeight: 17, step: 11.5, bounds: { x1: -80, z1: -80, x2: 80, z2: 80 }, yaw: 0.35 }
+    )
+  },
+  c11: {
+    seed: 174,
+    water: new Array({ x1: -10, z1: -700, x2: 10, z2: 700 }),
+    roads: new Array(
+      { halfW: 2.2, points: new Array({ x: -18, z: -95 }, { x: -18, z: 105 }) },
+      { halfW: 2.2, points: new Array({ x: 18, z: -95 }, { x: 18, z: 105 }) },
+      { halfW: 2.3, points: new Array({ x: -95, z: 28 }, { x: 95, z: 28 }) },
+      { halfW: 2.1, points: new Array({ x: -95, z: 68 }, { x: 95, z: 68 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'mixed', minHeight: 6, maxHeight: 18, step: 11.5, bounds: { x1: -92, z1: -80, x2: -26, z2: 95 } },
+      { kind: 'grid', buildingStyle: 'mixed', minHeight: 6, maxHeight: 18, step: 11.5, bounds: { x1: 26, z1: -80, x2: 92, z2: 95 } }
+    )
+  },
+  c12: {
+    seed: 186,
+    water: new Array({ x1: -110, z1: 18, x2: 110, z2: 120 }),
+    roads: new Array(
+      makeRingRoad(0, 12, 28, 16, 2.1, Math.PI, Math.PI * 2),
+      makeRingRoad(0, 12, 52, 16, 2.1, Math.PI, Math.PI * 2),
+      makeRingRoad(0, 12, 76, 16, 2.1, Math.PI, Math.PI * 2)
+    ),
+    zones: new Array(
+      { kind: 'ring', buildingStyle: 'panels', minHeight: 5, maxHeight: 8, step: 9.0, center: { x: 0, z: 12 }, radius: 36, startAngle: Math.PI + 0.1, endAngle: Math.PI * 2 - 0.1 },
+      { kind: 'ring', buildingStyle: 'panels', minHeight: 5, maxHeight: 8, step: 9.0, center: { x: 0, z: 12 }, radius: 60, startAngle: Math.PI + 0.1, endAngle: Math.PI * 2 - 0.1 }
+    )
+  },
+  c13: {
+    seed: 199,
+    water: new Array(),
+    roads: new Array(
+      { halfW: 2.0, points: new Array({ x: -90, z: -38 }, { x: -30, z: -28 }, { x: 30, z: -28 }, { x: 90, z: -38 }) },
+      { halfW: 2.0, points: new Array({ x: -90, z: -12 }, { x: -30, z: -2 }, { x: 30, z: -2 }, { x: 90, z: -12 }) },
+      { halfW: 2.0, points: new Array({ x: -90, z: 14 }, { x: -30, z: 24 }, { x: 30, z: 24 }, { x: 90, z: 14 }) }
+    ),
+    zones: new Array(
+      { kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 8, step: 10.5, offsetFromRoad: 6.5 }
+    )
+  },
+  c14: {
+    seed: 235,
+    water: new Array({ x1: -700, z1: 10, x2: 700, z2: 700 }),
+    roads: new Array(
+      { halfW: 2.5, points: new Array({ x: -185, z: 6 }, { x: 185, z: 6 }) },
+      { halfW: 2.5, points: new Array({ x: -185, z: -24 }, { x: 185, z: -24 }) },
+      { halfW: 2.5, points: new Array({ x: -185, z: -56 }, { x: 185, z: -56 }) },
+      { halfW: 2.5, points: new Array({ x: -185, z: -88 }, { x: 185, z: -88 }) },
+      { halfW: 2.5, points: new Array({ x: -185, z: -120 }, { x: 185, z: -120 }) },
+      { halfW: 2.3, points: new Array({ x: -140, z: 6 }, { x: -140, z: -145 }) },
+      { halfW: 2.3, points: new Array({ x: -70, z: 6 }, { x: -70, z: -145 }) },
+      { halfW: 2.3, points: new Array({ x: 0, z: 6 }, { x: 0, z: -145 }) },
+      { halfW: 2.3, points: new Array({ x: 70, z: 6 }, { x: 70, z: -145 }) },
+      { halfW: 2.3, points: new Array({ x: 140, z: 6 }, { x: 140, z: -145 }) },
+      { halfW: 2.6, points: new Array({ x: -65, z: 6 }, { x: -65, z: 38 }) },
+      { halfW: 2.6, points: new Array({ x: 0, z: 6 }, { x: 0, z: 38 }) },
+      { halfW: 2.6, points: new Array({ x: 65, z: 6 }, { x: 65, z: 38 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'skyscrapers', minHeight: 18, maxHeight: 32, step: 10.5, bounds: { x1: -172, z1: -44, x2: 172, z2: -4 } },
+      { kind: 'grid', buildingStyle: 'panels', minHeight: 6, maxHeight: 11, step: 10.5, bounds: { x1: -172, z1: -135, x2: 172, z2: -54 } }
+    )
+  },
+  c15: {
+    seed: 248,
+    water: new Array(
+      { x1: -700, z1: -700, x2: -34, z2: 700 },
+      { x1: 34, z1: -700, x2: 700, z2: 700 }
+    ),
+    roads: new Array(
+      { halfW: 2.2, points: new Array({ x: -26, z: -110 }, { x: -26, z: 110 }) },
+      { halfW: 2.2, points: new Array({ x: 0, z: -110 }, { x: 0, z: 110 }) },
+      { halfW: 2.2, points: new Array({ x: 26, z: -110 }, { x: 26, z: 110 }) },
+      { halfW: 2.0, points: new Array({ x: -26, z: -55 }, { x: 26, z: -55 }) },
+      { halfW: 2.0, points: new Array({ x: -26, z: 0 }, { x: 26, z: 0 }) },
+      { halfW: 2.0, points: new Array({ x: -26, z: 55 }, { x: 26, z: 55 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'mixed', minHeight: 6, maxHeight: 18, step: 10.5, bounds: { x1: -19, z1: -98, x2: 19, z2: 98 } }
+    )
+  },
+  c16: {
+    seed: 261,
+    water: new Array({ x1: -700, z1: -10, x2: 700, z2: 10 }),
+    roads: new Array(
+      { halfW: 2.3, points: new Array({ x: -115, z: -18 }, { x: 115, z: -18 }) },
+      { halfW: 2.3, points: new Array({ x: -115, z: 18 }, { x: 115, z: 18 }) },
+      { halfW: 2.1, points: new Array({ x: -115, z: -52 }, { x: 115, z: -52 }) },
+      { halfW: 2.1, points: new Array({ x: -115, z: 52 }, { x: 115, z: 52 }) },
+      { halfW: 2.2, points: new Array({ x: -55, z: -85 }, { x: -55, z: 85 }) },
+      { halfW: 2.2, points: new Array({ x: 0, z: -85 }, { x: 0, z: 85 }) },
+      { halfW: 2.2, points: new Array({ x: 55, z: -85 }, { x: 55, z: 85 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'towers', minHeight: 11, maxHeight: 17, step: 11, bounds: { x1: -102, z1: -76, x2: 102, z2: -24 } },
+      { kind: 'grid', buildingStyle: 'panels', minHeight: 6, maxHeight: 10, step: 11, bounds: { x1: -102, z1: 24, x2: 102, z2: 76 } }
+    )
+  },
+  c17: {
+    seed: 274,
+    water: new Array({ x1: -16, z1: -16, x2: 16, z2: 16 }),
+    roads: new Array(
+      makeRingRoad(0, 0, 26, 20, 2.1),
+      makeRingRoad(0, 0, 56, 28, 2.0),
+      { halfW: 2.0, points: new Array({ x: -85, z: 0 }, { x: -26, z: 0 }) },
+      { halfW: 2.0, points: new Array({ x: 26, z: 0 }, { x: 85, z: 0 }) },
+      { halfW: 2.0, points: new Array({ x: 0, z: -85 }, { x: 0, z: -26 }) },
+      { halfW: 2.0, points: new Array({ x: 0, z: 26 }, { x: 0, z: 85 }) }
+    ),
+    zones: new Array(
+      { kind: 'ring', buildingStyle: 'cottages', minHeight: 4, maxHeight: 7, step: 8.5, center: { x: 0, z: 0 }, radius: 36 },
+      { kind: 'ring', buildingStyle: 'cottages', minHeight: 4, maxHeight: 8, step: 9.0, center: { x: 0, z: 0 }, radius: 46 }
+    )
+  },
+  c18: {
+    seed: 287,
+    water: new Array(
+      { x1: -700, z1: -28, x2: -62, z2: 700 },
+      { x1: 62, z1: -28, x2: 700, z2: 700 },
+      { x1: -700, z1: 88, x2: 700, z2: 700 }
+    ),
+    roads: new Array(
+      { halfW: 2.3, points: new Array({ x: -54, z: -20 }, { x: 54, z: -20 }) },
+      { halfW: 2.3, points: new Array({ x: -54, z: 80 }, { x: 54, z: 80 }) },
+      { halfW: 2.2, points: new Array({ x: -54, z: -20 }, { x: -54, z: 80 }) },
+      { halfW: 2.2, points: new Array({ x: 54, z: -20 }, { x: 54, z: 80 }) },
+      { halfW: 2.2, points: new Array({ x: 0, z: -85 }, { x: 0, z: 80 }) },
+      { halfW: 2.1, points: new Array({ x: -54, z: 30 }, { x: 54, z: 30 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'mixed', minHeight: 6, maxHeight: 18, step: 11, bounds: { x1: -44, z1: -10, x2: 44, z2: 70 } }
+    )
+  },
+  c19: {
+    seed: 299,
+    water: new Array(),
+    roads: new Array(
+      { halfW: 2.1, points: new Array({ x: 0, z: 0 }, { x: 0, z: -88 }) },
+      { halfW: 2.1, points: new Array({ x: 0, z: 0 }, { x: 84, z: -27 }) },
+      { halfW: 2.1, points: new Array({ x: 0, z: 0 }, { x: 52, z: 71 }) },
+      { halfW: 2.1, points: new Array({ x: 0, z: 0 }, { x: -52, z: 71 }) },
+      { halfW: 2.1, points: new Array({ x: 0, z: 0 }, { x: -84, z: -27 }) }
+    ),
+    zones: new Array(
+      { kind: 'along_roads', buildingStyle: 'panels', minHeight: 5, maxHeight: 8, step: 10.5, offsetFromRoad: 6.5 }
+    )
+  },
+  c20: {
+    seed: 312,
+    water: new Array(
+      { x1: -700, z1: 16, x2: 700, z2: 700 },
+      { x1: 42, z1: -700, x2: 700, z2: 700 }
+    ),
+    roads: new Array(
+      { halfW: 2.5, points: new Array({ x: -115, z: 10 }, { x: 36, z: 10 }, { x: 36, z: -110 }) },
+      { halfW: 2.2, points: new Array({ x: -115, z: -24 }, { x: 4, z: -24 }, { x: 4, z: -110 }) },
+      { halfW: 2.1, points: new Array({ x: -115, z: -58 }, { x: -28, z: -58 }, { x: -28, z: -110 }) },
+      { halfW: 2.5, points: new Array({ x: -20, z: 10 }, { x: -20, z: 42 }) },
+      { halfW: 2.5, points: new Array({ x: 36, z: -30 }, { x: 68, z: -30 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'mixed', minHeight: 7, maxHeight: 19, step: 11, bounds: { x1: -104, z1: -98, x2: 26, z2: 2 } }
+    )
+  },
+  c21: {
+    seed: 325,
+    water: new Array(),
+    roads: new Array(
+      makeRingRoad(0, 0, 24, 24, 2.0),
+      makeRingRoad(0, 0, 50, 32, 2.0),
+      { halfW: 2.0, points: new Array({ x: -82, z: -20 }, { x: 82, z: 20 }) },
+      { halfW: 2.0, points: new Array({ x: -20, z: 82 }, { x: 20, z: -82 }) }
+    ),
+    zones: new Array(
+      { kind: 'ring', buildingStyle: 'cottages', minHeight: 4, maxHeight: 7, step: 8.5, center: { x: 0, z: 0 }, radius: 32 },
+      { kind: 'ring', buildingStyle: 'cottages', minHeight: 4, maxHeight: 8, step: 9.0, center: { x: 0, z: 0 }, radius: 42 }
+    )
+  },
+  c22: {
+    seed: 338,
+    water: new Array(
+      { x1: -12, z1: -700, x2: 12, z2: -14 },
+      { x1: -12, z1: 14, x2: 12, z2: 700 }
+    ),
+    roads: new Array(
+      { halfW: 2.2, points: new Array({ x: -95, z: -32 }, { x: -24, z: 0 }, { x: 24, z: 0 }, { x: 95, z: 32 }) },
+      { halfW: 2.0, points: new Array({ x: -24, z: -78 }, { x: -24, z: 78 }) },
+      { halfW: 2.0, points: new Array({ x: 24, z: -78 }, { x: 24, z: 78 }) }
+    ),
+    zones: new Array(
+      { kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 8, step: 10, offsetFromRoad: 6.8 }
+    )
+  },
+  c23: {
+    seed: 351,
+    water: new Array({ x1: -18, z1: -18, x2: 18, z2: 18 }),
+    roads: new Array(
+      makeRingRoad(0, 0, 28, 32, 2.2),
+      makeRingRoad(0, 0, 58, 36, 2.2),
+      makeRingRoad(0, 0, 88, 40, 2.1),
+      { halfW: 2.2, points: new Array({ x: -98, z: -42 }, { x: 98, z: 42 }) },
+      { halfW: 2.2, points: new Array({ x: -42, z: 98 }, { x: 42, z: -98 }) }
+    ),
+    zones: new Array(
+      { kind: 'ring', buildingStyle: 'towers', minHeight: 11, maxHeight: 17, step: 9.0, center: { x: 0, z: 0 }, radius: 36 },
+      { kind: 'ring', buildingStyle: 'panels', minHeight: 6, maxHeight: 10, step: 9.8, center: { x: 0, z: 0 }, radius: 50 },
+      { kind: 'ring', buildingStyle: 'panels', minHeight: 6, maxHeight: 10, step: 10.0, center: { x: 0, z: 0 }, radius: 66 },
+      { kind: 'ring', buildingStyle: 'mixed', minHeight: 6, maxHeight: 15, step: 10.2, center: { x: 0, z: 0 }, radius: 80 }
+    )
+  },
+  c24: {
+    seed: 364,
+    water: new Array(),
+    roads: new Array(
+      makeRingRoad(0, -24, 26, 6, 2.3),
+      makeRingRoad(0, -24, 52, 6, 2.2),
+      { halfW: 2.3, points: new Array({ x: 0, z: -24 }, { x: 0, z: 88 }) },
+      { halfW: 2.2, points: new Array({ x: -24, z: -10 }, { x: -72, z: 82 }) },
+      { halfW: 2.2, points: new Array({ x: 24, z: -10 }, { x: 72, z: 82 }) },
+      { halfW: 2.1, points: new Array({ x: -78, z: 44 }, { x: 78, z: 44 }) }
+    ),
+    zones: new Array(
+      { kind: 'ring', buildingStyle: 'towers', minHeight: 11, maxHeight: 16, step: 9.2, center: { x: 0, z: -24 }, radius: 38 },
+      { kind: 'grid', buildingStyle: 'panels', minHeight: 6, maxHeight: 10, step: 11.5, bounds: { x1: -66, z1: 18, x2: 66, z2: 78 } }
+    )
+  },
+  c25: {
+    seed: 377,
+    water: new Array(
+      { x1: -700, z1: 22, x2: 700, z2: 700 },
+      { x1: 54, z1: -700, x2: 700, z2: 700 }
+    ),
+    roads: new Array(
+      { halfW: 2.5, points: new Array({ x: -120, z: 16 }, { x: 48, z: 16 }, { x: 48, z: -98 }) },
+      { halfW: 2.2, points: new Array({ x: -120, z: -18 }, { x: 16, z: -18 }, { x: 16, z: -98 }) },
+      { halfW: 2.1, points: new Array({ x: -120, z: -52 }, { x: -18, z: -52 }, { x: -18, z: -98 }) },
+      { halfW: 2.4, points: new Array({ x: -55, z: 16 }, { x: -55, z: 44 }) },
+      { halfW: 2.4, points: new Array({ x: 5, z: 16 }, { x: 5, z: 44 }) },
+      { halfW: 2.4, points: new Array({ x: 48, z: -12 }, { x: 78, z: -12 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'mixed', minHeight: 7, maxHeight: 18, step: 11, bounds: { x1: -108, z1: -88, x2: 38, z2: 8 } }
+    )
+  },
+  c26: {
+    seed: 390,
+    water: new Array(),
+    roads: new Array(
+      makeRingRoad(0, 45, 78, 20, 2.0, Math.PI * 1.15, Math.PI * 1.85),
+      { halfW: 2.0, points: new Array({ x: 0, z: -33 }, { x: 0, z: 42 }) }
+    ),
+    zones: new Array(
+      { kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 7, step: 10.5, offsetFromRoad: 6.8 }
+    )
+  },
+  c27: {
+    seed: 403,
+    water: new Array(),
+    roads: new Array(
+      { halfW: 2.3, points: new Array({ x: -85, z: -65 }, { x: 85, z: -65 }, { x: 85, z: 65 }, { x: -85, z: 65 }, { x: -85, z: -65 }) },
+      { halfW: 2.2, points: new Array({ x: -45, z: -35 }, { x: 45, z: -35 }, { x: 45, z: 35 }, { x: -45, z: 35 }, { x: -45, z: -35 }) },
+      { halfW: 2.2, points: new Array({ x: -85, z: 0 }, { x: -45, z: 0 }) },
+      { halfW: 2.2, points: new Array({ x: 45, z: 0 }, { x: 85, z: 0 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'mixed', minHeight: 6, maxHeight: 17, step: 11.5, bounds: { x1: -76, z1: -56, x2: 76, z2: 56 } }
+    )
+  },
+  c28: {
+    seed: 416,
+    water: new Array(
+      { x1: -700, z1: -20, x2: -34, z2: 700 },
+      { x1: 34, z1: -20, x2: 700, z2: 700 },
+      { x1: -700, z1: 72, x2: 700, z2: 700 }
+    ),
+    roads: new Array(
+      { halfW: 2.1, points: new Array({ x: 0, z: -75 }, { x: 0, z: 64 }) },
+      { halfW: 2.0, points: new Array({ x: -24, z: 10 }, { x: 24, z: 10 }) },
+      { halfW: 2.0, points: new Array({ x: -24, z: 45 }, { x: 24, z: 45 }) }
+    ),
+    zones: new Array(
+      { kind: 'along_roads', buildingStyle: 'panels', minHeight: 5, maxHeight: 8, step: 9.5, offsetFromRoad: 6.5 }
+    )
+  },
+  c29: {
+    seed: 429,
+    water: new Array({ x1: -14, z1: -700, x2: 14, z2: 700 }),
+    roads: new Array(
+      { halfW: 2.2, points: new Array({ x: -22, z: -90 }, { x: -22, z: 90 }) },
+      { halfW: 2.2, points: new Array({ x: 22, z: -90 }, { x: 22, z: 90 }) },
+      { halfW: 2.2, points: new Array({ x: -75, z: -30 }, { x: 75, z: -30 }) },
+      { halfW: 2.2, points: new Array({ x: -75, z: 30 }, { x: 75, z: 30 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'towers', minHeight: 9, maxHeight: 15, step: 11, bounds: { x1: -68, z1: -80, x2: -30, z2: 80 } },
+      { kind: 'grid', buildingStyle: 'panels', minHeight: 6, maxHeight: 10, step: 11, bounds: { x1: 30, z1: -80, x2: 68, z2: 80 } }
+    )
+  },
+  c30: {
+    seed: 442,
+    water: new Array(),
+    roads: new Array(
+      { halfW: 2.3, points: new Array({ x: -105, z: -36 }, { x: 105, z: -36 }) },
+      { halfW: 2.3, points: new Array({ x: -105, z: 0 }, { x: 105, z: 0 }) },
+      { halfW: 2.3, points: new Array({ x: -105, z: 36 }, { x: 105, z: 36 }) },
+      { halfW: 2.2, points: new Array({ x: -65, z: -78 }, { x: 35, z: 78 }) },
+      { halfW: 2.2, points: new Array({ x: -25, z: -78 }, { x: 75, z: 78 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'mixed', minHeight: 6, maxHeight: 18, step: 11, bounds: { x1: -92, z1: -66, x2: 92, z2: 66 } }
+    )
+  },
+  c31: {
+    seed: 455,
+    water: new Array(),
+    roads: new Array(
+      { halfW: 2.0, points: new Array({ x: -78, z: 0 }, { x: 78, z: 0 }) },
+      { halfW: 2.0, points: new Array({ x: 0, z: -78 }, { x: 0, z: 78 }) }
+    ),
+    zones: new Array(
+      { kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 7, step: 9.5, offsetFromRoad: 6.4 },
+      { kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 6, step: 10.5, offsetFromRoad: 13.5 }
+    )
+  },
+  c32: {
+    seed: 468,
+    water: new Array(),
+    roads: new Array(
+      makeRingRoad(0, 0, 32, 3, 2.1, -1.57, Math.PI * 1.5),
+      makeRingRoad(0, 0, 62, 3, 2.1, -1.57, Math.PI * 1.5),
+      { halfW: 2.0, points: new Array({ x: 0, z: -62 }, { x: 0, z: 54 }) }
+    ),
+    zones: new Array(
+      { kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 8, step: 10, offsetFromRoad: 6.8 }
+    )
+  },
+  c33: {
+    seed: 481,
+    water: new Array({ x1: -700, z1: -700, x2: -18, z2: 700 }),
+    roads: new Array(
+      { halfW: 2.5, points: new Array({ x: -12, z: -115 }, { x: -12, z: 115 }) },
+      { halfW: 2.3, points: new Array({ x: 24, z: -115 }, { x: 24, z: 115 }) },
+      { halfW: 2.2, points: new Array({ x: 60, z: -115 }, { x: 60, z: 115 }) },
+      { halfW: 2.2, points: new Array({ x: -12, z: -60 }, { x: 95, z: -60 }) },
+      { halfW: 2.2, points: new Array({ x: -12, z: 0 }, { x: 95, z: 0 }) },
+      { halfW: 2.2, points: new Array({ x: -12, z: 60 }, { x: 95, z: 60 }) },
+      { halfW: 2.5, points: new Array({ x: -12, z: -45 }, { x: -46, z: -45 }) },
+      { halfW: 2.5, points: new Array({ x: -12, z: 0 }, { x: -46, z: 0 }) },
+      { halfW: 2.5, points: new Array({ x: -12, z: 45 }, { x: -46, z: 45 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'mixed', minHeight: 7, maxHeight: 19, step: 11, bounds: { x1: -2, z1: -102, x2: 88, z2: 102 } }
+    )
+  },
+  c34: {
+    seed: 494,
+    water: new Array({ x1: -48, z1: -700, x2: 48, z2: -22 }),
+    roads: new Array(
+      { halfW: 2.1, points: new Array({ x: -56, z: -85 }, { x: -56, z: -14 }, { x: 56, z: -14 }, { x: 56, z: -85 }) },
+      { halfW: 2.0, points: new Array({ x: -85, z: 18 }, { x: 85, z: 18 }) }
+    ),
+    zones: new Array(
+      { kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 8, step: 10, offsetFromRoad: 6.6 }
+    )
+  },
+  c35: {
+    seed: 507,
+    water: new Array({ x1: -700, z1: -700, x2: 700, z2: -26 }),
+    roads: new Array(
+      { halfW: 2.1, points: new Array({ x: -85, z: -18 }, { x: 85, z: -18 }) },
+      { halfW: 2.0, points: new Array({ x: -65, z: 12 }, { x: 65, z: 12 }) },
+      { halfW: 2.0, points: new Array({ x: 0, z: -18 }, { x: 0, z: 58 }) }
+    ),
+    zones: new Array(
+      { kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 7, step: 10, offsetFromRoad: 6.5 }
+    )
+  },
+  c36: {
+    seed: 546,
+    water: new Array({ x1: -700, z1: 12, x2: 700, z2: 700 }),
+    roads: new Array(
+      { halfW: 2.5, points: new Array({ x: -180, z: 8 }, { x: 180, z: 8 }) },
+      { halfW: 2.4, points: new Array({ x: -180, z: -26 }, { x: 180, z: -26 }) },
+      { halfW: 2.4, points: new Array({ x: -180, z: -60 }, { x: 180, z: -60 }) },
+      { halfW: 2.4, points: new Array({ x: -180, z: -94 }, { x: 180, z: -94 }) },
+      { halfW: 2.4, points: new Array({ x: -180, z: -128 }, { x: 180, z: -128 }) },
+      { halfW: 2.3, points: new Array({ x: -135, z: 8 }, { x: -135, z: -145 }) },
+      { halfW: 2.3, points: new Array({ x: -75, z: 8 }, { x: -75, z: -145 }) },
+      { halfW: 2.3, points: new Array({ x: 0, z: 8 }, { x: 0, z: -145 }) },
+      { halfW: 2.3, points: new Array({ x: 75, z: 8 }, { x: 75, z: -145 }) },
+      { halfW: 2.3, points: new Array({ x: 135, z: 8 }, { x: 135, z: -145 }) },
+      { halfW: 2.6, points: new Array({ x: -45, z: 8 }, { x: -45, z: 40 }) },
+      { halfW: 2.6, points: new Array({ x: 45, z: 8 }, { x: 45, z: 40 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'skyscrapers', minHeight: 19, maxHeight: 33, step: 10.5, bounds: { x1: -168, z1: -50, x2: 168, z2: -2 } },
+      { kind: 'grid', buildingStyle: 'panels', minHeight: 6, maxHeight: 11, step: 10.5, bounds: { x1: -168, z1: -138, x2: 168, z2: -68 } }
+    )
+  },
+  c37: {
+    seed: 559,
+    water: new Array(),
+    roads: new Array(
+      makeRingRoad(0, 0, 36, 8, 2.3, 0.39, Math.PI * 2 + 0.39),
+      makeRingRoad(0, 0, 68, 8, 2.3, 0.39, Math.PI * 2 + 0.39),
+      { halfW: 2.2, points: new Array({ x: -85, z: 0 }, { x: 85, z: 0 }) },
+      { halfW: 2.2, points: new Array({ x: 0, z: -85 }, { x: 0, z: 85 }) }
+    ),
+    zones: new Array(
+      { kind: 'ring', buildingStyle: 'towers', minHeight: 11, maxHeight: 16, step: 9.2, center: { x: 0, z: 0 }, radius: 52 },
+      { kind: 'ring', buildingStyle: 'panels', minHeight: 6, maxHeight: 9, step: 10.0, center: { x: 0, z: 0 }, radius: 78 }
+    )
+  },
+  c38: {
+    seed: 572,
+    water: new Array(
+      { x1: -44, z1: -14, x2: -22, z2: 14 },
+      { x1: 22, z1: -14, x2: 44, z2: 14 }
+    ),
+    roads: new Array(
+      { halfW: 2.1, points: new Array({ x: -95, z: 0 }, { x: -48, z: 0 }) },
+      { halfW: 2.1, points: new Array({ x: -18, z: 0 }, { x: 18, z: 0 }) },
+      { halfW: 2.1, points: new Array({ x: 48, z: 0 }, { x: 95, z: 0 }) },
+      { halfW: 2.0, points: new Array({ x: -95, z: -26 }, { x: 95, z: -26 }) },
+      { halfW: 2.0, points: new Array({ x: -95, z: 26 }, { x: 95, z: 26 }) }
+    ),
+    zones: new Array(
+      { kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 7, step: 10, offsetFromRoad: 6.6 }
+    )
+  },
+  c39: {
+    seed: 585,
+    water: new Array({ x1: 46, z1: -700, x2: 700, z2: 700 }),
+    roads: new Array(
+      { halfW: 2.1, points: new Array({ x: -85, z: 0 }, { x: 40, z: 0 }) },
+      { halfW: 2.0, points: new Array({ x: 38, z: -72 }, { x: 38, z: 72 }) },
+      { halfW: 2.0, points: new Array({ x: -18, z: -72 }, { x: -18, z: 72 }) }
+    ),
+    zones: new Array(
+      { kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 8, step: 10, offsetFromRoad: 6.6 }
+    )
+  },
+  c40: {
+    seed: 598,
+    water: new Array(),
+    roads: new Array(
+      makeRingRoad(0, 0, 30, 32, 2.2),
+      makeRingRoad(0, 0, 62, 36, 2.2),
+      makeRingRoad(0, 0, 94, 40, 2.2),
+      { halfW: 2.6, points: new Array({ x: 0, z: -115 }, { x: 0, z: 115 }) },
+      { halfW: 2.2, points: new Array({ x: -115, z: 0 }, { x: 115, z: 0 }) }
+    ),
+    zones: new Array(
+      { kind: 'ring', buildingStyle: 'towers', minHeight: 12, maxHeight: 19, step: 9.0, center: { x: 0, z: 0 }, radius: 46 },
+      { kind: 'ring', buildingStyle: 'panels', minHeight: 6, maxHeight: 10, step: 9.8, center: { x: 0, z: 0 }, radius: 78 }
+    )
+  },
+  c41: {
+    seed: 611,
+    water: new Array({ x1: -700, z1: -8, x2: 700, z2: 8 }),
+    roads: new Array(
+      { halfW: 2.2, points: new Array({ x: -105, z: -16 }, { x: 105, z: -16 }) },
+      { halfW: 2.2, points: new Array({ x: -105, z: 16 }, { x: 105, z: 16 }) },
+      { halfW: 2.1, points: new Array({ x: -42, z: -78 }, { x: -42, z: 78 }) },
+      { halfW: 2.1, points: new Array({ x: 42, z: -78 }, { x: 42, z: 78 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'mixed', minHeight: 6, maxHeight: 16, step: 11, bounds: { x1: -92, z1: -68, x2: 92, z2: 68 } }
+    )
+  },
+  c42: {
+    seed: 624,
+    water: new Array(),
+    roads: new Array(
+      makeRingRoad(0, -10, 48, 20, 2.0, 0.2, Math.PI - 0.2),
+      makeRingRoad(0, -10, 74, 24, 2.0, 0.2, Math.PI - 0.2),
+      { halfW: 2.0, points: new Array({ x: 0, z: -45 }, { x: 0, z: 64 }) }
+    ),
+    zones: new Array(
+      { kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 8, step: 10, offsetFromRoad: 6.6 }
+    )
+  },
+  c43: {
+    seed: 637,
+    water: new Array({ x1: -42, z1: -18, x2: 42, z2: 48 }),
+    roads: new Array(
+      { halfW: 2.3, points: new Array({ x: -50, z: 54 }, { x: -50, z: -26 }, { x: 50, z: -26 }, { x: 50, z: 54 }) },
+      { halfW: 2.1, points: new Array({ x: -86, z: -56 }, { x: 86, z: -56 }) },
+      { halfW: 2.1, points: new Array({ x: -86, z: -56 }, { x: -86, z: 62 }) },
+      { halfW: 2.1, points: new Array({ x: 86, z: -56 }, { x: 86, z: 62 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'mixed', minHeight: 6, maxHeight: 18, step: 11, bounds: { x1: -78, z1: -48, x2: 78, z2: 56 } }
+    )
+  },
+  c44: {
+    seed: 650,
+    water: new Array(),
+    roads: new Array(
+      { halfW: 2.0, points: new Array({ x: -64, z: -32 }, { x: 64, z: -32 }) },
+      { halfW: 2.0, points: new Array({ x: -64, z: 32 }, { x: 64, z: 32 }) },
+      { halfW: 2.0, points: new Array({ x: -32, z: -64 }, { x: -32, z: 64 }) },
+      { halfW: 2.0, points: new Array({ x: 32, z: -64 }, { x: 32, z: 64 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'cottages', minHeight: 4, maxHeight: 7, step: 11, bounds: { x1: -56, z1: -56, x2: 56, z2: 56 } }
+    )
+  },
+  c45: {
+    seed: 663,
+    water: new Array(),
+    roads: new Array(
+      { halfW: 2.0, points: new Array({ x: -95, z: 0 }, { x: 95, z: 0 }) },
+      { halfW: 2.0, points: new Array({ x: -45, z: -55 }, { x: -45, z: 55 }) },
+      { halfW: 2.0, points: new Array({ x: 45, z: -55 }, { x: 45, z: 55 }) }
+    ),
+    zones: new Array(
+      { kind: 'along_roads', buildingStyle: 'cottages', minHeight: 4, maxHeight: 7, step: 10, offsetFromRoad: 6.6 }
+    )
+  },
+  c46: {
+    seed: 676,
+    water: new Array(),
+    roads: new Array(
+      makeRingRoad(0, 0, 26, 24, 2.2),
+      makeRingRoad(0, 0, 56, 32, 2.2),
+      makeRingRoad(0, 0, 86, 36, 2.1),
+      { halfW: 2.2, points: new Array({ x: -96, z: 0 }, { x: 96, z: 0 }) },
+      { halfW: 2.2, points: new Array({ x: -48, z: -83 }, { x: 48, z: 83 }) },
+      { halfW: 2.2, points: new Array({ x: 48, z: -83 }, { x: -48, z: 83 }) }
+    ),
+    zones: new Array(
+      { kind: 'ring', buildingStyle: 'towers', minHeight: 11, maxHeight: 17, step: 9.2, center: { x: 0, z: 0 }, radius: 41 },
+      { kind: 'ring', buildingStyle: 'panels', minHeight: 6, maxHeight: 9, step: 9.8, center: { x: 0, z: 0 }, radius: 71 }
+    )
+  },
+  c47: {
+    seed: 689,
+    water: new Array(),
+    roads: new Array(
+      { halfW: 2.3, points: new Array({ x: -115, z: -42 }, { x: 115, z: -42 }) },
+      { halfW: 2.3, points: new Array({ x: -115, z: 0 }, { x: 115, z: 0 }) },
+      { halfW: 2.3, points: new Array({ x: -115, z: 42 }, { x: 115, z: 42 }) },
+      { halfW: 2.1, points: new Array({ x: -75, z: -72 }, { x: -75, z: 72 }) },
+      { halfW: 2.1, points: new Array({ x: 0, z: -72 }, { x: 0, z: 72 }) },
+      { halfW: 2.1, points: new Array({ x: 75, z: -72 }, { x: 75, z: 72 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'mixed', minHeight: 6, maxHeight: 18, step: 11, bounds: { x1: -102, z1: -64, x2: 102, z2: 64 } }
+    )
+  },
+  c48: {
+    seed: 702,
+    water: new Array({ x1: 36, z1: -700, x2: 700, z2: 700 }),
+    roads: new Array(
+      { halfW: 2.3, points: new Array({ x: 30, z: -95 }, { x: 30, z: 95 }) },
+      { halfW: 2.1, points: new Array({ x: -8, z: -95 }, { x: -8, z: 95 }) },
+      { halfW: 2.1, points: new Array({ x: -46, z: -95 }, { x: -46, z: 95 }) },
+      { halfW: 2.4, points: new Array({ x: 30, z: 0 }, { x: 64, z: 0 }) },
+      { halfW: 2.0, points: new Array({ x: -75, z: -48 }, { x: 30, z: -48 }) },
+      { halfW: 2.0, points: new Array({ x: -75, z: 48 }, { x: 30, z: 48 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'cottages', minHeight: 4, maxHeight: 8, step: 10.5, bounds: { x1: -68, z1: -84, x2: 22, z2: 84 } }
+    )
+  },
+  c49: {
+    seed: 728,
+    water: new Array(),
+    roads: new Array(
+      { halfW: 2.5, points: new Array({ x: -165, z: 0 }, { x: 165, z: 0 }) },
+      { halfW: 2.5, points: new Array({ x: 0, z: -145 }, { x: 0, z: 145 }) },
+      { halfW: 2.3, points: new Array({ x: -165, z: -55 }, { x: 165, z: -55 }) },
+      { halfW: 2.3, points: new Array({ x: -165, z: 55 }, { x: 165, z: 55 }) },
+      { halfW: 2.3, points: new Array({ x: -165, z: -110 }, { x: 165, z: -110 }) },
+      { halfW: 2.3, points: new Array({ x: -165, z: 110 }, { x: 165, z: 110 }) },
+      { halfW: 2.3, points: new Array({ x: -65, z: -145 }, { x: -65, z: 145 }) },
+      { halfW: 2.3, points: new Array({ x: 65, z: -145 }, { x: 65, z: 145 }) },
+      { halfW: 2.3, points: new Array({ x: -130, z: -145 }, { x: -130, z: 145 }) },
+      { halfW: 2.3, points: new Array({ x: 130, z: -145 }, { x: 130, z: 145 }) },
+      { halfW: 2.2, points: new Array({ x: -145, z: -125 }, { x: 145, z: 125 }) },
+      { halfW: 2.2, points: new Array({ x: -145, z: 125 }, { x: 145, z: -125 }) }
+    ),
+    zones: new Array(
+      { kind: 'grid', buildingStyle: 'skyscrapers', minHeight: 20, maxHeight: 34, step: 9.5, bounds: { x1: -55, z1: -45, x2: 55, z2: 45 } },
+      { kind: 'grid', buildingStyle: 'towers', minHeight: 12, maxHeight: 20, step: 10.5, bounds: { x1: -155, z1: -135, x2: 155, z2: 135 } }
+    )
+  },
+  c50: {
+    seed: 754,
+    water: new Array(),
+    roads: new Array(
+      makeRingRoad(0, 0, 34, 5, 2.2, -1.57, Math.PI * 2 - 1.57),
+      makeRingRoad(0, 0, 68, 5, 2.2, -1.57, Math.PI * 2 - 1.57),
+      { halfW: 2.1, points: new Array({ x: 0, z: -85 }, { x: 0, z: 85 }) },
+      { halfW: 2.1, points: new Array({ x: -85, z: 0 }, { x: 85, z: 0 }) }
+    ),
+    zones: new Array(
+      { kind: 'ring', buildingStyle: 'towers', minHeight: 11, maxHeight: 16, step: 9.5, center: { x: 0, z: 0 }, radius: 51 }
+    )
+  }
+};
+
+================================================================================
+FILE: data/locales/cities.en.json
+================================================================================
+{
+  "settlements": {},
+  "districts": {}
+}
+
+================================================================================
+FILE: data/locales/cities.ru.json
+================================================================================
+{
+  "settlements": {},
+  "districts": {}
+}
+
+================================================================================
+FILE: data/planetMap.ts
+================================================================================
+import rawSettlements from './settlements.json';
+import type { CityLayoutType, LatitudeZone } from '../types/world';
+
+export interface PlanetTerrainModel {
+  waterLevel: number;
+  polarSnowStart: number;
+  polarSnowFull: number;
+  tropicalBandWidth: number;
+  mountainPower: number;
+  mountainHeight: number;
+  timeZoneCount: number;
+}
+
+export interface DistrictSeed {
+  id: string;
+  name: string;
+  population: number;
+  varietyRequired: number;
+  optimalIntervalSec: number;
+  seed: number;
+  layout: 'village' | 'northern_fortress' | 'coastal_promenade' | 'radial_metropolis';
+  launchPos: { x: number; y: number; z: number };
+  maxHeight: number;
+  density: number;
+}
+
+export type SurfaceBiome = 'snow' | 'forest' | 'steppe' | 'desert' | 'coastal';
+
+export interface BiomeSample {
+  biome: SurfaceBiome;
+  groundRgb: { r: number; g: number; b: number };
+  mountainFactor: number;
+  nearWater: boolean;
+}
+
+export interface SettlementSeed {
+  id: string;
+  name: string;
+  xNorm: number;
+  yNorm: number;
+  latitude: LatitudeZone;
+  tier: 'town' | 'city' | 'metropolis';
+  districts: DistrictSeed[];
+}
+
+export const PLANET_TERRAIN: PlanetTerrainModel = {
+  waterLevel: 0.44,
+  polarSnowStart: 0.12,
+  polarSnowFull: 0.04,
+  tropicalBandWidth: 0.22,
+  mountainPower: 2.5,
+  mountainHeight: 0.36,
+  timeZoneCount: 24
+};
+
+function fract(x: number): number {
+  return x - Math.floor(x);
+}
+
+function hash2(px: number, py: number): number {
+  return fract(Math.sin(px * 127.1 + py * 311.7) * 43758.5453123);
+}
+
+function cyclicNoise(px: number, py: number, periodX: number): number {
+  const ix = Math.floor(px);
+  const iy = Math.floor(py);
+  const fx = px - ix;
+  const fy = py - iy;
+  const ux = fx * fx * (3 - 2 * fx);
+  const uy = fy * fy * (3 - 2 * fy);
+  const wx0 = ((ix % periodX) + periodX) % periodX;
+  const wx1 = (((ix + 1) % periodX) + periodX) % periodX;
+  const a = hash2(wx0, iy);
+  const b = hash2(wx1, iy);
+  const c = hash2(wx0, iy + 1);
+  const d = hash2(wx1, iy + 1);
+  return (a + (b - a) * ux) * (1 - uy) + (c + (d - c) * ux) * uy;
+}
+
+function cyclicFbm(px: number, py: number, periodX: number): number {
+  let v = 0;
+  let amp = 0.5;
+  let cx = px, cy = py, cp = periodX;
+  for (let i = 0; i < 5; i++) {
+    v += amp * cyclicNoise(cx, cy, cp);
+    cx *= 2; cy *= 2; cp *= 2; amp *= 0.5;
+  }
+  return v;
+}
+
+export function sampleBiomeAt(xNorm: number, yNorm: number): BiomeSample {
+  const px = xNorm * 6.0;
+  const py = yNorm * 3.2 + 1.4;
+  const continents = cyclicFbm(px, py, 6);
+  const poleDist = Math.min(yNorm, 1.0 - yNorm);
+  const ridgeRaw = 1.0 - Math.abs(cyclicNoise(px * 2.0 + 2.0, py * 2.0 + 3.1, 12) * 2.0 - 1.0);
+  const ridge = Math.pow(ridgeRaw, PLANET_TERRAIN.mountainPower) * PLANET_TERRAIN.mountainHeight;
+  const moisture = cyclicFbm(xNorm * 5.0 + 3.0, yNorm * 3.5 + 7.2, 5);
+  const aridNoise = cyclicFbm(xNorm * 7.0 + 11.0, yNorm * 4.5 + 2.4, 7);
+
+  const offsets = new Array(-0.025, 0.025);
+  let nearWater = false;
+  for (const dx of offsets) {
+    for (const dy of offsets) {
+      const nx = fract(xNorm + dx + 1.0);
+      const ny = Math.max(0.05, Math.min(0.95, yNorm + dy));
+      if (cyclicFbm(nx * 6.0, ny * 3.2 + 1.4, 6) < PLANET_TERRAIN.waterLevel) nearWater = true;
+    }
+  }
+
+  const mountainFactor = Math.min(1, Math.max(0, (ridge + (continents - 0.55) * 0.4) * 2.6));
+  const tempFactor = Math.min(1, Math.max(0, (poleDist - 0.1) / 0.2));
+  const aridity = Math.min(1, Math.max(0, ((0.64 - moisture) * 1.9 + (aridNoise - 0.42) * 0.75) * tempFactor));
+
+  if (poleDist < 0.17) {
+    return { biome: 'snow', groundRgb: { r: 0.32, g: 0.37, b: 0.44 }, mountainFactor, nearWater };
+  }
+  if (aridity > 0.52) {
+    return { biome: 'desert', groundRgb: { r: 0.34, g: 0.27, b: 0.14 }, mountainFactor, nearWater };
+  }
+  if (aridity > 0.30) {
+    return { biome: 'steppe', groundRgb: { r: 0.22, g: 0.23, b: 0.11 }, mountainFactor, nearWater };
+  }
+  if (nearWater) {
+    return { biome: 'coastal', groundRgb: { r: 0.11, g: 0.18, b: 0.12 }, mountainFactor, nearWater };
+  }
+  return { biome: 'forest', groundRgb: { r: 0.07, g: 0.17, b: 0.09 }, mountainFactor, nearWater };
+}
+
+export function getUtcOffsetFromX(xNorm: number): number {
+  return Math.floor(xNorm * 24) - 12;
+}
+
+export function getLatitudeFromY(yNorm: number): LatitudeZone {
+  if (yNorm < 0.25 || yNorm > 0.75) return 'north';
+  if (yNorm >= 0.42 && yNorm <= 0.58) return 'south';
+  return 'temperate';
+}
+
+export const PLANET_SETTLEMENTS: SettlementSeed[] = rawSettlements as SettlementSeed[];
+
+================================================================================
+FILE: data/settlements.json
+================================================================================
+[]
+
+================================================================================
+FILE: dev/MapEditor.ts
+================================================================================
+import { getLatitudeFromY, sampleBiomeAt, type SettlementSeed } from '../data/planetMap';
+import { tCityName, tDistrictName } from '../i18n';
+import type { District, WorldState } from '../types/world';
+import { buildRandomSettlement, formatUtcBadge, type LocaleStore } from './editorGenerator';
+import { renderEditorModal } from './editorModal';
+
+export class MapEditor {
+  enabled = false;
+  private seeds: SettlementSeed[] = new Array();
+  private localeMap: LocaleStore = {};
+  private modalEl: HTMLElement;
+  private toggleBtn: HTMLButtonElement;
+  private exportBtn: HTMLButtonElement;
+
+  constructor(private state: WorldState, private onSyncWorld: () => void) {
+    this.seeds = state.settlements.map((s) => ({
+      id: s.id, name: s.name, xNorm: s.xNorm, yNorm: s.yNorm, latitude: s.latitude, tier: s.tier,
+      districts: s.districts.map((d) => ({
+        id: d.id, name: d.name, population: d.population, varietyRequired: d.varietyRequired,
+        optimalIntervalSec: d.optimalIntervalSec, seed: d.architecture.seed, layout: d.architecture.layout,
+        launchPos: { ...d.architecture.launchPos }, maxHeight: d.architecture.maxHeight, density: d.architecture.density
+      }))
+    }));
+
+    const hudTarget = document.querySelector('.hud-right') || document.querySelector('.hud-top') || document.getElementById('app-shell') || document.body;
+
+    this.toggleBtn = document.createElement('button');
+    this.toggleBtn.className = 'btn-secondary';
+    this.toggleBtn.style.pointerEvents = 'auto';
+    this.toggleBtn.textContent = '🛠 DEV-РЕДАКТОР: ВЫКЛ';
+    this.toggleBtn.onclick = () => {
+      this.enabled = !this.enabled;
+      this.toggleBtn.textContent = this.enabled ? '🛠 DEV-РЕДАКТОР: ВКЛ' : '🛠 DEV-РЕДАКТОР: ВЫКЛ';
+      this.toggleBtn.classList.toggle('active', this.enabled);
+      this.exportBtn.classList.toggle('hidden', !this.enabled);
+    };
+
+    this.exportBtn = document.createElement('button');
+    this.exportBtn.className = 'btn-fire hidden';
+    this.exportBtn.style.pointerEvents = 'auto';
+    this.exportBtn.textContent = '📥 ЭКСПОРТ JSON';
+    this.exportBtn.onclick = () => this.exportJson();
+
+    hudTarget.append(this.toggleBtn, this.exportBtn);
+    this.modalEl = document.createElement('div');
+    this.modalEl.className = 'dev-modal-backdrop hidden';
+    document.body.appendChild(this.modalEl);
+  }
+
+  handleMapClick(xNorm: number, yNorm: number): boolean {
+    if (!this.enabled) return false;
+    const existing = this.seeds.find((s) => Math.hypot(s.xNorm - xNorm, s.yNorm - yNorm) < 0.018);
+    const cx = existing ? existing.xNorm : Number(xNorm.toFixed(3));
+    const cy = existing ? existing.yNorm : Number(yNorm.toFixed(3));
+    const editingId = existing ? existing.id : null;
+    const nextIndex = this.seeds.length + 1;
+    const draft: SettlementSeed = existing
+      ? JSON.parse(JSON.stringify(existing))
+      : buildRandomSettlement(cx, cy, getLatitudeFromY(cy), nextIndex, null, this.localeMap, true);
+
+    renderEditorModal(
+      this.modalEl, draft, cx, cy, editingId, nextIndex, formatUtcBadge(cx), sampleBiomeAt(cx, cy).biome, this.localeMap,
+      {
+        onSave: (saved) => {
+          const idx = this.seeds.findIndex((s) => s.id === (editingId || saved.id));
+          if (idx >= 0) this.seeds[idx] = saved;
+          else this.seeds.push(saved);
+          this.applySeedsToWorld();
+          this.modalEl.classList.add('hidden');
+        },
+        onDelete: () => {
+          this.seeds = this.seeds.filter((s) => s.id !== editingId);
+          this.applySeedsToWorld();
+          this.modalEl.classList.add('hidden');
+        },
+        onClose: () => this.modalEl.classList.add('hidden')
+      }
+    );
+    this.modalEl.classList.remove('hidden');
+    return true;
+  }
+
+  moveSettlement(settlementId: string, xNorm: number, yNorm: number): void {
+    const cx = Number(Math.max(0.01, Math.min(0.99, xNorm)).toFixed(3));
+    const cy = Number(Math.max(0.02, Math.min(0.98, yNorm)).toFixed(3));
+    const seed = this.seeds.find((s) => s.id === settlementId);
+    if (seed) {
+      seed.xNorm = cx;
+      seed.yNorm = cy;
+      seed.latitude = getLatitudeFromY(cy);
+    }
+    const worldS = this.state.settlements.find((s) => s.id === settlementId);
+    if (worldS) {
+      worldS.xNorm = cx;
+      worldS.yNorm = cy;
+      worldS.latitude = getLatitudeFromY(cy);
+    }
+    this.onSyncWorld();
+  }
+
+  private applySeedsToWorld(): void {
+    this.state.settlements = this.seeds.map((s) => ({
+      id: s.id, name: s.name, xNorm: s.xNorm, yNorm: s.yNorm, latitude: s.latitude, tier: s.tier,
+      weather: 'clear', cloudDensity: 0,
+      districts: s.districts.map((d): District => ({
+        id: d.id, name: d.name, population: d.population, varietyRequired: d.varietyRequired,
+        optimalIntervalSec: d.optimalIntervalSec, autoMortars: 0, autoTimer: 0, lastLaunchTime: -999,
+        recentIntervals: new Array(), usedShells: new Array(), varietyDebuff: 0, currentJoyRate: 0,
+        architecture: { cityId: s.id, seed: d.seed, layout: d.layout, launchPos: d.launchPos, maxHeight: d.maxHeight, density: d.density }
+      }))
+    }));
+    const first = this.state.settlements.at(0);
+    if (first && !this.state.settlements.some((s) => s.id === this.state.selectedSettlementId)) {
+      this.state.selectedSettlementId = first.id;
+      this.state.selectedDistrictId = first.districts.at(0)?.id || null;
+    }
+    this.onSyncWorld();
+  }
+
+  private exportJson(): void {
+    const enBundle = { settlements: {} as Record<string, string>, districts: {} as Record<string, string> };
+    const ruBundle = { settlements: {} as Record<string, string>, districts: {} as Record<string, string> };
+    for (const s of this.seeds) {
+      const entry = this.localeMap[s.id];
+      enBundle.settlements[s.id] = entry?.city.en || tCityName(s.id, s.name);
+      ruBundle.settlements[s.id] = entry?.city.ru || tCityName(s.id, s.name);
+      for (const d of s.districts) {
+        enBundle.districts[d.id] = entry?.districts[d.id]?.en || tDistrictName(d.id, d.name);
+        ruBundle.districts[d.id] = entry?.districts[d.id]?.ru || tDistrictName(d.id, d.name);
+      }
+    }
+    const settlementsJson = JSON.stringify(this.seeds, null, 2);
+    navigator.clipboard?.writeText(settlementsJson).catch(() => {});
+    for (const [fn, data] of new Array(
+      new Array('settlements.json', settlementsJson),
+      new Array('cities.en.json', JSON.stringify(enBundle, null, 2)),
+      new Array('cities.ru.json', JSON.stringify(ruBundle, null, 2))
+    )) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+      a.download = fn;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+  }
+}
+
+================================================================================
+FILE: dev/cityDictionary.ts
+================================================================================
+export interface LocalizedEntry {
+  en: string;
+  ru: string;
+}
+
+// Мультинациональный пул топонимов с фонетической транслитерацией (используется только в dev-редакторе)
+export const DEV_CITY_POOL: LocalizedEntry[] = new Array(
+  { en: 'Oakhaven', ru: 'Оукхейвен' },
+  { en: 'Vesterbro', ru: 'Вестербро' },
+  { en: 'Kuroshio', ru: 'Куросио' },
+  { en: 'Valparaiso', ru: 'Вальпараисо' },
+  { en: 'Zelenograd', ru: 'Зеленоград' },
+  { en: 'Solheim', ru: 'Сольхейм' },
+  { en: 'Al-Manar', ru: 'Аль-Манар' },
+  { en: 'Montclair', ru: 'Монклер' },
+  { en: 'Tarragona', ru: 'Таррагона' },
+  { en: 'Kolding', ru: 'Кольдинг' },
+  { en: 'Sapporo', ru: 'Саппоро' },
+  { en: 'Belogorsk', ru: 'Белогорск' },
+  { en: 'Miraflores', ru: 'Мирафлорес' },
+  { en: 'Nordvik', ru: 'Нордвик' },
+  { en: 'Qasr-el-Noor', ru: 'Каср-эль-Нур' },
+  { en: 'Branford', ru: 'Брэнфорд' },
+  { en: 'Rovaniemi', ru: 'Рованиеми' },
+  { en: 'Cartagena', ru: 'Картахена' },
+  { en: 'Krasnoyar', ru: 'Краснояр' },
+  { en: 'Hakodate', ru: 'Хакодате' },
+  { en: 'Lindenburg', ru: 'Линденбург' },
+  { en: 'Ashford', ru: 'Эшфорд' },
+  { en: 'Tromsnes', ru: 'Тромснес' },
+  { en: 'Zaragoza', ru: 'Сарагоса' },
+  { en: 'Svetlogorsk', ru: 'Светлогорск' },
+  { en: 'Naha', ru: 'Наха' },
+  { en: 'Brampton', ru: 'Брэмптон' },
+  { en: 'Almeria', ru: 'Альмерия' },
+  { en: 'Ust-Kamen', ru: 'Усть-Камень' },
+  { en: 'Kiruna', ru: 'Кируна' }
+);
+
+export const DEV_DISTRICT_POOL: LocalizedEntry[] = new Array(
+  { en: 'Central Plaza', ru: 'Сентрал-Плаза' },
+  { en: 'Old Quarter', ru: 'Олд-Квортер' },
+  { en: 'Harborfront', ru: 'Харборфронт' },
+  { en: 'Highland Park', ru: 'Хайленд-Парк' },
+  { en: 'Midtown Core', ru: 'Мидтаун-Кор' },
+  { en: 'South Boulevard', ru: 'Саут-Бульвар' },
+  { en: 'North Gate', ru: 'Норт-Гейт' },
+  { en: 'East Pier', ru: 'Ист-Пир' }
+);
+
+================================================================================
+FILE: dev/editorGenerator.ts
+================================================================================
+import { getUtcOffsetFromX, type DistrictSeed, type SettlementSeed } from '../data/planetMap';
+import { registerDevCityLocale, type LocaleCode } from '../i18n';
+import type { CityLayoutType, LatitudeZone } from '../types/world';
+import { DEV_CITY_POOL, DEV_DISTRICT_POOL } from './cityDictionary';
+
+export type LocaleStore = Record<
+  string,
+  { city: Record<LocaleCode, string>; districts: Record<string, Record<LocaleCode, string>> }
+>;
+
+export function getLayoutForTier(tier: 'town' | 'city' | 'metropolis'): CityLayoutType {
+  if (tier === 'town') return 'village';
+  if (tier === 'metropolis') return 'radial_metropolis';
+  return 'coastal_promenade';
+}
+
+export function buildRandomSettlement(
+  xNorm: number,
+  yNorm: number,
+  keepLatitude: LatitudeZone,
+  nextIndex: number,
+  editingId: string | null,
+  localeMap: LocaleStore,
+  isInitial = false,
+  forcedTier?: 'town' | 'city' | 'metropolis'
+): SettlementSeed {
+  const id = editingId || `c${String(nextIndex).padStart(2, '0')}`;
+  const pickedCity = DEV_CITY_POOL[Math.floor(Math.random() * DEV_CITY_POOL.length)];
+  const roll = Math.random();
+  const tier: 'town' | 'city' | 'metropolis' = forcedTier
+    ? forcedTier
+    : isInitial
+      ? 'city'
+      : roll < 0.42 ? 'town' : roll < 0.85 ? 'city' : 'metropolis';
+
+  const layout = getLayoutForTier(tier);
+  const baseSeed = Math.floor(10 + Math.random() * 900);
+  const districts: DistrictSeed[] = new Array();
+  const distLocs: Record<string, Record<LocaleCode, string>> = {};
+
+  if (tier === 'metropolis') {
+    const offsets = new Array({ x: -65, y: 0.9, z: 55 }, { x: 0, y: 1.7, z: 0 }, { x: 65, y: 1.0, z: -55 });
+    for (let i = 0; i < 3; i++) {
+      const dId = `${id}_d${i + 1}`;
+      const dEntry = DEV_DISTRICT_POOL[(baseSeed + i) % DEV_DISTRICT_POOL.length];
+      distLocs[dId] = { en: dEntry.en, ru: dEntry.ru };
+      districts.push({
+        id: dId,
+        name: dEntry.en,
+        population: 10000 + Math.floor(Math.random() * 9000),
+        varietyRequired: i === 1 ? 4 : 3,
+        optimalIntervalSec: Number((1.8 + Math.random() * 1.2).toFixed(1)),
+        seed: baseSeed + i * 13,
+        layout,
+        launchPos: offsets[i],
+        maxHeight: 28 + Math.floor(Math.random() * 8),
+        density: 1.25
+      });
+    }
+  } else {
+    const isTown = tier === 'town';
+    const dId = `${id}_d1`;
+    const dEntry = DEV_DISTRICT_POOL[baseSeed % DEV_DISTRICT_POOL.length];
+    distLocs[dId] = { en: dEntry.en, ru: dEntry.ru };
+    districts.push({
+      id: dId,
+      name: dEntry.en,
+      population: isTown ? 1800 + Math.floor(Math.random() * 1400) : 5500 + Math.floor(Math.random() * 3200),
+      varietyRequired: isTown ? 1 : 2 + (baseSeed % 2),
+      optimalIntervalSec: Number((isTown ? 2.8 + Math.random() * 0.5 : 2.2 + Math.random() * 0.5).toFixed(1)),
+      seed: baseSeed,
+      layout,
+      launchPos: { x: 0, y: 0.8, z: 0 },
+      maxHeight: isTown ? 8 + (baseSeed % 4) : 15 + (baseSeed % 6),
+      density: isTown ? 0.65 : 0.85
+    });
+  }
+
+  localeMap[id] = { city: { en: pickedCity.en, ru: pickedCity.ru }, districts: distLocs };
+  registerDevCityLocale(id, localeMap[id].city, distLocs);
+
+  return { id, name: pickedCity.en, xNorm, yNorm, latitude: keepLatitude, tier, districts };
+}
+
+export function formatUtcBadge(xNorm: number): string {
+  const utc = getUtcOffsetFromX(xNorm);
+  return utc === 0 ? 'UTC' : utc > 0 ? `UTC+${utc}` : `UTC${utc}`;
+}
+
+================================================================================
+FILE: dev/editorModal.ts
+================================================================================
+import type { DistrictSeed, SettlementSeed } from '../data/planetMap';
+import { registerDevCityLocale, tCityName, tDistrictName, type LocaleCode } from '../i18n';
+import type { LatitudeZone } from '../types/world';
+import { DEV_DISTRICT_POOL } from './cityDictionary';
+import { buildRandomSettlement, getLayoutForTier, type LocaleStore } from './editorGenerator';
+
+export interface ModalCallbacks {
+  onSave: (saved: SettlementSeed) => void;
+  onDelete: () => void;
+  onClose: () => void;
+}
+
+export function renderEditorModal(
+  modalEl: HTMLElement,
+  draft: SettlementSeed,
+  xNorm: number,
+  yNorm: number,
+  editingId: string | null,
+  nextIndex: number,
+  utcStr: string,
+  detectedBiome: string,
+  localeMap: LocaleStore,
+  callbacks: ModalCallbacks
+): void {
+  const locEntry = localeMap[draft.id];
+  const ruCityName = locEntry?.city.ru || tCityName(draft.id, draft.name);
+
+  const districtsHtml = draft.districts.map((d, i) => {
+    const ruDist = locEntry?.districts[d.id]?.ru || tDistrictName(d.id, d.name);
+    return `
+      <div class="dev-district-row" data-idx="${i}">
+        <div class="dev-dist-head">
+          <span>Район #${i + 1}</span>
+          ${draft.districts.length > 1 ? `<button type="button" class="dev-del-dist" data-idx="${i}">✕</button>` : ''}
+        </div>
+        <div class="dev-dist-grid">
+          <label>Name (EN)<input class="d-name" type="text" value="${d.name}" /></label>
+          <label>Транслит (RU)<input class="d-name-ru" type="text" value="${ruDist}" /></label>
+          <label>Население<input class="d-pop" type="number" value="${d.population}" /></label>
+          <label>Салюты (1..4)<input class="d-var" type="number" min="1" max="4" value="${d.varietyRequired}" /></label>
+          <label>Интервал (с)<input class="d-int" type="number" step="0.1" value="${d.optimalIntervalSec}" /></label>
+          <label>X / Z<div style="display:flex;gap:3px"><input class="d-lx" type="number" value="${d.launchPos.x}" /><input class="d-lz" type="number" value="${d.launchPos.z}" /></div></label>
+        </div>
+      </div>`;
+  }).join('');
+
+  modalEl.innerHTML = `
+    <div class="dev-modal-card">
+      <div class="dev-modal-head">
+        <h3>${editingId ? 'Редактирование города' : 'Новый город'} • ${utcStr}</h3>
+        <button id="dev-rnd-btn" class="btn-fire" type="button">🎲 СГЕНЕРИРОВАТЬ ПАРАМЕТРЫ</button>
+      </div>
+      <div class="dev-meta-line">Координаты: x=${xNorm}, y=${yNorm} • Природный биом карты: <b>${detectedBiome}</b></div>
+      <div class="dev-grid">
+        <label>ID города<input id="dev-id" type="text" value="${draft.id}" /></label>
+        <label>Name (EN)<input id="dev-name" type="text" value="${draft.name}" /></label>
+        <label>Транслит (RU)<input id="dev-name-ru" type="text" value="${ruCityName}" /></label>
+        <label>Тип поселения
+          <select id="dev-tier">
+            <option value="town" ${draft.tier === 'town' ? 'selected' : ''}>Посёлок (town)</option>
+            <option value="city" ${draft.tier === 'city' ? 'selected' : ''}>Город (city)</option>
+            <option value="metropolis" ${draft.tier === 'metropolis' ? 'selected' : ''}>Мегаполис (metropolis)</option>
+          </select>
+        </label>
+        <label>Климатический пояс (авто, не рандомится)
+          <select id="dev-lat">
+            <option value="north" ${draft.latitude === 'north' ? 'selected' : ''}>Полярный (north)</option>
+            <option value="temperate" ${draft.latitude === 'temperate' ? 'selected' : ''}>Умеренный (temperate)</option>
+            <option value="south" ${draft.latitude === 'south' ? 'selected' : ''}>Экваториальный (south)</option>
+          </select>
+        </label>
+      </div>
+      <div class="dev-districts-wrap">
+        <div class="dev-districts-bar">
+          <span>Районы города (${draft.districts.length})</span>
+          <button id="dev-add-dist" class="btn-secondary" type="button">+ Добавить район</button>
+        </div>
+        <div class="dev-districts-list">${districtsHtml}</div>
+      </div>
+      <div class="dev-modal-actions">
+        ${editingId ? '<button id="dev-del-btn" class="btn-secondary" type="button">🗑 Удалить город</button>' : ''}
+        <button id="dev-cancel-btn" class="btn-secondary" type="button">Отмена</button>
+        <button id="dev-save-btn" class="btn-fire" type="button">✅ Сохранить на карту</button>
+      </div>
+    </div>
+  `;
+
+  bindModalEvents(modalEl, draft, xNorm, yNorm, editingId, nextIndex, utcStr, detectedBiome, localeMap, callbacks);
+}
+
+function readDraftFromForm(
+  modalEl: HTMLElement,
+  draft: SettlementSeed,
+  xNorm: number,
+  yNorm: number,
+  localeMap: LocaleStore
+): SettlementSeed {
+  const getVal = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLSelectElement).value;
+  const newId = getVal('dev-id').trim() || draft.id;
+  const newTier = getVal('dev-tier') as 'town' | 'city' | 'metropolis';
+  const newLat = getVal('dev-lat') as LatitudeZone;
+  const layout = getLayoutForTier(newTier);
+  const enCity = getVal('dev-name').trim() || draft.name;
+  const ruCity = getVal('dev-name-ru').trim() || enCity;
+  const distLocs: Record<string, Record<LocaleCode, string>> = {};
+
+  const rows = Array.from(modalEl.querySelectorAll('.dev-district-row'));
+  const updatedDistricts: DistrictSeed[] = rows.map((row, idx) => {
+    const prev = draft.districts[idx] || draft.districts[0];
+    const q = (cls: string) => (row.querySelector(cls) as HTMLInputElement).value;
+    const dId = `${newId}_d${idx + 1}`;
+    const dEn = q('.d-name').trim() || `District ${idx + 1}`;
+    const dRu = q('.d-name-ru').trim() || dEn;
+    distLocs[dId] = { en: dEn, ru: dRu };
+    return {
+      ...prev,
+      id: dId,
+      name: dEn,
+      population: Math.max(500, Number(q('.d-pop')) || 3000),
+      varietyRequired: Math.max(1, Math.min(4, Number(q('.d-var')) || 1)),
+      optimalIntervalSec: Math.max(1.0, Number(q('.d-int')) || 2.5),
+      layout,
+      launchPos: { x: Number(q('.d-lx')) || 0, y: prev.launchPos.y, z: Number(q('.d-lz')) || 0 }
+    };
+  });
+
+  localeMap[newId] = { city: { en: enCity, ru: ruCity }, districts: distLocs };
+  registerDevCityLocale(newId, localeMap[newId].city, distLocs);
+
+  return { id: newId, name: enCity, xNorm, yNorm, latitude: newLat, tier: newTier, districts: updatedDistricts };
+}
+
+function bindModalEvents(
+  modalEl: HTMLElement,
+  draft: SettlementSeed,
+  xNorm: number,
+  yNorm: number,
+  editingId: string | null,
+  nextIndex: number,
+  utcStr: string,
+  detectedBiome: string,
+  localeMap: LocaleStore,
+  callbacks: ModalCallbacks
+): void {
+  const rerender = (nextDraft: SettlementSeed) =>
+    renderEditorModal(modalEl, nextDraft, xNorm, yNorm, editingId, nextIndex, utcStr, detectedBiome, localeMap, callbacks);
+
+  document.getElementById('dev-rnd-btn')!.onclick = () => {
+    const keepLat = (document.getElementById('dev-lat') as HTMLSelectElement).value as LatitudeZone;
+    rerender(buildRandomSettlement(xNorm, yNorm, keepLat, nextIndex, editingId, localeMap, false));
+  };
+
+  document.getElementById('dev-tier')!.onchange = () => {
+    const current = readDraftFromForm(modalEl, draft, xNorm, yNorm, localeMap);
+    if (current.tier === 'metropolis' && current.districts.length < 3) {
+      current.districts = buildRandomSettlement(xNorm, yNorm, current.latitude, nextIndex, editingId, localeMap, false, 'metropolis').districts;
+    } else if (current.tier !== 'metropolis' && current.districts.length > 1) {
+      current.districts = new Array(current.districts[0]);
+    }
+    rerender(current);
+  };
+
+  document.getElementById('dev-add-dist')!.onclick = () => {
+    const current = readDraftFromForm(modalEl, draft, xNorm, yNorm, localeMap);
+    const nextIdx = current.districts.length;
+    const dEntry = DEV_DISTRICT_POOL[nextIdx % DEV_DISTRICT_POOL.length];
+    const dId = `${current.id}_d${nextIdx + 1}`;
+    if (localeMap[current.id]) localeMap[current.id].districts[dId] = { en: dEntry.en, ru: dEntry.ru };
+    current.districts.push({
+      id: dId, name: dEntry.en, population: 8000, varietyRequired: 3, optimalIntervalSec: 2.4,
+      seed: 50 + nextIdx * 17, layout: getLayoutForTier(current.tier),
+      launchPos: { x: nextIdx * 45 - 45, y: 1.0, z: 0 }, maxHeight: 24, density: 1.1
+    });
+    rerender(current);
+  };
+
+  modalEl.querySelectorAll('.dev-del-dist').forEach((btn) => {
+    (btn as HTMLButtonElement).onclick = () => {
+      const current = readDraftFromForm(modalEl, draft, xNorm, yNorm, localeMap);
+      current.districts.splice(Number((btn as HTMLElement).dataset.idx), 1);
+      rerender(current);
+    };
+  });
+
+  document.getElementById('dev-cancel-btn')!.onclick = () => callbacks.onClose();
+  const delBtn = document.getElementById('dev-del-btn');
+  if (delBtn) delBtn.onclick = () => callbacks.onDelete();
+  document.getElementById('dev-save-btn')!.onclick = () =>
+    callbacks.onSave(readDraftFromForm(modalEl, draft, xNorm, yNorm, localeMap));
+}
+
+================================================================================
+FILE: i18n.ts
+================================================================================
+import citiesEn from './data/locales/cities.en.json';
+import citiesRu from './data/locales/cities.ru.json';
+
+export type LocaleCode = 'ru' | 'en';
+
+interface CityLocaleBundle {
+  settlements: Record<string, string>;
+  districts: Record<string, string>;
+}
+
+const BUNDLES: Record<LocaleCode, CityLocaleBundle> = {
+  ru: citiesRu as CityLocaleBundle,
+  en: citiesEn as CityLocaleBundle
+};
+
+let currentLocale: LocaleCode = navigator.language.toLowerCase().startsWith('ru') ? 'ru' : 'en';
+
+export function getLocale(): LocaleCode {
+  return currentLocale;
+}
+
+export function setLocale(locale: LocaleCode): void {
+  currentLocale = locale;
+}
+
+export function registerDevCityLocale(
+  settlementId: string,
+  names: Record<LocaleCode, string>,
+  districts: Record<string, Record<LocaleCode, string>>
+): void {
+  BUNDLES.en.settlements[settlementId] = names.en;
+  BUNDLES.ru.settlements[settlementId] = names.ru;
+  for (const [dId, dNames] of Object.entries(districts)) {
+    BUNDLES.en.districts[dId] = dNames.en;
+    BUNDLES.ru.districts[dId] = dNames.ru;
+  }
+}
+
+export function tCityName(settlementId: string, fallback?: string): string {
+  if (settlementId === '__lang__') return currentLocale;
+  return BUNDLES[currentLocale]?.settlements[settlementId] || fallback || settlementId;
+}
+
+export function tDistrictName(districtId: string, fallback?: string): string {
+  return BUNDLES[currentLocale]?.districts[districtId] || fallback || districtId;
+}
+
+================================================================================
+FILE: main.ts
+================================================================================
+import './style.css';
+import { AudioSynth } from './audio/AudioSynth';
+import { PLANET_SETTLEMENTS } from './data/planetMap';
+import { MapEditor } from './dev/MapEditor';
+import { getLocale, setLocale, type LocaleCode } from './i18n';
+import { FireworkScene } from './scene3d/FireworkScene';
+import {
+  createInitialWorld,
+  registerManualLaunch,
+  stepEconomy
+} from './sim/FireworkEconomy';
+import {
+  getLightMultiplier,
+  getLocalHour,
+  isWeatherLocked,
+  updateWorldSim
+} from './sim/WorldSim';
+import type { WorldState } from './types/world';
+import { HudController } from './ui/HudController';
+import { MapInputHandler } from './ui/MapInputHandler';
+import { MapShader } from './ui/MapShader';
+
+const workspaceEl = document.getElementById('workspace')!;
+const mapViewportEl = document.getElementById('map-viewport')!;
+const mapGlCanvas = document.getElementById('map-gl-canvas') as HTMLCanvasElement;
+const sceneContainer = document.getElementById('scene3d-container')!;
+const backToMapBtn = document.getElementById('back-to-map-btn') as HTMLButtonElement | null;
+const mapPanelEl = document.getElementById('map-panel')!;
+const firePanelEl = document.getElementById('fire-panel')!;
+
+const state: WorldState = createInitialWorld(PLANET_SETTLEMENTS);
+const scene3d = new FireworkScene(sceneContainer);
+const mapShader = new MapShader(mapGlCanvas);
+const audio = new AudioSynth();
+
+const hud = new HudController(state, {
+  onSelectDistrictInScene: (dist, settlement) => {
+    scene3d.loadDistrict(dist.architecture, settlement.xNorm, settlement.yNorm);
+  }
+});
+
+const devEditor = import.meta.env.DEV ? new MapEditor(state, () => hud.refresh()) : null;
+
+const mapInput = new MapInputHandler(mapViewportEl, mapGlCanvas, state, mapShader, devEditor, {
+  onRefreshUI: () => hud.refresh(),
+  onEnterScene: () => switchView('scene3d')
+});
+
+function switchView(view: 'map' | 'scene3d'): void {
+  state.activeView = view;
+  if (view === 'map') {
+    workspaceEl.classList.remove('hidden');
+    mapViewportEl.classList.remove('hidden');
+    sceneContainer.classList.add('hidden');
+    mapPanelEl.classList.remove('hidden');
+    firePanelEl.classList.add('hidden');
+    backToMapBtn?.classList.add('hidden');
+    resize();
+  } else {
+    const s = hud.getSelectedSettlement();
+    const d = hud.getSelectedDistrict();
+    if (!s || !d) return;
+    workspaceEl.classList.add('hidden');
+    sceneContainer.classList.remove('hidden');
+    firePanelEl.classList.remove('hidden');
+    if (backToMapBtn) {
+      backToMapBtn.classList.remove('hidden');
+      backToMapBtn.disabled = false;
+      backToMapBtn.style.pointerEvents = 'auto';
+    }
+    scene3d.loadDistrict(d.architecture, s.xNorm, s.yNorm);
+    scene3d.resize();
+  }
+  hud.refresh();
+}
+
+const langSwitcherEl = document.getElementById('lang-switcher');
+if (langSwitcherEl) {
+  const syncLang = () => {
+    const active = getLocale();
+    langSwitcherEl.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.lang === active));
+  };
+  langSwitcherEl.querySelectorAll('button').forEach((btn) => {
+    btn.onclick = () => {
+      const next = btn.dataset.lang as LocaleCode;
+      if (!next || next === getLocale()) return;
+      setLocale(next);
+      syncLang();
+      hud.refresh();
+    };
+  });
+  syncLang();
+}
+
+function resize(): void {
+  const rect = mapViewportEl.getBoundingClientRect();
+  mapShader.resize(Math.max(1, Math.floor(rect.width)), Math.max(1, Math.floor(rect.height)));
+  scene3d.resize();
+}
+
+window.addEventListener('resize', resize);
+backToMapBtn?.addEventListener('click', () => switchView('map'));
+
+document.getElementById('enter-city-btn')?.addEventListener('click', () => {
+  const s = hud.getSelectedSettlement();
+  if (s && !isWeatherLocked(s)) switchView('scene3d');
+});
+
+function triggerManualFire(): void {
+  if (state.activeView !== 'scene3d') return;
+  const s = hud.getSelectedSettlement();
+  const d = hud.getSelectedDistrict();
+  if (!s || !d) return;
+  const allowLockedInDev = Boolean(devEditor && devEditor.enabled);
+  const launched = registerManualLaunch(
+    state,
+    s.id,
+    d.id,
+    state.selectedShell,
+    performance.now() * 0.001,
+    allowLockedInDev
+  );
+  if (!launched) return;
+  scene3d.launch(state.selectedShell);
+  audio.playLaunch();
+  hud.refresh();
+}
+
+const fireBtnEl = document.getElementById('launch-btn');
+if (fireBtnEl) {
+  fireBtnEl.onclick = triggerManualFire;
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && !e.repeat) {
+    const tag = (e.target as HTMLElement)?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    e.preventDefault();
+    triggerManualFire();
+  }
+});
+
+let lastFrame = performance.now();
+function loop(now: number): void {
+  const dt = Math.min(0.1, (now - lastFrame) * 0.001);
+  const elapsed = now * 0.001;
+  lastFrame = now;
+
+  updateWorldSim(state, dt, elapsed);
+  stepEconomy(state, dt, elapsed, () => {
+    if (state.activeView === 'scene3d') scene3d.launch(state.selectedShell);
+  });
+
+  if (state.activeView === 'map') {
+    mapShader.render(state, elapsed, mapInput.popupSettlementId);
+  } else {
+    const s = hud.getSelectedSettlement();
+    const d = hud.getSelectedDistrict();
+    if (s && d) {
+      const localH = getLocalHour(state, s.xNorm);
+      scene3d.setEnvironment(getLightMultiplier(localH), s.latitude, localH, s.yNorm);
+      scene3d.updateAndRender(dt, elapsed, () => audio.playExplosion());
+    }
+  }
+
+  hud.updateJoyCounter(elapsed);
+  requestAnimationFrame(loop);
+}
+
+resize();
+hud.refresh();
+requestAnimationFrame(loop);
+
+================================================================================
+FILE: scene3d/CityBuilder.ts
+================================================================================
+import { CITY_BLUEPRINTS } from '../data/cityBlueprints';
+import type { BiomeSample } from '../data/planetMap';
+import type { BuildingZoneSpec, CityBlueprint, DistrictArchitecture } from '../types/world';
+
+export interface CityMeshData {
+  pos: Float32Array;
+  norm: Float32Array;
+  col: Float32Array;
+  count: number;
+}
+
+type TriFn = (
+  x1: number, y1: number, z1: number,
+  x2: number, y2: number, z2: number,
+  x3: number, y3: number, z3: number,
+  r: number, g: number, b: number
+) => void;
+
+interface RoadSeg {
+  x1: number;
+  z1: number;
+  x2: number;
+  z2: number;
+  halfW: number;
+}
+
+class CityContext {
+  roads: RoadSeg[] = new Array();
+  buildings: { x: number; z: number; r: number }[] = new Array();
+
+  constructor(
+    readonly pushTri: TriFn,
+    readonly launchPos: { x: number; y: number; z: number }
+  ) {}
+
+  addRoad(x1: number, z1: number, x2: number, z2: number, halfW: number): void {
+    this.roads.push({ x1, z1, x2, z2, halfW });
+    pushRoad(this.pushTri, x1, z1, x2, z2, halfW);
+  }
+
+  canPlace(cx: number, cz: number, wx: number, wz: number): boolean {
+    const tightR = Math.min(wx, wz) + 0.35;
+    const overlapR = Math.max(wx, wz) * 0.72 + 0.4;
+    if (Math.hypot(cx - this.launchPos.x, cz - this.launchPos.z) < overlapR + 5.8) return false;
+    for (const b of this.buildings) {
+      if (Math.hypot(cx - b.x, cz - b.z) < overlapR + b.r) return false;
+    }
+    for (const seg of this.roads) {
+      const dx = seg.x2 - seg.x1;
+      const dz = seg.z2 - seg.z1;
+      const lenSq = dx * dx + dz * dz || 1;
+      const t = Math.max(0, Math.min(1, ((cx - seg.x1) * dx + (cz - seg.z1) * dz) / lenSq));
+      if (Math.hypot(cx - (seg.x1 + t * dx), cz - (seg.z1 + t * dz)) < seg.halfW + tightR + 0.35) return false;
+    }
+    return true;
+  }
+
+  tryBuilding(seed: number, cx: number, cz: number, wx: number, wz: number, h: number, yaw: number): void {
+    if (!this.canPlace(cx, cz, wx, wz)) return;
+    this.buildings.push({ x: cx, z: cz, r: Math.max(wx, wz) * 0.72 + 0.4 });
+    addBuilding(this.pushTri, seed, cx, cz, wx, wz, h, yaw);
+  }
+}
+
+export function buildDistrictMesh(arch: DistrictArchitecture, sample: BiomeSample): CityMeshData {
+  const pos: number[] = new Array();
+  const norm: number[] = new Array();
+  const col: number[] = new Array();
+  const pushTri: TriFn = (x1, y1, z1, x2, y2, z2, x3, y3, z3, r, g, b) => {
+    const ux = x2 - x1, uy = y2 - y1, uz = z2 - z1;
+    const vx = x3 - x1, vy = y3 - y1, vz = z3 - z1;
+    let nx = uy * vz - uz * vy;
+    let ny = uz * vx - ux * vz;
+    let nz = ux * vy - uy * vx;
+    const len = Math.hypot(nx, ny, nz) || 1;
+    nx /= len; ny /= len; nz /= len;
+    if (Math.abs(ny) > 0.98) { nx = 0; ny = 1; nz = 0; }
+    pos.push(x1, y1, z1, x2, y2, z2, x3, y3, z3);
+    norm.push(nx, ny, nz, nx, ny, nz, nx, ny, nz);
+    col.push(r, g, b, 1, r, g, b, 1, r, g, b, 1);
+  };
+
+  const { r: gr, g: gg, b: gb } = sample.groundRgb;
+  const span = 700;
+  pushTri(-span, 0, -span, span, 0, -span, span, 0, span, gr, gg, gb);
+  pushTri(-span, 0, -span, span, 0, span, -span, 0, span, gr, gg, gb);
+  buildBiomeSurroundings(pushTri, arch.seed, sample);
+
+  const ctx = new CityContext(pushTri, arch.launchPos);
+  const blueprint = arch.cityId ? CITY_BLUEPRINTS[arch.cityId] : undefined;
+  if (blueprint) {
+    renderBlueprint(ctx, blueprint);
+  } else if (arch.layout === 'village') {
+    buildVillage(ctx, arch);
+  } else if (arch.layout === 'coastal_promenade') {
+    buildCoastal(ctx, arch);
+  } else if (arch.layout === 'northern_fortress') {
+    buildNorthernTown(ctx, arch);
+  } else {
+    buildRadialMetropolis(ctx, arch);
+  }
+
+  buildLaunchPad(pushTri, arch.launchPos.x, arch.launchPos.y, arch.launchPos.z);
+  return { pos: new Float32Array(pos), norm: new Float32Array(norm), col: new Float32Array(col), count: pos.length / 3 };
+}
+
+function renderBlueprint(ctx: CityContext, bp: CityBlueprint): void {
+  for (const w of bp.water) {
+    ctx.pushTri(w.x1, 0.02, w.z1, w.x2, 0.02, w.z1, w.x2, 0.02, w.z2, 0.02, 0.09, 0.19);
+    ctx.pushTri(w.x1, 0.02, w.z1, w.x2, 0.02, w.z2, w.x1, 0.02, w.z2, 0.02, 0.09, 0.19);
+  }
+  for (const r of bp.roads) {
+    for (let i = 0; i < r.points.length - 1; i++) {
+      const p1 = r.points.at(i)!, p2 = r.points.at(i + 1)!;
+      ctx.addRoad(p1.x, p1.z, p2.x, p2.z, r.halfW);
+    }
+  }
+  let idx = 0;
+  for (const zone of bp.zones) {
+    idx = populateZone(ctx, bp, zone, idx);
+  }
+}
+
+function pushRoad(pushTri: TriFn, x1: number, z1: number, x2: number, z2: number, halfW: number): void {
+  const dx = x2 - x1;
+  const dz = z2 - z1;
+  const len = Math.hypot(dx, dz) || 1;
+  const nx = (-dz / len) * halfW;
+  const nz = (dx / len) * halfW;
+  const y = 0.05;
+  pushTri(x1 - nx, y, z1 - nz, x1 + nx, y, z1 + nz, x2 + nx, y, z2 + nz, 0.09, 0.12, 0.18);
+  pushTri(x1 - nx, y, z1 - nz, x2 + nx, y, z2 + nz, x2 - nx, y, z2 - nz, 0.09, 0.12, 0.18);
+
+  const lx = (-dz / len) * 0.2;
+  const lz = (dx / len) * 0.2;
+  pushTri(x1 - lx, y + 0.02, z1 - lz, x1 + lx, y + 0.02, z1 + lz, x2 + lx, y + 0.02, z2 + lz, 0.85, 0.72, 0.42);
+  pushTri(x1 - lx, y + 0.02, z1 - lz, x2 + lx, y + 0.02, z2 + lz, x2 - lx, y + 0.02, z2 - lz, 0.85, 0.72, 0.42);
+}
+
+function buildLaunchPad(pushTri: TriFn, lx: number, ly: number, lz: number): void {
+  const r = 3.2;
+  const h = Math.max(0.4, ly);
+  pushTri(lx - r, 0, lz + r, lx + r, 0, lz + r, lx + r, h, lz + r, 0.22, 0.26, 0.34);
+  pushTri(lx - r, 0, lz + r, lx + r, h, lz + r, lx - r, h, lz + r, 0.22, 0.26, 0.34);
+  pushTri(lx + r, 0, lz - r, lx - r, 0, lz - r, lx - r, h, lz - r, 0.18, 0.22, 0.3);
+  pushTri(lx + r, 0, lz - r, lx - r, h, lz - r, lx + r, h, lz - r, 0.18, 0.22, 0.3);
+  pushTri(lx - r, h, lz + r, lx + r, h, lz + r, lx + r, h, lz - r, 0.3, 0.35, 0.45);
+  pushTri(lx - r, h, lz + r, lx + r, h, lz - r, lx - r, h, lz - r, 0.3, 0.35, 0.45);
+}
+
+function addPyramid(
+  pushTri: TriFn,
+  cx: number, cz: number,
+  rx: number, rz: number, h: number,
+  r: number, g: number, b: number
+): void {
+  const topY = h;
+  pushTri(cx - rx, 0, cz, cx, 0, cz + rz, cx, topY, cz, r * 1.08, g * 1.08, b * 1.08);
+  pushTri(cx, 0, cz + rz, cx + rx, 0, cz, cx, topY, cz, r * 0.92, g * 0.92, b * 0.92);
+  pushTri(cx + rx, 0, cz, cx, 0, cz - rz, cx, topY, cz, r * 0.78, g * 0.78, b * 0.78);
+  pushTri(cx, 0, cz - rz, cx - rx, 0, cz, cx, topY, cz, r * 0.96, g * 0.96, b * 0.96);
+}
+
+function buildBiomeSurroundings(pushTri: TriFn, seed: number, sample: BiomeSample): void {
+  if (sample.mountainFactor > 0.3) {
+    for (let i = 0; i < 26; i++) {
+      const ang = (i / 26) * Math.PI * 2 + Math.sin(seed + i) * 0.08;
+      const ringR = 490 + Math.cos(seed * 1.7 + i * 2.3) * 45;
+      const h = (38 + Math.abs(Math.sin(seed + i * 3.7)) * 56) * sample.mountainFactor;
+      const spread = 58 + (i % 4) * 18;
+      const mr = sample.biome === 'snow' ? 0.28 : 0.14;
+      const mg = sample.biome === 'snow' ? 0.34 : 0.16;
+      const mb = sample.biome === 'snow' ? 0.42 : 0.21;
+      addPyramid(pushTri, Math.cos(ang) * ringR, Math.sin(ang) * ringR, spread, spread, h, mr, mg, mb);
+    }
+  }
+
+  for (let i = 0; i < 64; i++) {
+    const h1 = Math.abs(Math.sin((seed + 1) * 19.3 + i * 47.1));
+    const h2 = Math.abs(Math.cos((seed + 1) * 31.7 + i * 29.3));
+    const ang = h1 * Math.PI * 2;
+    const dist = 245 + h2 * 195;
+    const px = Math.cos(ang) * dist;
+    const pz = Math.sin(ang) * dist;
+
+    if (sample.biome === 'forest' || sample.biome === 'coastal') {
+      addPyramid(pushTri, px, pz, 1.9, 1.9, 5.5 + (i % 4) * 1.8, 0.04, 0.14, 0.07);
+    } else if (sample.biome === 'desert') {
+      addPyramid(pushTri, px, pz, 14, 9, 2.8 + (i % 3) * 1.3, 0.30, 0.24, 0.14);
+    } else if (sample.biome === 'snow') {
+      addPyramid(pushTri, px, pz, 6.5, 5.5, 2.6 + (i % 3) * 1.2, 0.26, 0.33, 0.43);
+    }
+  }
+}
+
+function addBuilding(
+  pushTri: TriFn, seed: number,
+  cx: number, cz: number, wx: number, wz: number, h: number, yaw: number
+): void {
+  const cos = Math.cos(yaw);
+  const sin = Math.sin(yaw);
+  const rot = (lx: number, ly: number, lz: number): number[] =>
+    new Array(cx + lx * cos - lz * sin, ly, cz + lx * sin + lz * cos);
+
+  const p0 = rot(-wx, 0, wz), p1 = rot(wx, 0, wz), p2 = rot(wx, h, wz), p3 = rot(-wx, h, wz);
+  const p4 = rot(wx, 0, -wz), p5 = rot(-wx, 0, -wz), p6 = rot(-wx, h, -wz), p7 = rot(wx, h, -wz);
+
+  const quad = (a: number[], b: number[], c: number[], d: number[], r: number, g: number, bl: number) => {
+    pushTri(a.at(0)!, a.at(1)!, a.at(2)!, b.at(0)!, b.at(1)!, b.at(2)!, c.at(0)!, c.at(1)!, c.at(2)!, r, g, bl);
+    pushTri(a.at(0)!, a.at(1)!, a.at(2)!, c.at(0)!, c.at(1)!, c.at(2)!, d.at(0)!, d.at(1)!, d.at(2)!, r, g, bl);
+  };
+
+  const tint = ((seed % 5) - 2) * 0.012;
+  quad(p0, p1, p2, p3, 0.08 + tint, 0.12 + tint, 0.2 + tint * 1.4);
+  quad(p4, p5, p6, p7, 0.06 + tint, 0.09 + tint, 0.16 + tint * 1.4);
+  quad(p1, p4, p7, p2, 0.07 + tint, 0.11 + tint, 0.18 + tint * 1.4);
+  quad(p5, p0, p3, p6, 0.07 + tint, 0.11 + tint, 0.18 + tint * 1.4);
+  quad(p3, p2, p7, p6, 0.05 + tint, 0.08 + tint, 0.14 + tint);
+
+  const isTower = Math.abs(wx - wz) < 0.8;
+  if (isTower && h > 14 && seed % 3 === 0) {
+    const rwx = wx * 0.56, rwz = wz * 0.56, rh = h + 2.4 + (seed % 4) * 0.7;
+    const r0 = rot(-rwx, h, rwz), r1 = rot(rwx, h, rwz), r2 = rot(rwx, rh, rwz), r3 = rot(-rwx, rh, rwz);
+    const r4 = rot(rwx, h, -rwz), r5 = rot(-rwx, h, -rwz), r6 = rot(-rwx, rh, -rwz), r7 = rot(rwx, rh, -rwz);
+    quad(r0, r1, r2, r3, 0.1, 0.14, 0.23);
+    quad(r4, r5, r6, r7, 0.08, 0.11, 0.19);
+    quad(r1, r4, r7, r2, 0.09, 0.13, 0.21);
+    quad(r5, r0, r3, r6, 0.09, 0.13, 0.21);
+    quad(r3, r2, r7, r6, 0.07, 0.1, 0.17);
+  }
+  addFacadeWindows(quad, rot, seed, wx, wz, h);
+}
+
+function addFacadeWindows(
+  quad: (a: number[], b: number[], c: number[], d: number[], r: number, g: number, bl: number) => void,
+  rot: (lx: number, ly: number, lz: number) => number[],
+  seed: number, wx: number, wz: number, h: number
+): void {
+  const floors = Math.floor((h - 1.5) / 1.35);
+  const colsX = Math.max(2, Math.floor((wx * 2) / 0.85));
+  const colsZ = Math.max(2, Math.floor((wz * 2) / 0.85));
+  const winW = 0.14;
+  const winH = 0.24;
+  const eps = 0.05;
+
+  for (let f = 0; f < floors; f++) {
+    const wy = 1.3 + f * 1.35;
+    for (let side = 0; side < 4; side++) {
+      const isFB = side === 0 || side === 1;
+      const cols = isFB ? colsX : colsZ;
+      const span = isFB ? wx : wz;
+      for (let c = 0; c < cols; c++) {
+        const u = -span + ((c + 0.5) / cols) * (span * 2);
+        const hash = Math.abs(Math.sin((seed + 1) * 73.1 + f * 19.7 + c * 41.3 + side * 13.9));
+        const isLit = hash >= 0.86;
+        const warm = hash > 0.915;
+        const r = isLit ? (warm ? 1.0 : 0.76) : 0.30;
+        const g = isLit ? (warm ? 0.82 : 0.89) : 0.43;
+        const b = isLit ? (warm ? 0.42 : 1.0) : 0.62;
+
+        if (side === 0) quad(rot(u - winW, wy, wz + eps), rot(u + winW, wy, wz + eps), rot(u + winW, wy + winH, wz + eps), rot(u - winW, wy + winH, wz + eps), r, g, b);
+        else if (side === 1) quad(rot(u + winW, wy, -wz - eps), rot(u - winW, wy, -wz - eps), rot(u - winW, wy + winH, -wz - eps), rot(u + winW, wy + winH, -wz - eps), r, g, b);
+        else if (side === 2) quad(rot(wx + eps, wy, u + winW), rot(wx + eps, wy, u - winW), rot(wx + eps, wy + winH, u - winW), rot(wx + eps, wy + winH, u + winW), r, g, b);
+        else quad(rot(-wx - eps, wy, u - winW), rot(-wx - eps, wy, u + winW), rot(-wx - eps, wy + winH, u + winW), rot(-wx - eps, wy + winH, u - winW), r, g, b);
+      }
+    }
+  }
+}
+
+function placeStyledBuilding(
+  ctx: CityContext,
+  bp: CityBlueprint,
+  zone: BuildingZoneSpec,
+  idx: number,
+  cx: number,
+  cz: number,
+  yaw: number
+): void {
+  for (const w of bp.water) {
+    if (cx > w.x1 - 3 && cx < w.x2 + 3 && cz > w.z1 - 3 && cz < w.z2 + 3) return;
+  }
+  const spanH = Math.max(1, zone.maxHeight - zone.minHeight);
+  const h = zone.minHeight + ((idx * 7 + bp.seed) % spanH);
+  let wx = 2.2;
+  let wz = 2.2;
+  if (zone.buildingStyle === 'cottages') {
+    wx = 3.1; wz = 2.0;
+  } else if (zone.buildingStyle === 'panels') {
+    wx = 1.8; wz = 5.0 + (idx % 2) * 0.9;
+  } else if (zone.buildingStyle === 'skyscrapers') {
+    wx = 2.4; wz = 2.6;
+  } else if (zone.buildingStyle === 'mixed') {
+    const isPanel = idx % 3 !== 0;
+    wx = isPanel ? 1.8 : 2.3;
+    wz = isPanel ? 4.8 : 2.3;
+  }
+  const finalH = zone.buildingStyle === 'mixed' && idx % 3 !== 0 ? Math.min(10.5, h) : h;
+  ctx.tryBuilding(bp.seed + idx, cx, cz, wx, wz, finalH, yaw);
+}
+
+function populateZone(ctx: CityContext, bp: CityBlueprint, zone: BuildingZoneSpec, startIdx: number): number {
+  let idx = startIdx;
+  if (zone.kind === 'ring' && zone.center && zone.radius) {
+    const startA = zone.startAngle ?? 0;
+    const endA = zone.endAngle ?? Math.PI * 2;
+    const arcLen = Math.abs(endA - startA) * zone.radius;
+    const count = Math.max(4, Math.floor(arcLen / zone.step));
+    for (let k = 0; k < count; k++) {
+      const a = startA + (k / count) * (endA - startA);
+      placeStyledBuilding(ctx, bp, zone, idx++, zone.center.x + Math.cos(a) * zone.radius, zone.center.z + Math.sin(a) * zone.radius, a);
+    }
+  } else if (zone.kind === 'along_roads') {
+    const off = zone.offsetFromRoad ?? 7.0;
+    for (const r of bp.roads) {
+      for (let i = 0; i < r.points.length - 1; i++) {
+        const p1 = r.points.at(i)!, p2 = r.points.at(i + 1)!;
+        const len = Math.hypot(p2.x - p1.x, p2.z - p1.z) || 1;
+        const yaw = Math.atan2(p2.z - p1.z, p2.x - p1.x);
+        const steps = Math.max(1, Math.floor(len / zone.step));
+        for (let s = 0; s < steps; s++) {
+          const t = (s + 0.5) / steps;
+          const bx = p1.x + (p2.x - p1.x) * t, bz = p1.z + (p2.z - p1.z) * t;
+          for (const side of new Array(-1, 1)) {
+            placeStyledBuilding(ctx, bp, zone, idx++, bx - Math.sin(yaw) * off * side, bz + Math.cos(yaw) * off * side, yaw + Math.PI * 0.5);
+          }
+        }
+      }
+    }
+  } else if (zone.kind === 'grid' && zone.bounds) {
+    const b = zone.bounds;
+    const yaw = zone.yaw ?? 0;
+    for (let x = b.x1; x <= b.x2; x += zone.step) {
+      for (let z = b.z1; z <= b.z2; z += zone.step) {
+        placeStyledBuilding(ctx, bp, zone, idx++, x, z, yaw);
+      }
+    }
+  }
+  return idx;
+}
+
+function buildVillage(ctx: CityContext, arch: DistrictArchitecture): void {
+  const pts = new Array(-90, -24, -45, -10, 0, 8, 45, 2, 95, -18);
+  for (let i = 0; i < pts.length - 2; i += 2) {
+    const x1 = pts.at(i)!, z1 = pts.at(i + 1)!, x2 = pts.at(i + 2)!, z2 = pts.at(i + 3)!;
+    ctx.addRoad(x1, z1, x2, z2, 2.0);
+    const yaw = Math.atan2(z2 - z1, x2 - x1);
+    for (let s = 0; s < 5; s++) {
+      const bx = x1 + (x2 - x1) * ((s + 0.5) / 5), bz = z1 + (z2 - z1) * ((s + 0.5) / 5);
+      const side = s % 2 === 0 ? 1 : -1;
+      ctx.tryBuilding(arch.seed + i * 10 + s, bx - Math.sin(yaw) * 9.5 * side, bz + Math.cos(yaw) * 9.5 * side, 3.2, 2.0, 4.2 + (s % 3) * 1.4, yaw);
+    }
+  }
+}
+
+function buildCoastal(ctx: CityContext, arch: DistrictArchitecture): void {
+  ctx.pushTri(-700, 0.02, 14, 700, 0.02, 14, 700, 0.02, 700, 0.02, 0.07, 0.16);
+  ctx.pushTri(-700, 0.02, 14, 700, 0.02, 700, -700, 0.02, 700, 0.02, 0.07, 0.16);
+  ctx.addRoad(-120, 10, 120, 10, 2.5);
+  ctx.addRoad(-120, -22, 120, -22, 2.1);
+  let idx = 0;
+  for (let x = -95; x <= 95; x += 13) {
+    for (let row = 0; row < 3; row++) {
+      const isSlab = idx % 2 === 0;
+      ctx.tryBuilding(arch.seed + idx++, x, -6 - row * 16, isSlab ? 4.8 : 2.5, 2.2, isSlab ? 6.5 + (idx % 4) * 1.4 : 11 + row * 4 + ((idx * 5) % arch.maxHeight), row * 0.08);
+    }
+  }
+}
+
+function buildNorthernTown(ctx: CityContext, arch: DistrictArchitecture): void {
+  for (let s = 0; s < 6; s++) {
+    const a1 = (s / 6) * Math.PI * 2 + 0.25, a2 = ((s + 1) / 6) * Math.PI * 2 + 0.25;
+    ctx.addRoad(Math.cos(a1) * 28, Math.sin(a1) * 28, Math.cos(a2) * 28, Math.sin(a2) * 28, 2.2);
+    ctx.addRoad(Math.cos(a1) * 56, Math.sin(a1) * 56, Math.cos(a2) * 56, Math.sin(a2) * 56, 2.0);
+  }
+  let idx = 0;
+  for (let ring = 0; ring < 2; ring++) {
+    const rad = 36 + ring * 26, count = 14 + ring * 6;
+    for (let k = 0; k < count; k++) {
+      const ang = (k / count) * Math.PI * 2 + 0.1;
+      const isP = idx % 3 !== 0;
+      ctx.tryBuilding(arch.seed + idx++, Math.cos(ang) * rad, Math.sin(ang) * rad, 2.0, isP ? 5.2 : 2.2, isP ? 6.0 + (idx % 5) * 1.2 : 12 + ((idx * 7) % arch.maxHeight), -ang);
+    }
+  }
+}
+
+function buildRadialMetropolis(ctx: CityContext, arch: DistrictArchitecture): void {
+  for (const rad of new Array(22, 46, 70, 94)) {
+    for (let s = 0; s < 32; s++) {
+      const a1 = (s / 32) * Math.PI * 2, a2 = ((s + 1) / 32) * Math.PI * 2;
+      ctx.addRoad(Math.cos(a1) * rad, Math.sin(a1) * rad, Math.cos(a2) * rad, Math.sin(a2) * rad, 2.2);
+    }
+  }
+  let idx = 0;
+  for (let band = 0; band < 3; band++) {
+    const rad = 31 + band * 24, count = Math.floor((2 * Math.PI * rad) / 10.5);
+    for (let k = 0; k < count; k++) {
+      const ang = (k / count) * Math.PI * 2 + band * 0.21;
+      const isL = (idx + band) % 3 !== 0;
+      ctx.tryBuilding(arch.seed + idx++, Math.cos(ang) * rad, Math.sin(ang) * rad, isL ? 1.8 : 2.3, isL ? 5.6 + (idx % 3) * 1.4 : 2.3, isL ? 6.2 + ((idx + band) % 5) * 1.3 : 14 + ((idx * 11 + arch.seed * 3) % arch.maxHeight), -ang);
+    }
+  }
+}
+
+================================================================================
+FILE: scene3d/FireworkScene.ts
+================================================================================
+import { sampleBiomeAt, type BiomeSample } from '../data/planetMap';
+import type { ShellId } from '../types/fireworks';
+import type { DistrictArchitecture, LatitudeZone } from '../types/world';
+import { buildDistrictMesh } from './CityBuilder';
+import { ParticleSystem3D } from './ParticleSystem3D';
+
+export class FireworkScene {
+  private canvas: HTMLCanvasElement;
+  private gl: WebGLRenderingContext;
+  private program: WebGLProgram;
+  private posBuf: WebGLBuffer;
+  private normBuf: WebGLBuffer;
+  private colBuf: WebGLBuffer;
+
+  private uMvpLoc: WebGLUniformLocation;
+  private uBurstPosLoc: WebGLUniformLocation;
+  private uBurstColLoc: WebGLUniformLocation;
+
+  private cityPos: Float32Array;
+  private cityNorm: Float32Array;
+  private cityCol: Float32Array;
+  private cityVertCount = 0;
+
+  private skyRgb = new Array(0.02, 0.04, 0.08);
+  private dayFactor = 0;
+  private sunDir = new Array(0.3, 0.85, 0.4);
+  private burstPos = new Array(0, 0, 0);
+  private burstCol = new Array(0, 0, 0);
+  private burstIntensity = 0;
+
+  private particles = new ParticleSystem3D();
+  private rockets: {
+    x: number;
+    y: number;
+    z: number;
+    vx: number;
+    vy: number;
+    vz: number;
+    timer: number;
+    trailTimer: number;
+    shellId: ShellId;
+  }[] = new Array();
+  private launchOrigin = { x: 0, y: 1.0, z: 0 };
+
+  private camYaw = 0.55;
+  private camPitch = 0.42;
+  private camDist = 68;
+  private lookTarget = new Array(0, 22, 0);
+  private dragging = false;
+  private lastX = 0;
+  private lastY = 0;
+
+  constructor(container: HTMLElement) {
+    this.canvas = document.createElement('canvas');
+    container.appendChild(this.canvas);
+    const gl = this.canvas.getContext('webgl', { antialias: true });
+    if (!gl) throw new Error('WebGL не поддерживается');
+    this.gl = gl;
+
+    const vsSrc = `
+      precision mediump float;
+      attribute vec3 aPos;
+      attribute vec3 aNorm;
+      attribute vec4 aCol;
+      uniform mat4 uMvp;
+      uniform float uPointSize;
+      uniform float uDayFactor;
+      uniform vec3 uSunDir;
+      uniform vec3 uBurstPos;
+      uniform vec3 uBurstCol;
+      varying vec4 vCol;
+      varying float vIsPoint;
+      varying vec2 vWorldXZ;
+      void main() {
+        gl_Position = uMvp * vec4(aPos, 1.0);
+        float dist = max(1.0, gl_Position.w);
+        gl_PointSize = clamp(uPointSize * (55.0 / dist), 1.5, 14.0);
+        vIsPoint = uPointSize;
+        vWorldXZ = aPos.xz;
+
+        vec3 baseCol = aCol.rgb;
+        if (uPointSize < 0.5) {
+          float lum = max(baseCol.r, max(baseCol.g, baseCol.b));
+          vec3 dayGlass = vec3(0.18, 0.27, 0.38);
+          if (lum > 0.75) {
+            baseCol = mix(baseCol, dayGlass, smoothstep(0.25, 0.75, uDayFactor));
+          } else if (lum > 0.52) {
+            vec3 nightGlass = vec3(0.03, 0.05, 0.09);
+            baseCol = mix(nightGlass, dayGlass, smoothstep(0.25, 0.75, uDayFactor));
+          } else {
+            vec3 n = normalize(aNorm);
+            float ndotl = max(0.0, dot(n, normalize(uSunDir)));
+            float sunElev = clamp(uSunDir.y, 0.0, 1.0);
+            float directLight = ndotl * (0.45 + 0.85 * sunElev);
+            float dayShade = mix(0.65, 2.35, directLight) * uDayFactor;
+            float nightAmbient = mix(1.0, 0.32, uDayFactor);
+            vec3 warmSun = vec3(1.05, 0.99, 0.90) * directLight * uDayFactor * 0.08;
+            baseCol = baseCol * (nightAmbient + dayShade) + warmSun;
+          }
+        }
+
+        float dBurst = length(aPos - uBurstPos);
+        float glow = max(0.0, 1.0 - dBurst / 95.0) * (1.0 - uDayFactor * 0.65);
+        vCol = vec4(baseCol + uBurstCol * glow * 0.55, aCol.a);
+      }
+    `;
+
+    const fsSrc = `
+      precision mediump float;
+      varying vec4 vCol;
+      varying float vIsPoint;
+      varying vec2 vWorldXZ;
+      uniform vec3 uSkyCol;
+      void main() {
+        if (vIsPoint > 0.5) {
+          vec2 c = gl_PointCoord - vec2(0.5);
+          float r = dot(c, c);
+          if (r > 0.25) discard;
+          float soft = 1.0 - r * 3.6;
+          gl_FragColor = vec4(vCol.rgb, vCol.a * soft);
+        } else {
+          float horizDist = length(vWorldXZ);
+          float fogFactor = clamp((horizDist - 260.0) / 380.0, 0.0, 1.0);
+          vec3 finalRgb = mix(vCol.rgb, uSkyCol, fogFactor);
+          gl_FragColor = vec4(finalRgb, vCol.a);
+        }
+      }
+    `;
+
+    this.program = this.createProgram(vsSrc, fsSrc);
+    this.posBuf = gl.createBuffer()!;
+    this.normBuf = gl.createBuffer()!;
+    this.colBuf = gl.createBuffer()!;
+    this.uMvpLoc = gl.getUniformLocation(this.program, 'uMvp')!;
+    this.uBurstPosLoc = gl.getUniformLocation(this.program, 'uBurstPos')!;
+    this.uBurstColLoc = gl.getUniformLocation(this.program, 'uBurstCol')!;
+
+    const defaultArch: DistrictArchitecture = {
+      seed: 1,
+      layout: 'village',
+      launchPos: { x: 0, y: 0.6, z: 0 },
+      maxHeight: 12,
+      density: 1
+    };
+    const defaultBiome: BiomeSample = sampleBiomeAt(0.5, 0.5);
+    const city = buildDistrictMesh(defaultArch, defaultBiome);
+    this.cityPos = city.pos;
+    this.cityNorm = city.norm;
+    this.cityCol = city.col;
+    this.cityVertCount = city.count;
+
+    this.bindCameraControls(this.canvas);
+    this.resize();
+  }
+
+  loadDistrict(arch: DistrictArchitecture, xNorm: number, yNorm: number): void {
+    const biome = sampleBiomeAt(xNorm, yNorm);
+    const city = buildDistrictMesh(arch, biome);
+    this.cityPos = city.pos;
+    this.cityNorm = city.norm;
+    this.cityCol = city.col;
+    this.cityVertCount = city.count;
+    this.launchOrigin = {
+      x: arch.launchPos.x,
+      y: arch.launchPos.y + 0.4,
+      z: arch.launchPos.z
+    };
+    this.lookTarget = new Array(arch.launchPos.x, 22, arch.launchPos.z);
+  }
+
+  setEnvironment(lightMult: number, latitude: LatitudeZone, localHour = 12, yNorm = 0.5): void {
+    const dayFactor = Math.max(0, Math.min(1, (1 - lightMult) / 0.8));
+    this.dayFactor = dayFactor;
+
+    const hourAngle = ((localHour - 12) / 12) * Math.PI;
+    const sunX = -Math.sin(hourAngle);
+    const sunY = Math.max(0.06, Math.cos(hourAngle));
+    const sunZ = (0.5 - yNorm) * 2.2;
+    const len = Math.hypot(sunX, sunY, sunZ) || 1;
+    this.sunDir = new Array(sunX / len, sunY / len, sunZ / len);
+
+    const baseR = latitude === 'north' ? 0.02 : 0.02;
+    const baseG = latitude === 'north' ? 0.06 : 0.04;
+    const baseB = latitude === 'south' ? 0.11 : 0.09;
+    this.skyRgb = new Array(
+      baseR + dayFactor * 0.44,
+      baseG + dayFactor * 0.66,
+      baseB + dayFactor * 0.86
+    );
+  }
+
+  launch(shellId: ShellId): void {
+    this.rockets.push({
+      x: this.launchOrigin.x,
+      y: this.launchOrigin.y + 0.5,
+      z: this.launchOrigin.z,
+      vx: (Math.random() - 0.5) * 6.5,
+      vy: 34 + Math.random() * 8,
+      vz: (Math.random() - 0.5) * 6.5,
+      timer: 1.15 + Math.random() * 0.25,
+      trailTimer: 0,
+      shellId
+    });
+  }
+
+  resize(): void {
+    const w = Math.max(1, this.canvas.parentElement?.clientWidth || window.innerWidth);
+    const h = Math.max(1, this.canvas.parentElement?.clientHeight || window.innerHeight);
+    this.canvas.width = w;
+    this.canvas.height = h;
+    this.gl.viewport(0, 0, w, h);
+  }
+
+  updateAndRender(dt: number, elapsed: number, onExplode?: () => void): void {
+    for (let i = this.rockets.length - 1; i >= 0; i--) {
+      const r = this.rockets[i];
+      r.x += r.vx * dt;
+      r.y += r.vy * dt;
+      r.z += r.vz * dt;
+      r.vy -= 9.5 * dt;
+      r.timer -= dt;
+      r.trailTimer += dt;
+      if (r.trailTimer >= 0.025) {
+        r.trailTimer = 0;
+        this.particles.spawnParticle(r.x, r.y, r.z, (Math.random() - 0.5) * 1.5, -2, (Math.random() - 0.5) * 1.5, 0xffaa44, 0.35, 0.94);
+      }
+      if (r.timer <= 0) {
+        const hex = this.particles.detonate(r.x, r.y, r.z, r.shellId);
+        this.burstPos = new Array(r.x, r.y, r.z);
+        this.burstCol = new Array(((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255);
+        this.burstIntensity = 1.0;
+        if (onExplode) onExplode();
+        this.rockets.splice(i, 1);
+      }
+    }
+
+    this.particles.update(dt, elapsed);
+    this.burstIntensity = Math.max(0, this.burstIntensity - dt * 1.4);
+
+    const gl = this.gl;
+    gl.clearColor(this.skyRgb[0], this.skyRgb[1], this.skyRgb[2], 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(this.program);
+
+    const mvp = this.computeMvp();
+    gl.uniformMatrix4fv(this.uMvpLoc, false, mvp);
+    gl.uniform3fv(this.uBurstPosLoc, this.burstPos);
+    gl.uniform3f(
+      this.uBurstColLoc,
+      this.burstCol[0] * this.burstIntensity,
+      this.burstCol[1] * this.burstIntensity,
+      this.burstCol[2] * this.burstIntensity
+    );
+    gl.uniform3f(gl.getUniformLocation(this.program, 'uSkyCol'), this.skyRgb[0], this.skyRgb[1], this.skyRgb[2]);
+    gl.uniform1f(gl.getUniformLocation(this.program, 'uDayFactor'), this.dayFactor);
+    gl.uniform3f(gl.getUniformLocation(this.program, 'uSunDir'), this.sunDir[0], this.sunDir[1], this.sunDir[2]);
+
+    const aPos = gl.getAttribLocation(this.program, 'aPos');
+    const aNorm = gl.getAttribLocation(this.program, 'aNorm');
+    const aCol = gl.getAttribLocation(this.program, 'aCol');
+    const uPointLoc = gl.getUniformLocation(this.program, 'uPointSize');
+
+    gl.uniform1f(uPointLoc, 0.0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.posBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, this.cityPos, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.normBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, this.cityNorm, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(aNorm);
+    gl.vertexAttribPointer(aNorm, 3, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.colBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, this.cityCol, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(aCol);
+    gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, this.cityVertCount);
+
+    gl.disableVertexAttribArray(aNorm);
+    gl.vertexAttrib3f(aNorm, 0, 1, 0);
+    gl.uniform1f(uPointLoc, 5.5);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.posBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, this.particles.positions, gl.DYNAMIC_DRAW);
+    gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.colBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, this.particles.colors, gl.DYNAMIC_DRAW);
+    gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, 0, 0);
+
+    gl.depthMask(false);
+    gl.drawArrays(gl.POINTS, 0, this.particles.positions.length / 3);
+    gl.depthMask(true);
+  }
+
+  private computeMvp(): Float32Array {
+    const aspect = this.canvas.width / Math.max(1, this.canvas.height);
+    const tx = this.lookTarget[0], ty = this.lookTarget[1], tz = this.lookTarget[2];
+    const ex = tx + Math.cos(this.camPitch) * Math.sin(this.camYaw) * this.camDist;
+    const ey = ty + Math.sin(this.camPitch) * this.camDist;
+    const ez = tz + Math.cos(this.camPitch) * Math.cos(this.camYaw) * this.camDist;
+
+    const proj = mat4Perspective((52 * Math.PI) / 180, aspect, 0.5, 950);
+    const view = mat4LookAt(new Array(ex, ey, ez), new Array(tx, ty, tz), new Array(0, 1, 0));
+    return mat4Multiply(proj, view);
+  }
+
+  private bindCameraControls(el: HTMLElement): void {
+    el.addEventListener('pointerdown', (e) => {
+      this.dragging = true;
+      this.lastX = e.clientX;
+      this.lastY = e.clientY;
+    });
+    window.addEventListener('pointerup', () => {
+      this.dragging = false;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!this.dragging) return;
+      const dx = e.clientX - this.lastX;
+      const dy = e.clientY - this.lastY;
+      this.lastX = e.clientX;
+      this.lastY = e.clientY;
+      this.camYaw -= dx * 0.007;
+      this.camPitch = Math.max(0.08, Math.min(1.25, this.camPitch + dy * 0.007));
+    });
+    el.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      this.camDist = Math.max(25, Math.min(180, this.camDist + e.deltaY * 0.05));
+    }, { passive: false });
+  }
+
+  private createProgram(vsSrc: string, fsSrc: string): WebGLProgram {
+    const gl = this.gl;
+    const vs = this.compile(gl.VERTEX_SHADER, vsSrc);
+    const fs = this.compile(gl.FRAGMENT_SHADER, fsSrc);
+    const prog = gl.createProgram()!;
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    return prog;
+  }
+
+  private compile(type: number, src: string): WebGLShader {
+    const gl = this.gl;
+    const shader = gl.createShader(type)!;
+    gl.shaderSource(shader, src);
+    gl.compileShader(shader);
+    return shader;
+  }
+}
+
+function mat4Perspective(fov: number, aspect: number, near: number, far: number): Float32Array {
+  const f = 1.0 / Math.tan(fov / 2);
+  const nf = 1 / (near - far);
+  return new Float32Array([
+    f / aspect, 0, 0, 0,
+    0, f, 0, 0,
+    0, 0, (far + near) * nf, -1,
+    0, 0, 2 * far * near * nf, 0
+  ]);
+}
+
+function mat4LookAt(eye: number[], target: number[], up: number[]): Float32Array {
+  let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+  let len = Math.hypot(zx, zy, zz) || 1;
+  zx /= len; zy /= len; zz /= len;
+
+  let xx = up[1] * zz - up[2] * zy;
+  let xy = up[2] * zx - up[0] * zz;
+  let xz = up[0] * zy - up[1] * zx;
+  len = Math.hypot(xx, xy, xz) || 1;
+  xx /= len; xy /= len; xz /= len;
+
+  const yx = zy * xz - zz * xy;
+  const yy = zz * xx - zx * xz;
+  const yz = zx * xy - zy * xx;
+
+  return new Float32Array([
+    xx, yx, zx, 0,
+    xy, yy, zy, 0,
+    xz, yz, zz, 0,
+    -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+    -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+    -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+    1
+  ]);
+}
+
+function mat4Multiply(a: Float32Array, b: Float32Array): Float32Array {
+  const out = new Float32Array(16);
+  for (let i = 0; i < 4; i++) {
+    const ai0 = a[i], ai1 = a[i + 4], ai2 = a[i + 8], ai3 = a[i + 12];
+    out[i] = ai0 * b[0] + ai1 * b[1] + ai2 * b[2] + ai3 * b[3];
+    out[i + 4] = ai0 * b[4] + ai1 * b[5] + ai2 * b[6] + ai3 * b[7];
+    out[i + 8] = ai0 * b[8] + ai1 * b[9] + ai2 * b[10] + ai3 * b[11];
+    out[i + 12] = ai0 * b[12] + ai1 * b[13] + ai2 * b[14] + ai3 * b[15];
+  }
+  return out;
+}
+
+================================================================================
+FILE: scene3d/ParticleSystem3D.ts
+================================================================================
+import { SHELL_CATALOG, type ShellId } from '../types/fireworks';
+
+const MAX_3D_PARTICLES = 3600;
+
+export class ParticleSystem3D {
+  readonly positions = new Float32Array(MAX_3D_PARTICLES * 3);
+  readonly colors = new Float32Array(MAX_3D_PARTICLES * 4);
+  private vx = new Float32Array(MAX_3D_PARTICLES);
+  private vy = new Float32Array(MAX_3D_PARTICLES);
+  private vz = new Float32Array(MAX_3D_PARTICLES);
+  private life = new Float32Array(MAX_3D_PARTICLES);
+  private maxLife = new Float32Array(MAX_3D_PARTICLES);
+  private drag = new Float32Array(MAX_3D_PARTICLES);
+  private strobe = new Uint8Array(MAX_3D_PARTICLES);
+  private cursor = 0;
+
+  constructor() {
+    for (let i = 0; i < MAX_3D_PARTICLES; i++) {
+      this.positions[i * 3 + 1] = -999;
+    }
+  }
+
+  spawnParticle(
+    x: number, y: number, z: number,
+    vx: number, vy: number, vz: number,
+    colorHex: number, life: number, drag = 0.985, isStrobe = false
+  ): void {
+    const i = this.cursor;
+    const i3 = i * 3;
+    const i4 = i * 4;
+    this.positions[i3] = x;
+    this.positions[i3 + 1] = y;
+    this.positions[i3 + 2] = z;
+
+    this.colors[i4] = ((colorHex >> 16) & 255) / 255;
+    this.colors[i4 + 1] = ((colorHex >> 8) & 255) / 255;
+    this.colors[i4 + 2] = (colorHex & 255) / 255;
+    this.colors[i4 + 3] = 1.0;
+
+    this.vx[i] = vx;
+    this.vy[i] = vy;
+    this.vz[i] = vz;
+    this.life[i] = life;
+    this.maxLife[i] = life;
+    this.drag[i] = drag;
+    this.strobe[i] = isStrobe ? 1 : 0;
+    this.cursor = (this.cursor + 1) % MAX_3D_PARTICLES;
+  }
+
+  detonate(x: number, y: number, z: number, shellId: ShellId): number {
+    const spec = SHELL_CATALOG.find((s) => s.id === shellId) || SHELL_CATALOG[0];
+    const count = spec.particleCount;
+    const primaryColor = spec.colors[Math.floor(Math.random() * spec.colors.length)];
+    const secondaryColor = spec.colors[(spec.colors.indexOf(primaryColor) + 1) % spec.colors.length];
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+    for (let n = 0; n < count; n++) {
+      const t = (n + 0.5) / count;
+      const phi = Math.acos(1 - 2 * t) + (Math.random() - 0.5) * 0.08;
+      const theta = goldenAngle * n + (Math.random() - 0.5) * 0.12;
+
+      let dx = Math.sin(phi) * Math.cos(theta);
+      let dy = Math.cos(phi);
+      let dz = Math.sin(phi) * Math.sin(theta);
+
+      if (shellId === 'saturn_ring' && n > count * 0.65) {
+        const ringA = ((n - count * 0.65) / (count * 0.35)) * Math.PI * 2;
+        dx = Math.cos(ringA) * 1.45;
+        dy = Math.sin(ringA) * 0.35;
+        dz = Math.sin(ringA) * 1.45;
+      }
+
+      const speed =
+        shellId === 'weeping_willow'
+          ? 16 + Math.random() * 8
+          : shellId === 'chrysanthemum'
+          ? 24 + Math.random() * 10
+          : 20 + Math.random() * 9;
+
+      const life = shellId === 'weeping_willow' ? 3.2 : shellId === 'chrysanthemum' ? 2.5 : 1.9;
+      const drag = shellId === 'weeping_willow' ? 0.965 : 0.982;
+      const col = n % 3 === 0 ? secondaryColor : primaryColor;
+      const isStrobe = shellId === 'strobe_finale' && n % 4 === 0;
+
+      this.spawnParticle(x, y, z, dx * speed, dy * speed, dz * speed, col, life, drag, isStrobe);
+    }
+
+    return primaryColor;
+  }
+
+  update(dt: number, elapsed: number): void {
+    for (let i = 0; i < MAX_3D_PARTICLES; i++) {
+      const i3 = i * 3;
+      const i4 = i * 4;
+      if (this.life[i] > 0) {
+        this.life[i] -= dt;
+        const d = Math.pow(this.drag[i], dt * 60);
+        this.vx[i] *= d;
+        this.vy[i] = this.vy[i] * d - 7.8 * dt;
+        this.vz[i] *= d;
+
+        this.positions[i3] += this.vx[i] * dt;
+        this.positions[i3 + 1] += this.vy[i] * dt;
+        this.positions[i3 + 2] += this.vz[i] * dt;
+
+        const ratio = Math.max(0, this.life[i] / this.maxLife[i]);
+        const flash = this.strobe[i] ? (Math.sin(elapsed * 42 + i) > 0 ? 1.0 : 0.15) : 1.0;
+        this.colors[i4 + 3] = Math.min(1, ratio * 1.4) * flash;
+      } else {
+        this.positions[i3 + 1] = -999;
+        this.colors[i4 + 3] = 0;
+      }
+    }
+  }
+}
+
+================================================================================
+FILE: sim/EconomySim.ts
+================================================================================
+import type { ShellId } from '../types/fireworks';
+import type { District, Settlement, WorldState } from '../types/world';
+import { getLightMultiplier, getLocalHour, isWeatherLocked } from './WorldSim';
+
+export function getAllocatedMortars(state: WorldState): number {
+  let used = 0;
+  for (const s of state.settlements) {
+    for (const d of s.districts) {
+      used += d.autoMortars;
+    }
+  }
+  return used;
+}
+
+export function getFreeMortars(state: WorldState): number {
+  // 1 мортира всегда остаётся у игрока для ручного запуска, остальные доступны как авто-мортиры
+  const maxAutoMortars = Math.max(0, state.totalMortars - 1);
+  return Math.max(0, maxAutoMortars - getAllocatedMortars(state));
+}
+
+export function getMortarCost(totalMortars: number): number {
+  return Math.round(180 * Math.pow(2.1, totalMortars - 1));
+}
+
+export function registerFireworkLaunch(
+  state: WorldState,
+  settlement: Settlement,
+  district: District,
+  shell: ShellId,
+  nowSec: number
+): boolean {
+  if (isWeatherLocked(settlement)) return false;
+
+  if (district.lastLaunchTime > 0) {
+    const interval = nowSec - district.lastLaunchTime;
+    district.recentIntervals.push(interval);
+    if (district.recentIntervals.length > 6) {
+      district.recentIntervals.shift();
+    }
+  }
+  district.lastLaunchTime = nowSec;
+
+  const isNewForDistrict = !district.usedShells.includes(shell);
+  if (isNewForDistrict) {
+    district.usedShells.push(shell);
+    // Увеличение разнообразия временно сбрасывает дебафф
+    district.varietyDebuff = 0;
+  }
+
+  return true;
+}
+
+function evaluateCadenceFactor(district: District, nowSec: number): number {
+  if (district.lastLaunchTime <= 0) return 0;
+  const sinceLast = nowSec - district.lastLaunchTime;
+  if (sinceLast > district.optimalIntervalSec * 4.5) return 0;
+
+  if (district.recentIntervals.length === 0) return 0.85;
+
+  const avg =
+    district.recentIntervals.reduce((acc, v) => acc + v, 0) / district.recentIntervals.length;
+  const effectiveInterval = Math.max(avg, sinceLast * 0.7);
+  const ratio = effectiveInterval / district.optimalIntervalSec;
+
+  // Слишком часто (ratio < 0.4) или слишком редко (ratio > 2.5) -> падение до 0
+  if (ratio < 0.35) return Math.max(0, ratio / 0.35);
+  if (ratio > 2.6) return Math.max(0, 1 - (ratio - 2.6) / 1.8);
+  return 1.0;
+}
+
+export function updateEconomySim(
+  state: WorldState,
+  dt: number,
+  nowSec: number,
+  onAutoFire?: (settlement: Settlement, district: District, shell: ShellId) => void
+): void {
+  let totalRate = 0;
+
+  for (const s of state.settlements) {
+    const locked = isWeatherLocked(s);
+    const localHour = getLocalHour(state, s.xNorm);
+    const lightMult = getLightMultiplier(localHour);
+    const cloudPenalty = s.weather === 'cloudy' ? 0.75 : 1.0;
+
+    let activeDistrictsCount = 0;
+
+    for (const d of s.districts) {
+      // Автоматические мортиры работают, если нет шторма/метели
+      if (d.autoMortars > 0 && !locked) {
+        d.autoTimer -= dt;
+        if (d.autoTimer <= 0) {
+          d.autoTimer = Math.max(1.2, d.optimalIntervalSec / d.autoMortars);
+          const shell = state.unlockedShells[Math.floor(Math.random() * state.unlockedShells.length)];
+          if (registerFireworkLaunch(state, s, d, shell, nowSec) && onAutoFire) {
+            onAutoFire(s, d, shell);
+          }
+        }
+      }
+
+      // Накопление дебаффа разнообразия, если не достигнут порог города
+      const varietyCount = d.usedShells.length;
+      if (varietyCount < d.varietyRequired && d.lastLaunchTime > 0) {
+        const deficit = (d.varietyRequired - varietyCount) / d.varietyRequired;
+        d.varietyDebuff = Math.min(0.85, d.varietyDebuff + dt * 0.025 * deficit);
+      }
+
+      const cadenceFactor = locked ? 0 : evaluateCadenceFactor(d, nowSec);
+      const varietyFactor = Math.max(0.15, 1 - d.varietyDebuff);
+      const baseRate = (d.population / 1000) * 1.4;
+
+      d.currentJoyRate = baseRate * cadenceFactor * varietyFactor * lightMult * cloudPenalty;
+      if (d.currentJoyRate > 0.05) activeDistrictsCount++;
+    }
+
+    // Бонус за обеспечение всего населённого пункта (всех районов)
+    const fullCoverageBonus =
+      activeDistrictsCount === s.districts.length && s.districts.length > 0 ? 1.35 : 1.0;
+
+    for (const d of s.districts) {
+      d.currentJoyRate *= fullCoverageBonus;
+      totalRate += d.currentJoyRate;
+    }
+  }
+
+  state.totalJoyRate = totalRate;
+  state.joy += totalRate * dt;
+}
+
+================================================================================
+FILE: sim/FireworkEconomy.ts
+================================================================================
+import type { SettlementSeed } from '../data/planetMap';
+import { SHELL_CATALOG, type ShellId } from '../types/fireworks';
+import type { District, Settlement, WorldState } from '../types/world';
+import { getLightMultiplier, getLocalHour, isWeatherLocked } from './WorldSim';
+
+export function createInitialWorld(seeds: SettlementSeed[]): WorldState {
+  const settlements: Settlement[] = seeds.map((s) => ({
+    id: s.id,
+    name: s.name,
+    xNorm: s.xNorm,
+    yNorm: s.yNorm,
+    latitude: s.latitude,
+    tier: s.tier,
+    weather: 'clear',
+    cloudDensity: 0,
+    districts: s.districts.map((d): District => ({
+      id: d.id,
+      name: d.name,
+      population: d.population,
+      varietyRequired: d.varietyRequired,
+      optimalIntervalSec: d.optimalIntervalSec,
+      architecture: {
+        cityId: s.id,
+        seed: d.seed,
+        layout: d.layout,
+        launchPos: d.launchPos,
+        maxHeight: d.maxHeight,
+        density: d.density
+      },
+      autoMortars: 0,
+      autoTimer: 0,
+      lastLaunchTime: -999,
+      recentIntervals: new Array(),
+      usedShells: new Array(),
+      varietyDebuff: 0,
+      currentJoyRate: 0
+    }))
+  }));
+
+  return {
+    joy: 0,
+    totalJoyRate: 0,
+    solarTimeHours: 14.0,
+    totalMortars: 1,
+    unlockedShells: new Array('spherical_burst'),
+    selectedShell: 'spherical_burst',
+    settlements,
+    selectedSettlementId: settlements.at(0)?.id || null,
+    selectedDistrictId: settlements.at(0)?.districts.at(0)?.id || null,
+    activeView: 'map',
+    clouds: new Array()
+  };
+}
+
+export function getFreeMortars(state: WorldState): number {
+  let assigned = 0;
+  for (const s of state.settlements) {
+    for (const d of s.districts) {
+      assigned += d.autoMortars;
+    }
+  }
+  return Math.max(0, state.totalMortars - 1 - assigned);
+}
+
+export function buyNewMortar(state: WorldState): boolean {
+  const cost = Math.floor(150 * Math.pow(1.65, state.totalMortars - 1));
+  if (state.joy < cost) return false;
+  state.joy -= cost;
+  state.totalMortars += 1;
+  return true;
+}
+
+export function assignAutoMortar(state: WorldState, settlementId: string, districtId: string): boolean {
+  if (state.totalMortars < 2 || getFreeMortars(state) <= 0) return false;
+  const s = state.settlements.find((item) => item.id === settlementId);
+  const d = s?.districts.find((item) => item.id === districtId);
+  if (!d) return false;
+  d.autoMortars += 1;
+  return true;
+}
+
+export function unlockShell(state: WorldState, shellId: ShellId): boolean {
+  if (state.unlockedShells.includes(shellId)) return false;
+  const spec = SHELL_CATALOG.find((item) => item.id === shellId);
+  if (!spec || state.joy < spec.cost) return false;
+  state.joy -= spec.cost;
+  state.unlockedShells.push(shellId);
+  state.selectedShell = shellId;
+  return true;
+}
+
+export const MANUAL_COOLDOWN_SEC = 1.6;
+
+export function getManualCooldownLeft(
+  state: WorldState,
+  settlementId: string,
+  districtId: string,
+  nowSec: number
+): number {
+  const s = state.settlements.find((item) => item.id === settlementId);
+  const d = s?.districts.find((item) => item.id === districtId);
+  if (!d) return 0;
+  return Math.max(0, MANUAL_COOLDOWN_SEC - (nowSec - d.lastLaunchTime));
+}
+
+export function registerManualLaunch(
+  state: WorldState,
+  settlementId: string,
+  districtId: string,
+  shellId: ShellId,
+  nowSec: number,
+  ignoreWeather = false
+): boolean {
+  const s = state.settlements.find((item) => item.id === settlementId);
+  const d = s?.districts.find((item) => item.id === districtId);
+  if (!s || !d) return false;
+  if (!ignoreWeather && isWeatherLocked(s)) return false;
+  if (nowSec - d.lastLaunchTime < MANUAL_COOLDOWN_SEC) return false;
+
+  const dt = nowSec - d.lastLaunchTime;
+  d.lastLaunchTime = nowSec;
+  if (dt > 0.2 && dt < 20) {
+    d.recentIntervals.push(dt);
+    if (d.recentIntervals.length > 5) d.recentIntervals.shift();
+  }
+
+  d.usedShells.push(shellId);
+  if (d.usedShells.length > 6) d.usedShells.shift();
+
+  const uniqueCount = new Set(d.usedShells).size;
+  const varietyRatio = Math.min(1.25, uniqueCount / Math.max(1, d.varietyRequired));
+  const lightMult = getLightMultiplier(getLocalHour(state, s.xNorm));
+  const popScale = Math.sqrt(d.population / 2000);
+  const instantJoy = (12 + popScale * 14) * lightMult * varietyRatio;
+  state.joy += instantJoy;
+  return true;
+}
+
+export function stepEconomy(
+  state: WorldState,
+  dt: number,
+  _elapsed: number,
+  onSelectedDistrictAutoFire?: () => void
+): void {
+  let totalRate = 0;
+
+  for (const s of state.settlements) {
+    const locked = isWeatherLocked(s);
+    const lightMult = getLightMultiplier(getLocalHour(state, s.xNorm));
+
+    for (const d of s.districts) {
+      if (locked || d.autoMortars <= 0) {
+        d.currentJoyRate = 0;
+        continue;
+      }
+
+      const uniqueCount = Math.max(1, new Set(d.usedShells).size);
+      const varietyBonus = Math.min(1.3, 0.75 + (uniqueCount / Math.max(1, d.varietyRequired)) * 0.45);
+      const popScale = Math.sqrt(d.population / 2000);
+      const rate = d.autoMortars * (4.5 + popScale * 6.5) * lightMult * varietyBonus;
+
+      d.currentJoyRate = rate;
+      totalRate += rate;
+      state.joy += rate * dt;
+
+      d.autoTimer += dt * d.autoMortars;
+      if (d.autoTimer >= d.optimalIntervalSec) {
+        d.autoTimer = 0;
+        if (s.id === state.selectedSettlementId && d.id === state.selectedDistrictId && onSelectedDistrictAutoFire) {
+          onSelectedDistrictAutoFire();
+        }
+      }
+    }
+  }
+
+  state.totalJoyRate = totalRate;
+}
+
+================================================================================
+FILE: sim/WorldSim.ts
+================================================================================
+import { PLANET_TERRAIN } from '../data/planetMap';
+import type { CloudCell, Settlement, WorldState } from '../types/world';
+
+// 1 аркадные сутки планеты = 4 реальные минуты (240 сек)
+const ARCADE_HOURS_PER_SEC = 24 / 240;
+
+export function getLocalHour(state: WorldState, xNorm: number): number {
+  // Вся планета: 24 часовых пояса (xNorm = 0 -> -12ч, xNorm = 0.5 -> UTC 0, xNorm = 1 -> +12ч)
+  const tzOffset = (xNorm - 0.5) * PLANET_TERRAIN.timeZoneCount;
+  const h = (state.solarTimeHours + tzOffset) % 24;
+  return h < 0 ? h + 24 : h;
+}
+
+export function getLightMultiplier(localHour: number): number {
+  // Ночь (с 20:00 до 05:00) = базовый коэффициент 1.0
+  if (localHour >= 20 || localHour < 5) return 1.0;
+  // Рассвет (05:00 .. 08:00) плавно снижает от 1.0 до 0.2
+  if (localHour >= 5 && localHour < 8) {
+    const t = (localHour - 5) / 3;
+    return 1.0 - t * 0.8;
+  }
+  // Закат (17:00 .. 20:00) плавно поднимает от 0.2 до 1.0
+  if (localHour >= 17 && localHour < 20) {
+    const t = (localHour - 17) / 3;
+    return 0.2 + t * 0.8;
+  }
+  // День (08:00 .. 17:00)
+  return 0.2;
+}
+
+export function isColdLatitude(yNorm: number): boolean {
+  // Холодные приполярные широты (северный и южный пояса), ближе к экватору — тёплая грозовая зона
+  const poleDist = Math.min(yNorm, 1 - yNorm);
+  return poleDist < 0.28;
+}
+
+export function getWindAt(xNorm: number, yNorm: number, elapsed: number): { vx: number; vy: number } {
+  const vx = 0.012 + Math.sin(yNorm * 5 + elapsed * 0.08) * 0.008;
+  const vy = Math.cos(xNorm * 4 + elapsed * 0.06) * 0.006;
+  return { vx, vy };
+}
+
+export interface CloudLobe {
+  lx: number;
+  ly: number;
+  rx: number;
+  ry: number;
+  rot: number;
+}
+
+export function getCloudLobes(c: CloudCell, idx: number): CloudLobe[] {
+  const lobes: CloudLobe[] = [];
+  const count = 7;
+  for (let l = 0; l < count; l++) {
+    const seed = (idx + 1) * 31.7 + l * 17.3;
+    const spreadAngle = (l / count) * Math.PI * 2 + Math.sin(seed) * 0.25;
+    const distFactor = l === 0 ? 0 : 0.16 + Math.abs(Math.cos(seed * 1.9)) * 0.22;
+    const lx = Math.cos(spreadAngle) * c.radius * distFactor * 1.15;
+    const ly = Math.sin(spreadAngle) * c.radius * distFactor * 0.65;
+    const lr = c.radius * (0.38 + Math.abs(Math.sin(seed * 2.3)) * 0.22);
+    lobes.push({
+      lx,
+      ly,
+      rx: lr * 1.15,
+      ry: lr * 0.75,
+      rot: Math.sin(seed) * 0.3
+    });
+  }
+  return lobes;
+}
+
+export function getCloudCoverageAt(c: CloudCell, idx: number, xNorm: number, yNorm: number): number {
+  const windAngle = Math.atan2(c.vy, c.vx);
+  const cosW = Math.cos(-windAngle);
+  const sinW = Math.sin(-windAngle);
+  const dx = xNorm - c.x;
+  const dy = yNorm - c.y;
+  const localX = dx * cosW - dy * sinW;
+  const localY = dx * sinW + dy * cosW;
+
+  let maxCoverage = 0;
+  const lobes = getCloudLobes(c, idx);
+  for (const lobe of lobes) {
+    const cosL = Math.cos(-lobe.rot);
+    const sinL = Math.sin(-lobe.rot);
+    const px = localX - lobe.lx;
+    const py = localY - lobe.ly;
+    const ex = (px * cosL - py * sinL) / Math.max(0.001, lobe.rx);
+    const ey = (px * sinL + py * cosL) / Math.max(0.001, lobe.ry);
+    const normDist = Math.hypot(ex, ey);
+    if (normDist < 1.0) {
+      const cov = c.density * (1.0 - normDist * 0.75);
+      if (cov > maxCoverage) maxCoverage = cov;
+    }
+  }
+  return maxCoverage;
+}
+
+export function updateWorldSim(state: WorldState, dt: number, elapsed: number): void {
+  state.solarTimeHours = (state.solarTimeHours + dt * ARCADE_HOURS_PER_SEC) % 24;
+
+  // Поддержание популяции облачных фронтов
+  if (state.clouds.length < 7 && Math.random() < dt * 0.35) {
+    const isEdgeLeft = Math.random() < 0.7;
+    const x = isEdgeLeft ? -0.05 : Math.random();
+    const y = Math.random();
+    const isSevere = Math.random() < 0.45;
+    state.clouds.push({
+      x,
+      y,
+      vx: 0.01,
+      vy: 0,
+      radius: 0.08 + Math.random() * 0.08,
+      density: 0.05,
+      maxDensity: isSevere ? 0.95 : 0.55,
+      growing: true,
+      isSevere
+    });
+  }
+
+  for (let i = state.clouds.length - 1; i >= 0; i--) {
+    const c: CloudCell = state.clouds[i];
+    const wind = getWindAt(c.x, c.y, elapsed);
+    c.vx = wind.vx;
+    c.vy = wind.vy;
+    c.x += c.vx * dt;
+    c.y += c.vy * dt;
+
+    if (c.growing) {
+      c.density += dt * 0.04;
+      if (c.density >= c.maxDensity) c.growing = false;
+    } else {
+      c.density -= dt * 0.025;
+    }
+
+    if (c.density <= 0 || c.x > 1.2 || c.y < -0.2 || c.y > 1.2) {
+      state.clouds.splice(i, 1);
+    }
+  }
+
+  // Оценка погоды над каждым населённым пунктом по точной форме долей облака
+  for (const s of state.settlements) {
+    let maxD = 0;
+    let severeHit = false;
+    let stormIsNorth = s.latitude === 'north';
+
+    for (let idx = 0; idx < state.clouds.length; idx++) {
+      const c = state.clouds.at(idx)!;
+      const eff = getCloudCoverageAt(c, idx, s.xNorm, s.yNorm);
+      if (eff > maxD) maxD = eff;
+      if (c.isSevere && eff > 0.28) {
+        severeHit = true;
+        stormIsNorth = isColdLatitude(s.yNorm);
+      }
+    }
+    s.cloudDensity = maxD;
+    if (severeHit) {
+      s.weather = stormIsNorth ? 'blizzard' : 'thunderstorm';
+    } else if (maxD > 0.2) {
+      s.weather = 'cloudy';
+    } else {
+      s.weather = 'clear';
+    }
+  }
+}
+
+export function isWeatherLocked(settlement: Settlement): boolean {
+  return settlement.weather === 'blizzard' || settlement.weather === 'thunderstorm';
+}
+
+================================================================================
+FILE: style.css
+================================================================================
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050a14;
+  color: #e8f1ff;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+#app-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  gap: 10px;
+}
+
+
+.hud-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(6, 12, 26, 0.88);
+  border-bottom: 1px solid rgba(130, 180, 255, 0.2);
+}
+
+.hud-left,
+.hud-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-switcher {
+  display: flex;
+  gap: 4px;
+}
+
+.lang-switcher button {
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+#workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  gap: 10px;
+  pointer-events: none;
+}
+
+#right-column {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+#map-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(130, 180, 255, 0.25);
+  pointer-events: auto;
+}
+
+#map-gl-canvas {
+  position: absolute;
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(130, 180, 255, 0.22);
+  pointer-events: auto;
+}
+
+#scene3d-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+#scene3d-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+
+.boosts-panel {
+  flex: 0 0 64px;
+  background: rgba(8, 16, 32, 0.92);
+  border: 1px solid rgba(130, 180, 255, 0.25);
+  border-radius: 10px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.boosts-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #9ec5ff;
+  letter-spacing: 0.5px;
+}
+
+.boosts-slots {
+  display: flex;
+  gap: 10px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.dev-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(3, 7, 16, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.dev-modal-card {
+  width: min(560px, 92vw);
+  background: rgba(10, 20, 40, 0.97);
+  border: 1px solid rgba(130, 180, 255, 0.35);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.dev-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.dev-modal-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #ffd000;
+}
+
+.dev-meta-line {
+  font-size: 0.8rem;
+  color: #9bb4d8;
+}
+
+.dev-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+}
+
+.dev-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: #b8ccf0;
+}
+
+.dev-grid input,
+.dev-grid select {
+  background: rgba(6, 13, 28, 0.9);
+  border: 1px solid rgba(130, 180, 255, 0.28);
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: #eef5ff;
+  font-size: 0.86rem;
+}
+
+.dev-districts-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dev-districts-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffd000;
+}
+
+.dev-districts-list {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.dev-district-row {
+  background: rgba(6, 13, 28, 0.82);
+  border: 1px solid rgba(130, 180, 255, 0.22);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.dev-dist-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #9dc2ff;
+  margin-bottom: 6px;
+}
+
+.dev-del-dist {
+  padding: 1px 6px;
+  font-size: 0.72rem;
+  background: rgba(255, 77, 109, 0.22);
+  border-color: rgba(255, 77, 109, 0.5);
+  color: #ff9fb0;
+}
+
+.dev-dist-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 0.8fr 0.8fr;
+  gap: 6px;
+}
+
+.dev-dist-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.7rem;
+  color: #9cb4dc;
+}
+
+.dev-dist-grid input {
+  width: 100%;
+  background: rgba(4, 9, 20, 0.9);
+  border: 1px solid rgba(130, 180, 255, 0.24);
+  border-radius: 4px;
+  padding: 4px 6px;
+  color: #eef5ff;
+  font-size: 0.78rem;
+}
+
+.dev-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.joy-badge {
+  font-weight: 700;
+  color: #ffd000;
+  font-size: 1.05rem;
+}
+
+.rate-badge {
+  font-family: monospace;
+  color: #00ff88;
+  font-size: 0.9rem;
+}
+
+.side-panel {
+  flex: 0 0 340px;
+  height: 100%;
+  overflow-y: auto;
+  background: rgba(8, 16, 32, 0.92);
+  border: 1px solid rgba(130, 180, 255, 0.25);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.side-panel h2 {
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+.side-panel h3 {
+  font-size: 0.9rem;
+  color: #9ec5ff;
+  margin-bottom: 6px;
+}
+
+.muted {
+  font-size: 0.82rem;
+  color: #8faad4;
+  line-height: 1.35;
+}
+
+.district-list, .panel-actions, .shop-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid rgba(130, 180, 255, 0.18);
+  margin: 4px 0;
+}
+
+.bottom-panel {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 35;
+  pointer-events: auto;
+  background: rgba(8, 16, 32, 0.9);
+  border: 1px solid rgba(130, 180, 255, 0.28);
+  border-radius: 12px;
+  padding: 12px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.fire-header-row {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(130, 180, 255, 0.16);
+  padding-bottom: 6px;
+}
+
+.fire-location {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #ffd000;
+  letter-spacing: 0.4px;
+}
+
+.fire-stats {
+  display: flex;
+  gap: 16px;
+  font-size: 0.84rem;
+  font-family: monospace;
+  color: #b8d4ff;
+}
+
+.fire-controls, .btn-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+button {
+  background: #132544;
+  color: #e6f0ff;
+  border: 1px solid #305288;
+  padding: 8px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+
+button:hover:not(:disabled) {
+  background: #1c3663;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button.active {
+  border-color: #ffd000;
+  background: #23437a;
+}
+
+.btn-fire {
+  background: #b82538;
+  border-color: #ff596e;
+  font-weight: 700;
+}
+
+.btn-fire:hover:not(:disabled) {
+  background: #d62d43;
+}
+
+================================================================================
+FILE: types/fireworks.ts
+================================================================================
+export type ShellId =
+  | 'spherical_burst'
+  | 'chrysanthemum'
+  | 'saturn_ring'
+  | 'weeping_willow'
+  | 'strobe_finale';
+
+export interface ShellBlueprint {
+  id: ShellId;
+  name: string;
+  cost: number;
+  particleCount: number;
+  colors: number[];
+  description: string;
+}
+
+export const SHELL_CATALOG: ShellBlueprint[] = [
+  {
+    id: 'spherical_burst',
+    name: 'Сфера (Пион)',
+    cost: 0,
+    particleCount: 160,
+    colors: [0xff3b5c, 0xffd000, 0x38b6ff],
+    description: 'Равномерное псевдослучайное распределение частиц по сфере.'
+  },
+  {
+    id: 'chrysanthemum',
+    name: 'Хризантема',
+    cost: 120,
+    particleCount: 220,
+    colors: [0x00ff88, 0x66ffcc, 0xffffff],
+    description: 'Плотная сфера с долгим шлейфом искр.'
+  },
+  {
+    id: 'saturn_ring',
+    name: 'Кольцо Сатурна',
+    cost: 300,
+    particleCount: 240,
+    colors: [0xffaa00, 0xff44aa, 0x88ddff],
+    description: 'Центральное ядро и наклонное экваториальное кольцо.'
+  },
+  {
+    id: 'weeping_willow',
+    name: 'Плакучая ива',
+    cost: 650,
+    particleCount: 260,
+    colors: [0xffcc44, 0xff9922],
+    description: 'Тяжёлые золотые угли, плавно стекающие к крышам.'
+  },
+  {
+    id: 'strobe_finale',
+    name: 'Строб-каскад',
+    cost: 1400,
+    particleCount: 300,
+    colors: [0xffffff, 0xffd000, 0x55ccff],
+    description: 'Вторичные вспышки с ярким мерцанием.'
+  }
+];
+
+================================================================================
+FILE: types/world.ts
+================================================================================
+import { type ShellId } from './fireworks';
+
+export type LatitudeZone = 'north' | 'temperate' | 'south';
+export type WeatherHazard = 'clear' | 'cloudy' | 'blizzard' | 'thunderstorm';
+export type CityLayoutType = 'village' | 'northern_fortress' | 'coastal_promenade' | 'radial_metropolis';
+
+export interface WaterRect {
+  x1: number;
+  z1: number;
+  x2: number;
+  z2: number;
+}
+
+export interface RoadPolyline {
+  halfW: number;
+  closed?: boolean;
+  points: { x: number; z: number }[];
+}
+
+export interface BuildingZoneSpec {
+  kind: 'along_roads' | 'ring' | 'grid';
+  buildingStyle: 'cottages' | 'panels' | 'towers' | 'skyscrapers' | 'mixed';
+  minHeight: number;
+  maxHeight: number;
+  step: number;
+  offsetFromRoad?: number;
+  center?: { x: number; z: number };
+  radius?: number;
+  startAngle?: number;
+  endAngle?: number;
+  bounds?: { x1: number; z1: number; x2: number; z2: number };
+  yaw?: number;
+}
+
+export interface CityBlueprint {
+  seed: number;
+  water: WaterRect[];
+  roads: RoadPolyline[];
+  zones: BuildingZoneSpec[];
+}
+
+export interface DistrictArchitecture {
+  cityId?: string;
+  seed: number;
+  layout: CityLayoutType;
+  launchPos: { x: number; y: number; z: number };
+  maxHeight: number;
+  density: number;
+}
+
+export interface District {
+  id: string;
+  name: string;
+  population: number;
+  varietyRequired: number;
+  optimalIntervalSec: number;
+  architecture: DistrictArchitecture;
+  autoMortars: number;
+  autoTimer: number;
+  lastLaunchTime: number;
+  recentIntervals: number[];
+  usedShells: ShellId[];
+  varietyDebuff: number;
+  currentJoyRate: number;
+}
+
+export interface Settlement {
+  id: string;
+  name: string;
+  xNorm: number; // 0..1 (долгота / часовой пояс)
+  yNorm: number; // 0..1 (широта: 0 — север, 1 — юг)
+  latitude: LatitudeZone;
+  tier: 'town' | 'city' | 'metropolis';
+  districts: District[];
+  weather: WeatherHazard;
+  cloudDensity: number;
+}
+
+export interface CloudCell {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  radius: number;
+  density: number;
+  maxDensity: number;
+  growing: boolean;
+  isSevere: boolean;
+}
+
+export interface WorldState {
+  joy: number;
+  totalJoyRate: number;
+  solarTimeHours: number; // 0..24 на нулевом меридиане (аркадная скорость)
+  totalMortars: number;
+  unlockedShells: ShellId[];
+  selectedShell: ShellId;
+  settlements: Settlement[];
+  selectedSettlementId: string | null;
+  selectedDistrictId: string | null;
+  activeView: 'map' | 'scene3d';
+  clouds: CloudCell[];
+}
+
+================================================================================
+FILE: ui/HudController.ts
+================================================================================
+import { SHELL_CATALOG } from '../types/fireworks';
+import { tCityName, tDistrictName } from '../i18n';
+import {
+  assignAutoMortar,
+  buyNewMortar,
+  getFreeMortars,
+  getManualCooldownLeft,
+  unlockShell
+} from '../sim/FireworkEconomy';
+import { getLightMultiplier, getLocalHour } from '../sim/WorldSim';
+import type { District, Settlement, WorldState } from '../types/world';
+
+export interface HudCallbacks {
+  onSelectDistrictInScene: (dist: District, settlement: Settlement) => void;
+}
+
+export class HudController {
+  private joyValueEl = document.getElementById('joy-value');
+  private joyRateEl = document.getElementById('joy-rate');
+  private selectedNameEl = document.getElementById('selected-name');
+  private selectedInfoEl = document.getElementById('selected-info');
+  private districtListEl = document.getElementById('district-list');
+  private mapActionsEl = document.getElementById('map-actions');
+  private assignAutoBtn = document.getElementById('assign-auto-btn') as HTMLButtonElement | null;
+  private shopUpgradesEl = document.getElementById('shop-mortars');
+  private shopShellsEl = document.getElementById('shop-shells');
+
+  private localPlaceTitleEl = document.getElementById('local-place-title');
+  private localDistrictSwitcherEl = document.getElementById('local-district-switcher');
+  private localLightStatEl = document.getElementById('local-light-stat');
+  private localCadenceStatEl = document.getElementById('local-cadence-stat');
+  private localVarietyStatEl = document.getElementById('local-variety-stat');
+  private shellSelectorEl = document.getElementById('shell-selector');
+  private launchBtnEl = document.getElementById('launch-btn') as HTMLButtonElement | null;
+
+  constructor(private state: WorldState, private callbacks: HudCallbacks) {
+    this.assignAutoBtn?.addEventListener('click', () => {
+      const s = this.getSelectedSettlement();
+      const d = this.getSelectedDistrict();
+      if (s && d && assignAutoMortar(this.state, s.id, d.id)) {
+        this.refresh();
+      }
+    });
+  }
+
+  getSelectedSettlement(): Settlement | undefined {
+    return this.state.settlements.find((s) => s.id === this.state.selectedSettlementId);
+  }
+
+  getSelectedDistrict(): District | undefined {
+    const s = this.getSelectedSettlement();
+    if (!s) return undefined;
+    return s.districts.find((d) => d.id === this.state.selectedDistrictId) || s.districts.at(0);
+  }
+
+  updateJoyCounter(nowSec = performance.now() * 0.001): void {
+    if (this.joyValueEl) this.joyValueEl.textContent = Math.floor(this.state.joy).toLocaleString('ru-RU');
+    if (this.joyRateEl) this.joyRateEl.textContent = `(+${this.state.totalJoyRate.toFixed(1)}/с)`;
+    this.updateLaunchCooldown(nowSec);
+  }
+
+  private updateLaunchCooldown(nowSec: number): void {
+    if (!this.launchBtnEl || this.state.activeView !== 'scene3d') return;
+    const s = this.getSelectedSettlement();
+    const d = this.getSelectedDistrict();
+    if (!s || !d) return;
+
+    const left = getManualCooldownLeft(this.state, s.id, d.id, nowSec);
+    if (left > 0.02) {
+      this.launchBtnEl.disabled = true;
+      this.launchBtnEl.textContent = `⏳ ПЕРЕЗАРЯДКА (${left.toFixed(1)}с)`;
+    } else {
+      this.launchBtnEl.disabled = false;
+      this.launchBtnEl.textContent = '🚀 ЗАПУСК (ПРОБЕЛ)';
+    }
+  }
+
+  formatWeather(w: Settlement['weather']): string {
+    if (w === 'thunderstorm') return '⚡ Гроза (запуск закрыт)';
+    if (w === 'blizzard') return '❄️ Метель (запуск закрыт)';
+    if (w === 'cloudy') return '☁️ Облачно';
+    return '☀️ Ясно';
+  }
+
+  refresh(): void {
+    this.updateJoyCounter();
+    const s = this.getSelectedSettlement();
+    const d = this.getSelectedDistrict();
+
+    if (s) {
+      const localH = getLocalHour(this.state, s.xNorm);
+      const mult = getLightMultiplier(localH);
+      const hh = Math.floor(localH).toString().padStart(2, '0');
+      const mm = Math.floor((localH % 1) * 60).toString().padStart(2, '0');
+      if (this.selectedNameEl) this.selectedNameEl.textContent = tCityName(s.id, s.name);
+      if (this.selectedInfoEl) {
+        this.selectedInfoEl.textContent = `Местное время: ${hh}:${mm} • Бонус темноты: ×${mult.toFixed(2)} • ${this.formatWeather(s.weather)}`;
+      }
+      this.mapActionsEl?.classList.remove('hidden');
+
+      if (this.districtListEl) {
+        this.districtListEl.innerHTML = '';
+        for (const dist of s.districts) {
+          const chip = document.createElement('button');
+          chip.className = dist.id === d?.id ? 'active' : '';
+          chip.textContent = `${tDistrictName(dist.id, dist.name)} (🤖 ${dist.autoMortars} | +${dist.currentJoyRate.toFixed(1)}/с)`;
+          chip.onclick = () => {
+            this.state.selectedDistrictId = dist.id;
+            this.refresh();
+          };
+          this.districtListEl.appendChild(chip);
+        }
+      }
+
+      const free = getFreeMortars(this.state);
+      if (this.assignAutoBtn) {
+        this.assignAutoBtn.textContent = `🤖 ПОСТАВИТЬ АВТО-МОРТИРУ (Свободно: ${free})`;
+        this.assignAutoBtn.disabled = this.state.totalMortars < 2 || free <= 0;
+      }
+    } else {
+      if (this.selectedNameEl) this.selectedNameEl.textContent = 'Населённый пункт не выбран';
+      if (this.selectedInfoEl) this.selectedInfoEl.textContent = 'Кликните на точку на карте (или откройте Dev-редактор).';
+      if (this.districtListEl) this.districtListEl.innerHTML = '';
+      this.mapActionsEl?.classList.add('hidden');
+    }
+
+    this.refreshShopAndScene(s, d);
+  }
+
+  private refreshShopAndScene(s: Settlement | undefined, d: District | undefined): void {
+    if (this.shopUpgradesEl) {
+      this.shopUpgradesEl.innerHTML = '';
+      const mortarCost = Math.floor(150 * Math.pow(1.65, this.state.totalMortars - 1));
+      const buyMortarBtn = document.createElement('button');
+      buyMortarBtn.textContent = `🧨 Купить мортиру (${mortarCost} ✨)`;
+      buyMortarBtn.disabled = this.state.joy < mortarCost;
+      buyMortarBtn.onclick = () => {
+        if (buyNewMortar(this.state)) this.refresh();
+      };
+      this.shopUpgradesEl.appendChild(buyMortarBtn);
+    }
+
+    if (this.shopShellsEl) {
+      this.shopShellsEl.innerHTML = '';
+      for (const spec of SHELL_CATALOG) {
+        if (this.state.unlockedShells.includes(spec.id)) continue;
+        const btn = document.createElement('button');
+        btn.textContent = `🎆 ${spec.name} (${spec.cost} ✨)`;
+        btn.disabled = this.state.joy < spec.cost;
+        btn.onclick = () => {
+          if (unlockShell(this.state, spec.id)) this.refresh();
+        };
+        this.shopShellsEl.appendChild(btn);
+      }
+    }
+
+    if (s && d) {
+      const localH = getLocalHour(this.state, s.xNorm);
+      const mult = getLightMultiplier(localH);
+      const uniqueCount = Math.max(1, new Set(d.usedShells).size);
+      if (this.localPlaceTitleEl) this.localPlaceTitleEl.textContent = `${tCityName(s.id, s.name)} — ${tDistrictName(d.id, d.name)}`;
+      if (this.localLightStatEl) this.localLightStatEl.textContent = `Освещённость: ×${mult.toFixed(2)}`;
+      if (this.localCadenceStatEl) this.localCadenceStatEl.textContent = `Погода: ${this.formatWeather(s.weather)}`;
+      if (this.localVarietyStatEl) this.localVarietyStatEl.textContent = `Разнообразие: ${uniqueCount} / ${d.varietyRequired}`;
+
+      if (this.localDistrictSwitcherEl) {
+        this.localDistrictSwitcherEl.innerHTML = '';
+        if (s.districts.length > 1) {
+          for (const dist of s.districts) {
+            const btn = document.createElement('button');
+            btn.textContent = `📍 ${tDistrictName(dist.id, dist.name)}`;
+            btn.className = dist.id === d.id ? 'active' : '';
+            btn.onclick = () => {
+              if (this.state.selectedDistrictId === dist.id) return;
+              this.state.selectedDistrictId = dist.id;
+              this.callbacks.onSelectDistrictInScene(dist, s);
+              this.refresh();
+            };
+            this.localDistrictSwitcherEl.appendChild(btn);
+          }
+        }
+      }
+    }
+
+    if (this.shellSelectorEl) {
+      this.shellSelectorEl.innerHTML = '';
+      for (const id of this.state.unlockedShells) {
+        const spec = SHELL_CATALOG.find((item) => item.id === id)!;
+        const btn = document.createElement('button');
+        btn.textContent = spec.name;
+        btn.className = this.state.selectedShell === id ? 'active' : '';
+        btn.onclick = () => {
+          this.state.selectedShell = id;
+          this.refresh();
+        };
+        this.shellSelectorEl.appendChild(btn);
+      }
+    }
+  }
+}
+
+================================================================================
+FILE: ui/MapInputHandler.ts
+================================================================================
+import type { MapEditor } from '../dev/MapEditor';
+import { isWeatherLocked } from '../sim/WorldSim';
+import type { Settlement, WorldState } from '../types/world';
+import type { MapShader } from './MapShader';
+
+export interface MapInputCallbacks {
+  onRefreshUI: () => void;
+  onEnterScene: () => void;
+}
+
+export class MapInputHandler {
+  popupSettlementId: string | null = null;
+  private devClickTimer: number | null = null;
+  private draggingSettlementId: string | null = null;
+  private dragMoved = false;
+
+  constructor(
+    private viewportEl: HTMLElement,
+    private canvasEl: HTMLCanvasElement,
+    private state: WorldState,
+    private mapShader: MapShader,
+    private devEditor: MapEditor | null,
+    private callbacks: MapInputCallbacks
+  ) {
+    this.bindEvents();
+  }
+
+  private getMousePos(e: MouseEvent): { mx: number; my: number; w: number; h: number; inside: boolean } {
+    const rect = this.canvasEl.getBoundingClientRect();
+    const cw = Math.max(1, rect.width);
+    const ch = Math.max(1, rect.height);
+    const targetAspect = 2.0;
+    const viewAspect = cw / ch;
+    const drawW = viewAspect > targetAspect ? ch * targetAspect : cw;
+    const drawH = viewAspect > targetAspect ? ch : cw / targetAspect;
+    const localX = e.clientX - rect.left - (cw - drawW) * 0.5;
+    const localY = e.clientY - rect.top - (ch - drawH) * 0.5;
+    const inside = localX >= 0 && localX <= drawW && localY >= 0 && localY <= drawH;
+    return {
+      mx: (localX / Math.max(1, drawW)) * this.canvasEl.width,
+      my: (localY / Math.max(1, drawH)) * this.canvasEl.height,
+      w: this.canvasEl.width,
+      h: this.canvasEl.height,
+      inside
+    };
+  }
+
+  private findClosestSettlement(mx: number, my: number, w: number, h: number, extraRadius = 0): Settlement | null {
+    let best: Settlement | null = null;
+    let bestDist = 14 + extraRadius;
+    for (const s of this.state.settlements) {
+      const hitR = (s.tier === 'metropolis' ? 14 : s.tier === 'city' ? 11 : 9) + extraRadius;
+      const d = Math.hypot(mx - s.xNorm * w, my - s.yNorm * h);
+      if (d <= hitR && d < bestDist) {
+        bestDist = d;
+        best = s;
+      }
+    }
+    return best;
+  }
+
+  private bindEvents(): void {
+    this.viewportEl.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || !this.devEditor || !this.devEditor.enabled) return;
+      const { mx, my, w, h, inside } = this.getMousePos(e);
+      if (!inside) return;
+      const best = this.findClosestSettlement(mx, my, w, h, 3);
+      if (best) {
+        this.draggingSettlementId = best.id;
+        this.dragMoved = false;
+        this.viewportEl.style.cursor = 'grabbing';
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (this.draggingSettlementId) {
+        this.draggingSettlementId = null;
+        this.viewportEl.style.cursor = 'default';
+      }
+    });
+
+    this.viewportEl.addEventListener('pointermove', (e) => {
+      if (this.draggingSettlementId && this.devEditor && this.devEditor.enabled) {
+        const { mx, my, w, h } = this.getMousePos(e);
+        this.dragMoved = true;
+        if (this.devClickTimer !== null) {
+          window.clearTimeout(this.devClickTimer);
+          this.devClickTimer = null;
+        }
+        this.devEditor.moveSettlement(this.draggingSettlementId, mx / Math.max(1, w), my / Math.max(1, h));
+        return;
+      }
+
+      if (!this.popupSettlementId) {
+        this.mapShader.hoveredDistrictId = null;
+        this.viewportEl.style.cursor = 'default';
+        return;
+      }
+      const { mx, my } = this.getMousePos(e);
+      const hit = this.mapShader.popupItems.find((it) => mx >= it.x && mx <= it.x + it.w && my >= it.y && my <= it.y + it.h);
+      this.mapShader.hoveredDistrictId = hit ? hit.districtId : null;
+      this.viewportEl.style.cursor = hit ? 'pointer' : 'default';
+    });
+
+    this.viewportEl.addEventListener('click', (e) => {
+      if (this.dragMoved) {
+        this.dragMoved = false;
+        return;
+      }
+      const { mx, my, w, h, inside } = this.getMousePos(e);
+      if (!inside) {
+        this.popupSettlementId = null;
+        return;
+      }
+
+      if (this.popupSettlementId) {
+        const hit = this.mapShader.popupItems.find((it) => mx >= it.x && mx <= it.x + it.w && my >= it.y && my <= it.y + it.h);
+        if (hit) {
+          this.state.selectedSettlementId = this.popupSettlementId;
+          this.state.selectedDistrictId = hit.districtId;
+          this.popupSettlementId = null;
+          this.callbacks.onEnterScene();
+          return;
+        }
+        this.popupSettlementId = null;
+      }
+
+      if (this.devEditor && this.devEditor.enabled) {
+        const nx = mx / Math.max(1, w);
+        const ny = my / Math.max(1, h);
+        if (this.devClickTimer !== null) window.clearTimeout(this.devClickTimer);
+        this.devClickTimer = window.setTimeout(() => {
+          this.devClickTimer = null;
+          this.devEditor?.handleMapClick(nx, ny);
+        }, 220);
+        return;
+      }
+
+      const best = this.findClosestSettlement(mx, my, w, h, 0);
+      if (best) {
+        this.state.selectedSettlementId = best.id;
+        this.state.selectedDistrictId = best.districts.at(0)?.id || null;
+        this.callbacks.onRefreshUI();
+      }
+    });
+
+    this.viewportEl.addEventListener('dblclick', (e) => {
+      if (this.devClickTimer !== null) {
+        window.clearTimeout(this.devClickTimer);
+        this.devClickTimer = null;
+      }
+      const { mx, my, w, h, inside } = this.getMousePos(e);
+      if (!inside) return;
+
+      const best = this.findClosestSettlement(mx, my, w, h, 2);
+      if (best) {
+        this.state.selectedSettlementId = best.id;
+        this.state.selectedDistrictId = best.districts.at(0)?.id || null;
+        this.callbacks.onRefreshUI();
+        const allowLockedInDev = Boolean(this.devEditor && this.devEditor.enabled);
+        if (!allowLockedInDev && isWeatherLocked(best)) return;
+        if (best.districts.length > 1) {
+          this.popupSettlementId = best.id;
+        } else {
+          this.popupSettlementId = null;
+          this.callbacks.onEnterScene();
+        }
+      }
+    });
+  }
+}
+
+================================================================================
+FILE: ui/MapShader.ts
+================================================================================
+import { PLANET_TERRAIN } from '../data/planetMap';
+import { tCityName, tDistrictName } from '../i18n';
+import { isWeatherLocked } from '../sim/WorldSim';
+import type { Settlement, WorldState } from '../types/world';
+
+export interface DistrictPopupItem {
+  districtId: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export class MapShader {
+  private gl: WebGLRenderingContext;
+  private bakeProgram: WebGLProgram;
+  private composeProgram: WebGLProgram;
+  private terrainTex: WebGLTexture;
+  private overlayTex: WebGLTexture;
+  private terrainFbo: WebGLFramebuffer;
+  private terrainDirty = true;
+
+  private overlayCanvas: HTMLCanvasElement;
+  private overlayCtx: CanvasRenderingContext2D;
+  private lastOverlayTime = -1;
+  private lastOverlaySig = '';
+
+  popupItems: DistrictPopupItem[] = new Array();
+  hoveredDistrictId: string | null = null;
+
+  mapRect = { x: 0, y: 0, w: 1, h: 1 };
+
+  private uComposeResLoc: WebGLUniformLocation;
+  private uTimeLoc: WebGLUniformLocation;
+  private uSolarLoc: WebGLUniformLocation;
+  private uTerrainLoc: WebGLUniformLocation;
+  private uOverlayLoc: WebGLUniformLocation;
+  private uCloudsLoc: WebGLUniformLocation;
+  private uCloudMetaLoc: WebGLUniformLocation;
+  private cloudVecs = new Float32Array(32);
+  private cloudMeta = new Float32Array(32);
+
+  constructor(private canvas: HTMLCanvasElement) {
+    const gl = canvas.getContext('webgl', { antialias: false, powerPreference: 'low-power' });
+    if (!gl) throw new Error('WebGL недоступен для рендера карты');
+    this.gl = gl;
+
+    const vsSrc = `
+      attribute vec2 aPos;
+      void main() {
+        gl_Position = vec4(aPos, 0.0, 1.0);
+      }
+    `;
+
+    const bakeFsSrc = `
+      precision mediump float;
+      uniform vec2 uRes;
+      uniform float uWaterLevel;
+      uniform vec2 uMountain;
+      uniform vec3 uBiome;
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+
+      vec2 wrapCoord(vec2 p, float periodX) {
+        return vec2(mod(p.x, periodX), p.y);
+      }
+
+      float cyclicNoise(vec2 p, float periodX) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        vec2 i00 = wrapCoord(i, periodX);
+        vec2 i10 = wrapCoord(i + vec2(1.0, 0.0), periodX);
+        vec2 i01 = wrapCoord(i + vec2(0.0, 1.0), periodX);
+        vec2 i11 = wrapCoord(i + vec2(1.0, 1.0), periodX);
+        return mix(
+          mix(hash(i00), hash(i10), u.x),
+          mix(hash(i01), hash(i11), u.x),
+          u.y
+        );
+      }
+
+      float cyclicFbm(vec2 p, float periodX) {
+        float v = 0.0;
+        float a = 0.5;
+        for (int i = 0; i < 5; i++) {
+          v += a * cyclicNoise(p, periodX);
+          p *= 2.0;
+          periodX *= 2.0;
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      float getElevation(vec2 uv) {
+        vec2 p = vec2(uv.x * 6.0, uv.y * 3.2 + 1.4);
+        float continents = cyclicFbm(p, 6.0);
+        float poleDist = min(uv.y, 1.0 - uv.y);
+        float polarShelf = smoothstep(0.11, 0.02, poleDist) * 0.34;
+        float ridge = 1.0 - abs(cyclicNoise(p * 2.0 + vec2(2.0, 3.1), 12.0) * 2.0 - 1.0);
+        ridge = pow(ridge, uMountain.x) * uMountain.y * smoothstep(uWaterLevel, uWaterLevel + 0.24, continents);
+        float lakeNoise = cyclicNoise(vec2(uv.x * 16.0 + 2.0, uv.y * 9.0 + 4.1), 16.0);
+        float smallLakes = smoothstep(0.84, 0.93, lakeNoise) * smoothstep(uWaterLevel + 0.02, uWaterLevel + 0.16, continents) * 0.16;
+        return continents + polarShelf + ridge - smallLakes;
+      }
+
+      float getRiverMask(vec2 uv, float h) {
+        if (h <= uWaterLevel || h > uWaterLevel + 0.30) return 0.0;
+        float poleDist = min(uv.y, 1.0 - uv.y);
+        if (poleDist < 0.13) return 0.0;
+
+        vec2 pos = uv;
+        float eps = 0.004;
+        bool reachedSea = false;
+        float stepsToSea = 0.0;
+
+        for (int i = 0; i < 16; i++) {
+          float c = getElevation(pos);
+          if (c <= uWaterLevel) {
+            reachedSea = true;
+            break;
+          }
+          float gx = getElevation(pos + vec2(eps, 0.0)) - c;
+          float gy = getElevation(pos + vec2(0.0, eps)) - c;
+          vec2 grad = vec2(gx, gy);
+          float gLen = length(grad);
+          if (gLen < 0.0001) break;
+          pos -= (grad / gLen) * 0.0085;
+          pos.x = fract(pos.x);
+          stepsToSea += 1.0;
+        }
+
+        if (!reachedSea) return 0.0;
+
+        vec2 warp = vec2(
+          cyclicFbm(vec2(uv.x * 9.0, uv.y * 5.0), 9.0) - 0.5,
+          cyclicFbm(vec2(uv.x * 9.0 + 3.0, uv.y * 5.0 + 1.8), 9.0) - 0.5
+        ) * 0.09;
+        vec2 rp = vec2((uv.x + warp.x) * 6.0, (uv.y + warp.y) * 3.5 + 0.7);
+
+        float mainField = cyclicNoise(rp, 6.0) - 0.5;
+        float tribField = cyclicNoise(rp * 1.8 + vec2(1.0, 4.2), 10.8) - 0.5;
+        float tribActive = smoothstep(0.0, 0.015, mainField) * smoothstep(2.0, 7.0, stepsToSea);
+        float confluenceBoost = smoothstep(0.05, -0.05, tribField) * 0.0028;
+
+        float sourceTaper = smoothstep(uWaterLevel + 0.30, uWaterLevel + 0.16, h);
+        float mouthFactor = smoothstep(14.0, 0.0, stepsToSea);
+        float mainHalfW = (mix(0.0008, 0.0085, mouthFactor) + confluenceBoost) * sourceTaper;
+        float tribHalfW = mix(0.0006, 0.0042, mouthFactor) * sourceTaper;
+
+        float mainRiver = smoothstep(mainHalfW, mainHalfW * 0.2, abs(mainField));
+        float tribRiver = smoothstep(tribHalfW, tribHalfW * 0.2, abs(tribField)) * tribActive;
+
+        return max(mainRiver, tribRiver) * smoothstep(0.13, 0.19, poleDist) * sourceTaper;
+      }
+
+      void main() {
+        vec2 uv = vec2(gl_FragCoord.x / uRes.x, gl_FragCoord.y / uRes.y);
+        float eps = 0.0022;
+        float h = getElevation(uv);
+        float hx = getElevation(uv + vec2(eps, 0.0));
+        float hy = getElevation(uv + vec2(0.0, eps));
+
+        vec3 normal = normalize(vec3((h - hx) * 16.0, (h - hy) * 16.0, 1.0));
+        vec3 sunDir = normalize(vec3(-0.6, -0.5, 0.62));
+        float shade = clamp(dot(normal, sunDir) * 0.5 + 0.65, 0.48, 1.22);
+
+        vec3 color;
+        float waterLevel = uWaterLevel;
+        if (h < waterLevel) {
+          float depth = clamp((waterLevel - h) / 0.28, 0.0, 1.0);
+          vec3 shallow = vec3(0.11, 0.30, 0.46);
+          vec3 deep = vec3(0.04, 0.11, 0.23);
+          color = mix(shallow, deep, depth);
+          float foam = smoothstep(waterLevel - 0.012, waterLevel, h) * 0.13;
+          color += vec3(foam);
+        } else {
+          float alt = clamp((h - waterLevel) / 0.48, 0.0, 1.0);
+          float poleDist = min(uv.y, 1.0 - uv.y);
+          float detail = cyclicFbm(vec2(uv.x * 24.0, uv.y * 14.0), 24.0);
+          float moisture = cyclicFbm(vec2(uv.x * 5.0 + 3.0, uv.y * 3.5 + 7.2), 5.0);
+          float aridNoise = cyclicFbm(vec2(uv.x * 7.0 + 11.0, uv.y * 4.5 + 2.4), 7.0);
+
+          float tempFactor = smoothstep(0.10, 0.30, poleDist);
+          float aridity = clamp((0.64 - moisture) * 1.9 + (aridNoise - 0.42) * 0.75, 0.0, 1.0) * tempFactor;
+
+          vec3 tropicalGreen = vec3(0.14, 0.35, 0.18);
+          vec3 temperateForest = vec3(0.14, 0.29, 0.18);
+          vec3 steppeOchre = vec3(0.48, 0.46, 0.25);
+          vec3 desertSand = vec3(0.76, 0.64, 0.39);
+          vec3 subpolarTundra = vec3(0.26, 0.31, 0.28);
+          vec3 snowColor = vec3(0.82, 0.88, 0.95);
+          vec3 rockColor = vec3(0.38, 0.36, 0.38);
+
+          vec3 greenBiome = mix(temperateForest, tropicalGreen, smoothstep(0.32, 0.50, poleDist + (moisture - 0.5) * 0.2));
+          vec3 dryBiome = mix(steppeOchre, desertSand, smoothstep(0.42, 0.78, aridity));
+          vec3 land = mix(greenBiome, dryBiome, smoothstep(0.25, 0.58, aridity));
+          land = mix(subpolarTundra, land, smoothstep(0.06, 0.15, poleDist + (moisture - 0.5) * 0.05));
+          land += (detail - 0.5) * 0.08;
+
+          float snowMask = smoothstep(uBiome.x, uBiome.y, poleDist + (detail - 0.5) * 0.04);
+          float coldHighland = smoothstep(0.36, 0.12, poleDist);
+          float mountainRock = smoothstep(0.44, 0.72, alt);
+          float mountainSnow = smoothstep(0.76, 0.94, alt + (detail - 0.5) * 0.07) * coldHighland;
+
+          land = mix(land, rockColor, mountainRock * 0.75);
+          land = mix(land, snowColor, max(snowMask * 0.92, mountainSnow));
+          color = land * shade;
+
+          float riverMask = getRiverMask(uv, h) * (1.0 - aridity * 0.65);
+          if (riverMask > 0.01) {
+            vec3 riverWater = vec3(0.09, 0.26, 0.42);
+            color = mix(color, riverWater, riverMask * 0.92);
+          }
+        }
+        gl_FragColor = vec4(color, 1.0);
+      }
+    `;
+
+    const composeFsSrc = `
+      precision mediump float;
+      uniform vec2 uRes;
+      uniform float uTime;
+      uniform float uSolar;
+      uniform sampler2D uTerrain;
+      uniform sampler2D uOverlay;
+      uniform vec4 uClouds[8];
+      uniform vec4 uCloudMeta[8];
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+          u.y
+        );
+      }
+
+      void main() {
+        vec2 uv = vec2(gl_FragCoord.x / uRes.x, 1.0 - gl_FragCoord.y / uRes.y);
+        vec3 color = texture2D(uTerrain, uv).rgb;
+
+        float localH = mod(uSolar + (uv.x - 0.5) * 24.0 + 24.0, 24.0);
+        float nightMask = 0.0;
+        if (localH >= 20.0 || localH < 5.0) {
+          nightMask = 1.0;
+        } else if (localH >= 5.0 && localH < 8.0) {
+          nightMask = 1.0 - (localH - 5.0) / 3.0;
+        } else if (localH >= 17.0 && localH < 20.0) {
+          nightMask = (localH - 17.0) / 3.0;
+        }
+
+        float twilight = sin(nightMask * 3.14159) * 0.18;
+        color += vec3(twilight, twilight * 0.45, 0.05);
+        color *= mix(1.0, 0.30, nightMask);
+
+        float aspect = uRes.x / max(1.0, uRes.y);
+        for (int i = 0; i < 8; i++) {
+          vec4 c = uClouds[i];
+          vec4 meta = uCloudMeta[i];
+          float density = meta.x;
+          if (density <= 0.01 || c.z <= 0.001) continue;
+
+          float ang = meta.y;
+          vec2 d = vec2((uv.x - c.x) * aspect, uv.y - c.y);
+          float ca = cos(ang), sa = sin(ang);
+          vec2 rd = vec2(d.x * ca + d.y * sa, -d.x * sa + d.y * ca);
+          rd.x /= max(0.2, c.w);
+          float dist = length(rd) / c.z;
+          if (dist < 1.35) {
+            float turb = noise(uv * 16.0 + vec2(float(i) * 3.1, uTime * 0.04));
+            float shape = smoothstep(1.25, 0.15, dist + (turb - 0.5) * 0.35);
+            bool isSevere = meta.z > 0.5;
+            bool isCold = min(c.y, 1.0 - c.y) < 0.28;
+            float baseOpacity = isSevere ? 0.96 : 0.76;
+            float alpha = clamp(shape * density * baseOpacity * 1.35, 0.0, 0.96);
+            vec3 stormRim = vec3(0.58, 0.66, 0.84);
+            vec3 stormCore = vec3(0.26, 0.24, 0.42);
+            vec3 cloudCol = !isSevere
+              ? vec3(0.88, 0.92, 0.98)
+              : (isCold
+                  ? mix(vec3(0.60, 0.80, 0.98), vec3(0.90, 0.96, 1.0), shape)
+                  : mix(stormRim, stormCore, smoothstep(0.18, 0.85, shape)));
+            cloudCol *= mix(1.0, 0.82, nightMask);
+            color = mix(color, cloudCol, alpha);
+          }
+        }
+
+        vec4 ui = texture2D(uOverlay, uv);
+        color = mix(color, ui.rgb, ui.a);
+
+        gl_FragColor = vec4(color, 1.0);
+      }
+    `;
+
+    this.bakeProgram = this.createProgram(vsSrc, bakeFsSrc);
+    this.composeProgram = this.createProgram(vsSrc, composeFsSrc);
+
+    this.uComposeResLoc = gl.getUniformLocation(this.composeProgram, 'uRes')!;
+    this.uTimeLoc = gl.getUniformLocation(this.composeProgram, 'uTime')!;
+    this.uSolarLoc = gl.getUniformLocation(this.composeProgram, 'uSolar')!;
+    this.uTerrainLoc = gl.getUniformLocation(this.composeProgram, 'uTerrain')!;
+    this.uOverlayLoc = gl.getUniformLocation(this.composeProgram, 'uOverlay')!;
+    this.uCloudsLoc = gl.getUniformLocation(this.composeProgram, 'uClouds')!;
+    this.uCloudMetaLoc = gl.getUniformLocation(this.composeProgram, 'uCloudMeta')!;
+
+    this.terrainTex = this.createLinearTexture();
+    this.overlayTex = this.createLinearTexture();
+    this.terrainFbo = gl.createFramebuffer()!;
+    this.overlayCanvas = document.createElement('canvas');
+    this.overlayCtx = this.overlayCanvas.getContext('2d')!;
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const posLoc = gl.getAttribLocation(this.composeProgram, 'aPos');
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+  }
+
+  private createLinearTexture(): WebGLTexture {
+    const gl = this.gl;
+    const tex = gl.createTexture()!;
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return tex;
+  }
+
+  resize(width: number, height: number): void {
+    const targetAspect = 2.0;
+    const viewAspect = width / Math.max(1, height);
+    let mw = width;
+    let mh = height;
+    if (viewAspect > targetAspect) {
+      mw = Math.floor(height * targetAspect);
+    } else {
+      mh = Math.floor(width / targetAspect);
+    }
+    const mx = Math.floor((width - mw) * 0.5);
+    const my = Math.floor((height - mh) * 0.5);
+    this.mapRect = { x: mx, y: my, w: Math.max(1, mw), h: Math.max(1, mh) };
+
+    this.canvas.width = this.mapRect.w;
+    this.canvas.height = this.mapRect.h;
+    this.canvas.style.position = 'absolute';
+    this.canvas.style.left = `${mx}px`;
+    this.canvas.style.top = `${my}px`;
+    this.canvas.style.width = `${this.mapRect.w}px`;
+    this.canvas.style.height = `${this.mapRect.h}px`;
+    this.canvas.style.maxWidth = 'none';
+    this.canvas.style.maxHeight = 'none';
+
+    this.overlayCanvas.width = this.mapRect.w;
+    this.overlayCanvas.height = this.mapRect.h;
+    this.terrainDirty = true;
+    this.lastOverlaySig = '';
+  }
+
+  private bakeTerrain(): void {
+    const gl = this.gl;
+    const w = Math.max(1, this.canvas.width);
+    const h = Math.max(1, this.canvas.height);
+    const t = PLANET_TERRAIN;
+
+    gl.bindTexture(gl.TEXTURE_2D, this.terrainTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.terrainFbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.terrainTex, 0);
+    gl.viewport(0, 0, w, h);
+
+    gl.useProgram(this.bakeProgram);
+    gl.uniform2f(gl.getUniformLocation(this.bakeProgram, 'uRes'), w, h);
+    gl.uniform1f(gl.getUniformLocation(this.bakeProgram, 'uWaterLevel'), t.waterLevel);
+    gl.uniform2f(gl.getUniformLocation(this.bakeProgram, 'uMountain'), t.mountainPower, t.mountainHeight);
+    gl.uniform3f(gl.getUniformLocation(this.bakeProgram, 'uBiome'), t.polarSnowStart, t.polarSnowFull, t.tropicalBandWidth);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    this.terrainDirty = false;
+  }
+
+  render(state: WorldState, elapsed: number, popupSettlementId: string | null = null): void {
+    const gl = this.gl;
+    for (let i = 0; i < 8; i++) {
+      const c = state.clouds.at(i);
+      const base = i * 4;
+      if (c) {
+        this.cloudVecs[base] = c.x;
+        this.cloudVecs[base + 1] = c.y;
+        this.cloudVecs[base + 2] = Math.max(0.06, c.radius);
+        this.cloudVecs[base + 3] = 1.0;
+        this.cloudMeta[base] = c.density;
+        this.cloudMeta[base + 1] = 0.0;
+        this.cloudMeta[base + 2] = c.isSevere ? 1.0 : 0.0;
+        this.cloudMeta[base + 3] = 0.0;
+      } else {
+        this.cloudMeta[base] = 0.0;
+      }
+    }
+
+    if (this.terrainDirty) {
+      this.bakeTerrain();
+    }
+
+    const sig = `${tCityName('__lang__', '')}|${state.selectedSettlementId}|${popupSettlementId}|${this.hoveredDistrictId}|${state.settlements.map((s) => `${s.xNorm.toFixed(3)},${s.yNorm.toFixed(3)}:${s.weather}:${s.districts.reduce((a, d) => a + d.autoMortars, 0)}`).join(',')}`;
+    if (sig !== this.lastOverlaySig || elapsed - this.lastOverlayTime > 0.03) {
+      this.lastOverlaySig = sig;
+      this.lastOverlayTime = elapsed;
+      this.updateOverlayTexture(state, elapsed, popupSettlementId);
+    }
+
+    gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+    gl.useProgram(this.composeProgram);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, this.terrainTex);
+    gl.uniform1i(this.uTerrainLoc, 0);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, this.overlayTex);
+    gl.uniform1i(this.uOverlayLoc, 1);
+    gl.uniform2f(this.uComposeResLoc, this.canvas.width, this.canvas.height);
+    gl.uniform1f(this.uTimeLoc, elapsed);
+    gl.uniform1f(this.uSolarLoc, state.solarTimeHours);
+    gl.uniform4fv(this.uCloudsLoc, this.cloudVecs);
+    gl.uniform4fv(this.uCloudMetaLoc, this.cloudMeta);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  private updateOverlayTexture(state: WorldState, elapsed: number, popupSettlementId: string | null): void {
+    const ctx = this.overlayCtx;
+    const width = this.overlayCanvas.width;
+    const height = this.overlayCanvas.height;
+    ctx.clearRect(0, 0, width, height);
+
+    ctx.fillStyle = 'rgba(5, 11, 24, 0.68)';
+    ctx.fillRect(0, 0, width, 20);
+
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+    ctx.lineWidth = 1;
+    ctx.font = 'bold 10px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    for (let z = 0; z < 24; z++) {
+      const x = (z / 24) * width;
+      if (z > 0) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      const tz = z - 12;
+      const label = tz === 0 ? 'UTC' : tz > 0 ? `+${tz}` : `${tz}`;
+      ctx.fillStyle = '#e6f0ff';
+      ctx.fillText(label, x + width / 48, 5);
+    }
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+
+    ctx.setLineDash([6, 6]);
+    ctx.strokeStyle = 'rgba(255, 210, 120, 0.25)';
+    ctx.beginPath();
+    ctx.moveTo(0, height * 0.5);
+    ctx.lineTo(width, height * 0.5);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    for (const c of state.clouds) {
+      if (c.isSevere && c.density > 0.25) {
+        const isCold = Math.min(c.y, 1 - c.y) < 0.28;
+        ctx.font = 'bold 16px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.strokeStyle = '#050814';
+        ctx.lineWidth = 3;
+        ctx.strokeText(isCold ? '❄️' : '⚡', c.x * width, c.y * height);
+        ctx.fillStyle = isCold ? '#bfe6ff' : '#ffd000';
+        ctx.fillText(isCold ? '❄️' : '⚡', c.x * width, c.y * height);
+      }
+    }
+
+    for (const s of state.settlements) {
+      this.drawSettlement(ctx, state, s, width, height, elapsed);
+    }
+
+    this.popupItems = new Array();
+    if (popupSettlementId) {
+      const target = state.settlements.find((s) => s.id === popupSettlementId);
+      if (target && target.districts.length > 1) {
+        this.drawDistrictPopup(ctx, target, width, height);
+      }
+    }
+
+    const gl = this.gl;
+    gl.bindTexture(gl.TEXTURE_2D, this.overlayTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.overlayCanvas);
+  }
+
+  private drawSettlement(
+    ctx: CanvasRenderingContext2D,
+    state: WorldState,
+    s: Settlement,
+    width: number,
+    height: number,
+    elapsed: number
+  ): void {
+    const x = s.xNorm * width;
+    const y = s.yNorm * height;
+    const r = s.tier === 'metropolis' ? 9 : s.tier === 'city' ? 6.5 : 5;
+    const locked = isWeatherLocked(s);
+    const totalAuto = s.districts.reduce((acc, d) => acc + d.autoMortars, 0);
+
+    if (totalAuto > 0 && !locked) {
+      const pulse = (elapsed * 1.6) % 1;
+      ctx.strokeStyle = `rgba(255, 208, 0, ${(1 - pulse) * 0.7})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x, y, r + pulse * 18, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = locked ? '#ff4d6d' : totalAuto > 0 ? '#ffd000' : '#70b5ff';
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    const isSel = s.id === state.selectedSettlementId;
+    if (isSel) {
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x, y, r + 5, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    const shortName = tCityName(s.id, s.name).replace(/\s*\(UTC[^)]*\)/, '');
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = isSel ? 'bold 13px system-ui, sans-serif' : '12px system-ui, sans-serif';
+    const textW = ctx.measureText(shortName).width;
+    const lx = x + r + 6;
+    ctx.fillStyle = 'rgba(5, 11, 24, 0.76)';
+    ctx.beginPath();
+    ctx.roundRect(lx - 4, y - 9, textW + 8, 17, 4);
+    ctx.fill();
+    ctx.fillStyle = isSel ? '#ffd000' : '#eaf2ff';
+    ctx.fillText(shortName, lx, y + 4);
+  }
+
+  private drawDistrictPopup(ctx: CanvasRenderingContext2D, s: Settlement, width: number, height: number): void {
+    const locked = isWeatherLocked(s);
+    const cityLabel = tCityName(s.id, s.name);
+    const titleText = locked ? `⚠ ${cityLabel} (Шторм)` : `Выберите район (${cityLabel}):`;
+    ctx.font = 'bold 11px system-ui, sans-serif';
+    let maxW = ctx.measureText(titleText).width + 24;
+    ctx.font = '12px system-ui, sans-serif';
+    for (const d of s.districts) {
+      const rowW = ctx.measureText(`🎆 ${tDistrictName(d.id, d.name)}`).width + 82;
+      if (rowW > maxW) maxW = rowW;
+    }
+
+    const boxW = Math.max(240, Math.ceil(maxW));
+    const rowH = 28;
+    const boxH = 26 + s.districts.length * rowH + 8;
+    let bx = s.xNorm * width + 18;
+    let by = s.yNorm * height - boxH * 0.5;
+    if (bx + boxW > width - 12) bx = s.xNorm * width - boxW - 18;
+    bx = Math.max(12, bx);
+    by = Math.max(28, Math.min(height - boxH - 12, by));
+
+    ctx.fillStyle = 'rgba(7, 15, 30, 0.94)';
+    ctx.strokeStyle = locked ? '#ff4d6d' : '#ffd000';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, boxW, boxH, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.font = 'bold 11px system-ui, sans-serif';
+    ctx.fillStyle = locked ? '#ff6b8b' : '#ffd000';
+    ctx.fillText(titleText, bx + 10, by + 17);
+
+    for (let i = 0; i < s.districts.length; i++) {
+      const d = s.districts.at(i)!;
+      const ry = by + 26 + i * rowH;
+      if (this.hoveredDistrictId === d.id && !locked) {
+        ctx.fillStyle = 'rgba(45, 92, 168, 0.75)';
+        ctx.fillRect(bx + 5, ry, boxW - 10, rowH - 3);
+      }
+      ctx.font = '12px system-ui, sans-serif';
+      ctx.fillStyle = locked ? '#788aa8' : '#eef5ff';
+      ctx.fillText(`🎆 ${tDistrictName(d.id, d.name)}`, bx + 12, ry + 17);
+      ctx.font = '10px monospace';
+      ctx.fillStyle = '#00ff88';
+      ctx.fillText(`+${d.currentJoyRate.toFixed(1)}/с`, bx + boxW - 56, ry + 17);
+      if (!locked) {
+        this.popupItems.push({ districtId: d.id, x: bx + 5, y: ry, w: boxW - 10, h: rowH - 3 });
+      }
+    }
+  }
+
+  private createProgram(vsSrc: string, fsSrc: string): WebGLProgram {
+    const gl = this.gl;
+    const vs = this.compile(gl.VERTEX_SHADER, vsSrc);
+    const fs = this.compile(gl.FRAGMENT_SHADER, fsSrc);
+    const prog = gl.createProgram()!;
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    return prog;
+  }
+
+  private compile(type: number, src: string): WebGLShader {
+    const gl = this.gl;
+    const shader = gl.createShader(type)!;
+    gl.shaderSource(shader, src);
+    gl.compileShader(shader);
+    return shader;
+  }
+}
+

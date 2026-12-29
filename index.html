@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Midnight Lights — Огни полуночи</title>
+  </head>
+  <body>
+    <div id="app-shell">
+    <header class="hud-top">
+      <div class="hud-left">
+        <div class="lang-switcher" id="lang-switcher">
+          <button type="button" data-lang="ru" class="btn-secondary">RU</button>
+          <button type="button" data-lang="en" class="btn-secondary">EN</button>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="stat-pill">
+          <span class="stat-label">✨ РАДОСТЬ</span>
+          <span id="joy-value" class="stat-value">0</span>
+          <span id="joy-rate" class="stat-rate">(+0.0/с)</span>
+        </div>
+        <button id="back-to-map-btn" class="btn-secondary hidden">🌍 КАРТА ПЛАНЕТЫ</button>
+      </div>
+    </header>
+
+      <main id="workspace">
+        <aside id="map-panel" class="side-panel">
+          <h2 id="selected-name">Выберите город на планете</h2>
+          <p id="selected-info" class="muted">Кликните по населённому пункту, чтобы осмотреть районы или запустить салют.</p>
+        <div id="district-list" class="district-list"></div>
+        <div id="map-actions" class="panel-actions hidden">
+          <button id="assign-auto-btn" class="btn-secondary">🤖 ПОСТАВИТЬ АВТО-МОРТИРУ</button>
+        </div>
+        <hr class="divider" />
+          <div class="shop-section">
+            <h3>Мастерская пиротехника</h3>
+            <div id="shop-mortars"></div>
+            <div id="shop-shells"></div>
+          </div>
+        </aside>
+
+        <section id="right-column">
+          <main id="map-viewport" class="map-viewport">
+            <canvas id="map-gl-canvas"></canvas>
+          </main>
+          <footer id="boosts-panel" class="boosts-panel">
+            <span class="boosts-label">⚡ БУСТЫ И СПОСОБНОСТИ:</span>
+            <div id="boosts-slots" class="boosts-slots">
+              <button class="boost-slot" disabled>Слот 1 (Скоро)</button>
+              <button class="boost-slot" disabled>Слот 2 (Скоро)</button>
+              <button class="boost-slot" disabled>Слот 3 (Скоро)</button>
+            </div>
+          </footer>
+        </section>
+      </main>
+    </div>
+
+    <div id="scene3d-container" class="hidden"></div>
+
+    <div id="fire-panel" class="bottom-panel hidden">
+      <div class="fire-header-row">
+        <div class="fire-location" id="local-place-title">Город — Район</div>
+        <div id="local-district-switcher" class="btn-row"></div>
+      </div>
+      <div class="fire-stats">
+          <span id="local-light-stat">Освещённость: Ночь (x1.0)</span>
+          <span id="local-cadence-stat">Ритм залпов: Норма</span>
+          <span id="local-variety-stat">Разнообразие: 1 / 1</span>
+        </div>
+        <div class="fire-controls">
+          <div id="shell-selector" class="btn-row"></div>
+          <button id="launch-btn" class="btn-fire">🚀 ЗАПУСК (ПРОБЕЛ)</button>
+        </div>
+      </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
