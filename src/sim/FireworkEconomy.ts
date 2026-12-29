@@ -125,7 +125,7 @@ export function buyAutoDurationUpgrade(state: WorldState): boolean {
 }
 
 export function getNewMortarCost(state: WorldState): number {
-  return Math.floor(150 * Math.pow(1.07, state.totalMortars - 1));
+  return Math.floor(150 * Math.pow(1.09, state.totalMortars - 1));
 }
 
 export function buyNewMortar(state: WorldState): boolean {
