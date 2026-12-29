@@ -19,7 +19,7 @@ export const DA_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Affyr fyrværkeri i takt',
   'guide.step2_desc': 'Tryk på Mellemrum eller affyringsknappen for at øge publikums begejstring og optjene kvanter af glæde i sekundet.',
   'guide.step3_title': '3. Placer auto-morterer',
-  'guide.step3_desc': 'Køb morterer og placer dem i bydele (op til 4 pr. bydel). De skyder fra kl. 23:00, og variation giver bonus.',
+  'guide.step3_desc': 'Køb morterer og placer dem i bydele (op til 4 pr. bydel). Byer med en auto-morter vises med 🎆 på kortet, og når alle pladser i alle bydele er fyldt, vises en guldkrone 👑 over byen.',
   'guide.step4_title': '4. Forskning og tidsfrys',
   'guide.step4_desc': 'Lås op for nye bomber, spor og forskning til venstre, eller brug ⏸ Frys tiden for blot at nyde showet.',
   'guide.got_it': 'Forstået, lad os starte!',

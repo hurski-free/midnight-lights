@@ -19,7 +19,7 @@ export const ZH_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. 按节奏发射烟花',
   'guide.step2_desc': '按空格键或发射按钮提升观众热情，每秒持续产生欢乐量子。',
   'guide.step3_title': '3. 部署自动发射筒',
-  'guide.step3_desc': '购买发射筒并部署到各个区域（每个区域最多 4 座）。它们从 23:00 自动发射，烟花种类越丰富加成越高。',
+  'guide.step3_desc': '购买发射筒并部署到各个区域（每个区域最多 4 座）。已部署自动发射筒的城市会在地图上显示 🎆 图标，当所有区域的全部槽位都填满时，城市上方会出现金色皇冠 👑。',
   'guide.step4_title': '4. 研究中心与冻结时间',
   'guide.step4_desc': '在左侧面板解锁新烟花、尾迹与研究项目，或点击 ⏸ 冻结时间静静欣赏烟花盛典。',
   'guide.got_it': '明白了，开始吧！',

@@ -19,7 +19,7 @@ export const SV_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Avfyra fyrverkerier i takt',
   'guide.step2_desc': 'Tryck på Mellanslag eller avfyrningsknappen för att höja stämningen och tjäna glädjekvanta per sekund.',
   'guide.step3_title': '3. Placera auto-mörsare',
-  'guide.step3_desc': 'Köp mörsare och placera upp till 4 per stadsdel. De skjuter från kl. 23:00 och variation ger extra bonus.',
+  'guide.step3_desc': 'Köp mörsare och placera upp till 4 per stadsdel. Städer med auto-mörsare markeras med 🎆 på kartan, och när alla platser i alla stadsdelar är fyllda visas en guldkrona 👑 över staden.',
   'guide.step4_title': '4. Forskning och frys tiden',
   'guide.step4_desc': 'Lås upp nya pjäser, spår och forskning till vänster, eller använd ⏸ Frys tiden för att bara njuta av showen.',
   'guide.got_it': 'Uppfattat, nu kör vi!',

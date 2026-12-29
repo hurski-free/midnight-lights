@@ -219,7 +219,7 @@ export const MAX_QUICK_FUSE_LEVEL = 5;
 
 export function getQuickFuseCost(state: WorldState): number {
   const lvl = state.quickFuseLevel || 0;
-  return Math.floor(1200 * Math.pow(2.1, lvl));
+  return Math.floor(100 * Math.pow(1.6, lvl));
 }
 
 export function buyQuickFuseUpgrade(state: WorldState): boolean {

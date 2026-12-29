@@ -19,7 +19,7 @@ export const NL_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Lanceer vuurwerk op maat',
   'guide.step2_desc': 'Druk op Spatie of Lanceren om het publiek enthousiast te maken en vreugdekwanta per seconde te verdienen.',
   'guide.step3_title': '3. Plaats auto-mortieren',
-  'guide.step3_desc': 'Koop mortieren en plaats er maximaal 4 per wijk. Ze vuren vanaf 23:00 uur en variatie verhoogt de opbrengst.',
+  'guide.step3_desc': 'Koop mortieren en plaats er maximaal 4 per wijk. Steden met een auto-mortier krijgen een 🎆-icoon op de kaart, en als alle plekken in alle wijken vol zijn verschijnt er een gouden kroon 👑 boven de stad.',
   'guide.step4_title': '4. Onderzoek & tijd bevriezen',
   'guide.step4_desc': 'Ontgrendel links nieuwe effecten, sporen en onderzoeken, of gebruik ⏸ Tijd bevriezen om van de show te genieten.',
   'guide.got_it': 'Begrepen, laten we spelen!',

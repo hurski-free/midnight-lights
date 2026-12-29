@@ -19,7 +19,7 @@ export const VI_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Bắn pháo hoa đúng nhịp',
   'guide.step2_desc': 'Nhấn Phím cách hoặc nút Bắn pháo để tăng sự phấn khích của khán giả và tạo Lượng tử niềm vui mỗi giây.',
   'guide.step3_title': '3. Đặt cối tự động',
-  'guide.step3_desc': 'Mua ống phóng và đặt tối đa 4 khẩu mỗi quận. Chúng tự bắn từ 23:00 và sự đa dạng pháo giúp tăng thưởng.',
+  'guide.step3_desc': 'Mua ống phóng và đặt tối đa 4 khẩu mỗi quận. Thành phố có cối tự động sẽ hiện biểu tượng 🎆 trên bản đồ, và khi lấp đầy mọi ô ở tất cả các quận sẽ có vương miện vàng 👑 phía trên.',
   'guide.step4_title': '4. Nghiên cứu & đóng băng thời gian',
   'guide.step4_desc': 'Mở khóa loại pháo, vệt bay và nghiên cứu ở bảng bên trái, hoặc dùng ⏸ Đóng băng thời gian để ngắm màn trình diễn.',
   'guide.got_it': 'Đã hiểu, bắt đầu thôi!',

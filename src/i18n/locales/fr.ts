@@ -19,7 +19,7 @@ export const FR_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Tirez en rythme',
   'guide.step2_desc': 'Appuyez sur Espace ou Tirer pour faire monter l’enthousiasme et produire des quanta de joie par seconde.',
   'guide.step3_title': '3. Déployez des auto-mortiers',
-  'guide.step3_desc': 'Achetez des mortiers et placez-en jusqu’à 4 par quartier. Ils tirent dès 23h00 et la variété des bombes augmente les gains.',
+  'guide.step3_desc': 'Achetez des mortiers et placez-en jusqu’à 4 par quartier. Une ville équipée d’un auto-mortier affiche 🎆 sur la carte, et une couronne d’or 👑 apparaît au-dessus lorsque tous les emplacements de tous ses quartiers sont remplis.',
   'guide.step4_title': '4. Recherche et temps figé',
   'guide.step4_desc': 'Débloquez de nouveaux feux, traînées et recherches à gauche, ou utilisez ⏸ Figer le temps pour admirer le spectacle.',
   'guide.got_it': 'Compris, c’est parti !',

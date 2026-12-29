@@ -19,7 +19,7 @@ export const ES_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Lanza fuegos con buen ritmo',
   'guide.step2_desc': 'Pulsa Espacio o Lanzar para aumentar la emoción del público y generar cuantos de alegría por segundo.',
   'guide.step3_title': '3. Coloca auto-morteros',
-  'guide.step3_desc': 'Compra morteros y asigna hasta 4 por distrito. Disparan desde las 23:00 y la variedad de carcasas multiplica los ingresos.',
+  'guide.step3_desc': 'Compra morteros y asigna hasta 4 por distrito. Las ciudades con un auto-mortero muestran el icono 🎆 en el mapa, y al llenar todos los espacios de todos sus distritos aparece una corona dorada 👑 encima.',
   'guide.step4_title': '4. Investigación y congelar tiempo',
   'guide.step4_desc': 'Desbloquea nuevos fuegos, estelas e investigaciones a la izquierda, o usa ⏸ Congelar tiempo para disfrutar del espectáculo.',
   'guide.got_it': '¡Entendido, a jugar!',

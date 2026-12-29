@@ -19,7 +19,7 @@ export const ID_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Luncurkan Kembang Api Sesuai Irama',
   'guide.step2_desc': 'Tekan Spasi atau Luncurkan untuk meningkatkan antusiasme penonton dan menghasilkan Kuanta Kebahagiaan per detik.',
   'guide.step3_title': '3. Pasang Mortir Otomatis',
-  'guide.step3_desc': 'Beli mortir dan pasang hingga 4 per distrik. Mortir menembak mulai pukul 23:00, dan variasi jenis memberi bonus.',
+  'guide.step3_desc': 'Beli mortir dan pasang hingga 4 per distrik. Kota dengan mortir otomatis ditandai ikon 🎆 di peta, dan jika semua slot di semua distrik terisi penuh akan muncul mahkota emas 👑 di atas kota.',
   'guide.step4_title': '4. Riset & Bekukan Waktu',
   'guide.step4_desc': 'Buka kembang api baru, jejak roket, dan riset di panel kiri, atau gunakan ⏸ Bekukan Waktu untuk menikmati pertunjukan.',
   'guide.got_it': 'Mengerti, ayo mulai!',

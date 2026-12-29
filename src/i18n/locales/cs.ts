@@ -19,7 +19,7 @@ export const CS_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Odpalujte ohňostroje v rytmu',
   'guide.step2_desc': 'Stiskněte Mezerník nebo tlačítko odpalu pro zvýšení nadšení diváků a zisk kvant radosti za sekundu.',
   'guide.step3_title': '3. Rozmisťujte auto-moždíře',
-  'guide.step3_desc': 'Kupujte moždíře a umisťujte je do čtvrtí (až 4 na čtvrť). Střílejí od 23:00 a různé druhy rachejtlí zvyšují bonus.',
+  'guide.step3_desc': 'Kupujte moždíře a umisťujte je do čtvrtí (až 4 na čtvrť). Město s auto-moždířem má na mapě ikonu 🎆 a po zaplnění všech slotů ve všech čtvrtích se nad ním objeví zlatá koruna 👑.',
   'guide.step4_title': '4. Výzkum a zmrazení času',
   'guide.step4_desc': 'Odemkněte nové ohňostroje, stopy a výzkumy vlevo nebo použijte ⏸ Zmrazit čas ke sledování podívané.',
   'guide.got_it': 'Rozumím, jdeme na to!',

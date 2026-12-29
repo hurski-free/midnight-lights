@@ -19,7 +19,7 @@ export const PT_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Lance fogos no ritmo certo',
   'guide.step2_desc': 'Pressione Espaço ou Lançar para aumentar a empolgação do público e gerar quanta de alegria por segundo.',
   'guide.step3_title': '3. Posicione auto-morteiros',
-  'guide.step3_desc': 'Compre morteiros e coloque até 4 por distrito. Eles disparam a partir das 23:00 e a variedade aumenta os ganhos.',
+  'guide.step3_desc': 'Compre morteiros e coloque até 4 por distrito. Cidades com auto-morteiro recebem o ícone 🎆 no mapa e, ao preencher todos os espaços de todos os distritos, surge uma coroa dourada 👑 acima da cidade.',
   'guide.step4_title': '4. Pesquisa e congelar tempo',
   'guide.step4_desc': 'Desbloqueie novos fogos, rastros e pesquisas à esquerda, ou use ⏸ Congelar tempo para admirar o espetáculo.',
   'guide.got_it': 'Entendi, vamos jogar!',

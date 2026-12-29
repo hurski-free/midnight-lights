@@ -19,7 +19,7 @@ export const NO_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Skyt opp fyrverkeri i rytme',
   'guide.step2_desc': 'Trykk på Mellomrom eller oppskytningsknappen for å øke begeistringen og tjene kvanter av glede per sekund.',
   'guide.step3_title': '3. Plasser auto-mortere',
-  'guide.step3_desc': 'Kjøp mortere og plasser opptil 4 per bydel. De skyter fra kl. 23:00, og variasjon gir høyere bonus.',
+  'guide.step3_desc': 'Kjøp mortere og plasser opptil 4 per bydel. Byer med auto-morter merkes med 🎆 på kartet, og når alle plasser i alle bydeler er fylt, vises en gullkrone 👑 over byen.',
   'guide.step4_title': '4. Forskning og tidsfrys',
   'guide.step4_desc': 'Lås opp nye effekter, spor og forskning til venstre, eller bruk ⏸ Frys tiden for å nyte showet.',
   'guide.got_it': 'Forstått, la oss starte!',

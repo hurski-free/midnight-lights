@@ -19,7 +19,7 @@ export const FI_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Laukaise ilotulitteita rytmissä',
   'guide.step2_desc': 'Paina Välilyöntiä tai Laukaisua nostaaksesi yleisön innostusta ja tuottaaksesi ilon kvantteja sekunnissa.',
   'guide.step3_title': '3. Aseta automaattiheittimiä',
-  'guide.step3_desc': 'Osta heittimiä ja sijoita niitä kaupunginosiin (enintään 4/alue). Ne ampuvat klo 23:00 alkaen, ja monipuolisuus tuo bonuksen.',
+  'guide.step3_desc': 'Osta heittimiä ja sijoita niitä kaupunginosiin (enintään 4/alue). Automaattiheittimellä varustettu kaupunki merkitään kartalle 🎆-kuvakkeella, ja kun kaikkien kaupunginosien kaikki paikat on täytetty, ylle ilmestyy kultakruunu 👑.',
   'guide.step4_title': '4. Tutkimus ja ajan pysäytys',
   'guide.step4_desc': 'Avaa uusia raketteja, vanoja ja tutkimuksia vasemmalta tai käytä ⏸ Pysäytä aika ihaillaksesi näytöstä.',
   'guide.got_it': 'Selvä, aloitetaan!',

@@ -19,7 +19,7 @@ export const HU_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Indíts tűzijátékot ütemre',
   'guide.step2_desc': 'Nyomd meg a Szóközt vagy az Indítás gombot a lelkesedés növeléséhez és a másodpercenkénti örömkvantumokhoz.',
   'guide.step3_title': '3. Telepíts auto-mozsarakat',
-  'guide.step3_desc': 'Vásárolj mozsarakat és helyezz el kerületenként legfeljebb 4-et. 23:00-tól tüzelnek, a változatosság pedig bónuszt ad.',
+  'guide.step3_desc': 'Vásárolj mozsarakat és helyezz el kerületenként legfeljebb 4-et. Az auto-mozsárral rendelkező városokat 🎆 ikon jelöli a térképen, ha pedig minden kerület minden helye megtelik, aranykorona 👑 jelenik meg felettük.',
   'guide.step4_title': '4. Kutatás és időmegállítás',
   'guide.step4_desc': 'Oldj fel új tölteteket, csóvákat és kutatásokat bal oldalon, vagy használd a ⏸ Idő megállítása gombot a látványhoz.',
   'guide.got_it': 'Értem, induljunk!',

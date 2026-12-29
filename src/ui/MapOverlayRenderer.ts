@@ -1,4 +1,5 @@
 import { tCityName } from '../i18n';
+import { MAX_DISTRICT_AUTO_MORTARS } from '../sim/FireworkEconomy';
 import {
   getLightMultiplier,
   getLocalHour,
@@ -7,6 +8,43 @@ import {
   isWeatherLocked
 } from '../sim/WorldSim';
 import type { Settlement, WorldState } from '../types/world';
+
+const CROWN_PATH = new Path2D(
+  'M3 18h18v2.2H3V18zm1.2-1.5L2.4 7.8l5.3 4.1L12 5.4l4.3 6.5 5.3-4.1-1.8 8.7H4.2z'
+);
+
+function drawFullCoverageCrown(ctx: CanvasRenderingContext2D, cx: number, bottomY: number): void {
+  const size = 15;
+  ctx.save();
+  ctx.translate(cx - size * 0.5, bottomY - size + 1.5);
+  const scale = size / 24;
+  ctx.scale(scale, scale);
+
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 2.6;
+  ctx.strokeStyle = 'rgba(5, 11, 24, 0.92)';
+  ctx.stroke(CROWN_PATH);
+
+  const grad = ctx.createLinearGradient(0, 5, 0, 20);
+  grad.addColorStop(0, '#fff078');
+  grad.addColorStop(0.55, '#ffd000');
+  grad.addColorStop(1, '#d49000');
+  ctx.fillStyle = grad;
+  ctx.fill(CROWN_PATH);
+
+  ctx.fillStyle = '#fff9c4';
+  for (const [jx, jy] of [
+    [2.4, 7.2],
+    [12.0, 4.8],
+    [21.6, 7.2]
+  ]) {
+    ctx.beginPath();
+    ctx.arc(jx, jy, 1.35, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
 
 export class MapOverlayRenderer {
   readonly canvas: HTMLCanvasElement;
@@ -150,6 +188,13 @@ export class MapOverlayRenderer {
       ctx.arc(x, y, r + (isSel ? 9 : 6), 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
+    }
+
+    const isFullyEquipped =
+      s.districts.length > 0 &&
+      s.districts.every((dist) => dist.autoMortars >= MAX_DISTRICT_AUTO_MORTARS);
+    if (isFullyEquipped) {
+      drawFullCoverageCrown(ctx, x, y - r - (isSel ? 6 : 2));
     }
 
     const baseName = tCityName(s.id).replace(/\s*\(UTC[^)]*\)/, '');

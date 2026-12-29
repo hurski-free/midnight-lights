@@ -45,7 +45,7 @@
       "workshop_upgrades": [
         "Purchase additional mortars with Quanta of Joy (base 150, ×1.04 exponential scaling; displays unallocated mortar count on the button).",
         "Extend night auto-mortar firing window by +1h steps (23:00–00:00 up to 23:00–03:00, 3 levels).",
-        "Quick Fuse upgrade: reduces manual launch cooldown by -0.2s per level (up to 5 levels, down to 0.6s).",
+        "Quick Fuse upgrade: reduces manual launch cooldown by -0.2s per level (base 100, ×1.6 exponential scaling, up to 5 levels, down to 0.6s).",
         "Unlock 7 additional 3D firework shell types with custom vector icons (5,000 Quanta each) and 3 rocket flight trails (25,000 Quanta each, randomly chosen per launch)."
       ],
       "research_center": [
@@ -75,7 +75,7 @@
   "world_map_and_environment": {
     "planet_map": {
       "geography": "Full 2:1 equirectangular world map across 24 UTC time zones (xNorm 0..1) and polar-to-equatorial latitudes (yNorm 0..1) with procedural continents, mountain ridges, rivers, lakes, deserts, steppes, forests, and polar ice caps.",
-      "navigation": "Top HUD centers Quanta of Joy, places Back to Map (with Escape hotkey) on the left, and groups Language, Sound, Guide, and Dev tools on the right. The persistent left sidebar displays settlement name, live HH:MM clock with translucent time-freeze button, total population & real-time weather, Effects summary (light & variety multipliers), a fixed-height district list with 4 interactive mortar slot icons (+ / shell SVG) that open contextual inline shell popovers, tabbed Pyrotechnic Workshop / Research Center, and a subtle bottom Reset Progress button.",
+      "navigation": "Top HUD centers Quanta of Joy, places Back to Map (with Escape hotkey) on the left, and groups Language, Sound, Guide, and Dev tools on the right. Settlements with at least one auto-mortar display a 🎆 badge next to their name, and fully equipped settlements (all 4 slots filled across every district) receive a vector golden crown above their map marker. The persistent left sidebar displays settlement name, live HH:MM clock with translucent time-freeze button, total population & real-time weather, Effects summary (light & variety multipliers), a fixed-height district list with 4 interactive mortar slot icons (+ / shell SVG) that open contextual inline shell popovers, tabbed Pyrotechnic Workshop / Research Center, and a subtle bottom Reset Progress button.",
       "settlements": [
         {
           "tier": "town",
@@ -240,14 +240,14 @@
       "src/scene3d/sceneShaders.ts": "GLSL shaders for world geometry (sun lighting, cloud-attenuated shadows, daytime glass vs 8-shade night windows, burst glow, horizon fog, additive particle core/glow) and procedural sky dome (sun disc/halo, wind-drifting cirrus/cumulus/dark-storm clouds).",
       "src/scene3d/ParticleSystem3D.ts": "Pre-allocated Swap & Pop Float32Array particle pool (120,000 particles) with 4 non-linear fade curves, color cooling, and two-stage SubBranch physics for multi-stage shells.",
       "src/ui/MapShader.ts": "Two-pass WebGL world map renderer (FBO terrain bake + real-time terminator, 16 cloud fronts, and 2:1 HUD overlay texture).",
-      "src/ui/MapOverlayRenderer.ts": "2D Canvas overlay renderer for timezone grid, storm/blizzard icons, prime-night green glow, hover dashed ring, and ID-localized settlement markers.",
+      "src/ui/MapOverlayRenderer.ts": "2D Canvas overlay renderer for timezone grid, storm/blizzard icons, prime-night green glow, hover dashed ring, auto-mortar 🎆 badges, full-coverage golden crowns above markers, and ID-localized settlement labels.",
       "src/ui/MapInputHandler.ts": "Canvas-aligned mouse projection, hover detection, settlement selection, dev drag-to-move, and direct double-click 3D city entry in any weather.",
       "src/ui/HudController.ts": "DOM HUD controller organizing top HUD zones (left Back button, center Quanta pill, right Language/Sound/Guide), sidebar city header with live local clock & translucent Freeze Time toggle, real-time population/weather line, and subtle bottom Reset Progress button.",
       "src/ui/HudPanels.ts": "DOM renderer for Effects summary, interactive district cards with 4 mortar slot icons (+ / custom shell SVGs), inline contextual shell popovers (opening sideward for districts and upward for the bottom manual mortar button), and tabbed Workshop / Research lists.",
       "src/ui/shellIcons.ts": "Vector SVG icon generator producing distinct multi-color firework glyphs for all 8 shell types.",
       "src/ui/LanguagePicker.ts": "Searchable 31-language dropdown selector with viewport boundary clamping and RTL support.",
       "src/ui/SoundControl.ts": "Mute/unmute toggle button with hover/focus volume slider popover and localStorage persistence.",
-      "src/ui/GuideModal.ts": "First-visit onboarding guide modal (saved in localStorage) with a persistent header button (❓) for reopening.",
+      "src/ui/GuideModal.ts": "First-visit onboarding guide modal (saved in localStorage) with a persistent header button (❓) for reopening, covering night selection, rhythm launching, auto-mortar map badges (🎆 and full-coverage crown 👑), and time freeze.",
       "src/audio/AudioSynth.ts": "Web Audio sample player with gesture preloading, DynamicsCompressor, speed-of-sound distance delay, air-absorption lowpass filter, stereo panning, and stopAll() cleanup on map return.",
       "src/dev/MapEditor.ts": "Dev-only (import.meta.env.DEV) map editor coordinator for placing, dragging, bulk-generating 40–60 full 3D settlements, regenerating seeds, and throttled batch export of settlements.json + all 31 locale bundles.",
       "src/dev/bulkWorldGenerator.ts": "Dev-only planetary land sampler and progress-tracked generator creating 44–58 spaced settlements across continents.",

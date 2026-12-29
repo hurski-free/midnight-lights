@@ -19,7 +19,7 @@ export const TR_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Ritimle Havai Fişek Fırlatın',
   'guide.step2_desc': 'Seyirci coşkusunu artırmak ve saniye başına neşe kuantası kazanmak için Boşluk tuşuna veya Fırlat düğmesine basın.',
   'guide.step3_title': '3. Oto-Havanlar Yerleştirin',
-  'guide.step3_desc': 'Havan satın alın ve bölge başına en fazla 4 adet yerleştirin. Saat 23:00’ten itibaren ateşlenirler ve çeşitlilik bonus sağlar.',
+  'guide.step3_desc': 'Havan satın alın ve bölge başına en fazla 4 adet yerleştirin. Oto-havan bulunan şehirler haritada 🎆 simgesiyle işaretlenir; tüm bölgelerdeki tüm yuvalar dolduğunda şehrin üzerinde altın bir taç 👑 belirir.',
   'guide.step4_title': '4. Araştırma ve Zamanı Dondurma',
   'guide.step4_desc': 'Sol panelden yeni fişekler, izler ve araştırmalar açın ya da gösteriyi izlemek için ⏸ Zamanı dondur düğmesini kullanın.',
   'guide.got_it': 'Anlaşıldı, başlayalım!',

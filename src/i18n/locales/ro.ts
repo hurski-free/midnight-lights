@@ -19,7 +19,7 @@ export const RO_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Lansează artificii în ritm',
   'guide.step2_desc': 'Apasă Spațiu sau butonul de lansare pentru a crește entuziasmul publicului și a genera cuante de bucurie pe secundă.',
   'guide.step3_title': '3. Plasează auto-mortiere',
-  'guide.step3_desc': 'Cumpără mortiere și pune până la 4 per cartier. Trag de la ora 23:00, iar diversitatea artificiilor aduce bonusuri.',
+  'guide.step3_desc': 'Cumpără mortiere și pune până la 4 per cartier. Orașele cu un auto-mortier primesc simbolul 🎆 pe hartă, iar când toate locurile din toate cartierele sunt ocupate, deasupra apare o coroană de aur 👑.',
   'guide.step4_title': '4. Cercetare și înghețarea timpului',
   'guide.step4_desc': 'Deblochează artificii, urme și cercetări în stânga sau folosește ⏸ Îngheață timpul pentru a admira spectacolul.',
   'guide.got_it': 'Am înțeles, să începem!',

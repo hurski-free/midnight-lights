@@ -19,7 +19,7 @@ export const EN_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Launch Fireworks in Rhythm',
   'guide.step2_desc': 'Press Space or Launch to build crowd excitement and generate Quanta of Joy per second.',
   'guide.step3_title': '3. Deploy Auto-Mortars',
-  'guide.step3_desc': 'Buy mortars and assign up to 4 per district. They fire automatically from 23:00, and shell variety boosts output.',
+  'guide.step3_desc': 'Buy mortars and assign up to 4 per district. Cities with an auto-mortar show a 🎆 icon on the map, and filling every slot across all districts crowns the city with gold 👑.',
   'guide.step4_title': '4. Research & Freeze Time',
   'guide.step4_desc': 'Unlock new shells, rocket trails, and research on the left, or use ⏸ Freeze Time to simply watch the show.',
   'guide.got_it': 'Got it, let’s play!',

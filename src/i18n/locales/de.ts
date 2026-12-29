@@ -19,7 +19,7 @@ export const DE_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Feuerwerk im Rhythmus starten',
   'guide.step2_desc': 'Drücke die Leertaste oder Starten, um die Begeisterung zu steigern und Freudenquanten pro Sekunde zu erzeugen.',
   'guide.step3_title': '3. Auto-Mörser aufstellen',
-  'guide.step3_desc': 'Kaufe Mörser und platziere bis zu 4 pro Bezirk. Sie feuern ab 23:00 Uhr, und verschiedene Raketen bringen Boni.',
+  'guide.step3_desc': 'Kaufe Mörser und platziere bis zu 4 pro Bezirk. Städte mit Auto-Mörser tragen auf der Karte ein 🎆-Symbol, und sind alle Plätze in allen Bezirken belegt, erscheint eine goldene Krone 👑.',
   'guide.step4_title': '4. Forschung & Zeit einfrieren',
   'guide.step4_desc': 'Schalte links neue Effekte, Schweife und Forschungen frei oder nutze ⏸ Zeit einfrieren zum Genießen der Show.',
   'guide.got_it': 'Verstanden, los geht’s!',

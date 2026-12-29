@@ -19,7 +19,7 @@ export const PL_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Odpalaj fajerwerki w rytmie',
   'guide.step2_desc': 'Naciśnij Spację lub przycisk odpalania, aby podkręcić entuzjazm widzów i zdobywać kwanty radości na sekundę.',
   'guide.step3_title': '3. Rozstawiaj auto-moździerze',
-  'guide.step3_desc': 'Kupuj moździerze i umieszczaj do 4 w dzielnicy. Strzelają od 23:00, a różnorodność ładunków zwiększa zyski.',
+  'guide.step3_desc': 'Kupuj moździerze i umieszczaj do 4 w dzielnicy. Miasto z auto-moździerzem ma na mapie ikonę 🎆, a po zapełnieniu wszystkich miejsc we wszystkich dzielnicach pojawia się nad nim złota korona 👑.',
   'guide.step4_title': '4. Badania i zatrzymanie czasu',
   'guide.step4_desc': 'Odblokuj nowe ładunki, smugi i badania po lewej stronie lub użyj ⏸ Zatrzymaj czas, aby podziwiać pokaz.',
   'guide.got_it': 'Zrozumiałem, zaczynamy!',

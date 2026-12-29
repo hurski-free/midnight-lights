@@ -19,7 +19,7 @@ export const IT_UI_DICT: Record<UiKey, string> = {
   'guide.step2_title': '2. Lancia i fuochi a ritmo',
   'guide.step2_desc': 'Premi Spazio o Lancia per aumentare l’entusiasmo del pubblico e generare quanti di gioia al secondo.',
   'guide.step3_title': '3. Piazza gli auto-mortai',
-  'guide.step3_desc': 'Acquista mortai e assegnane fino a 4 per quartiere. Sparano dalle 23:00 e la varietà di fuochi aumenta i guadagni.',
+  'guide.step3_desc': 'Acquista mortai e assegnane fino a 4 per quartiere. Le città con un auto-mortaio mostrano l’icona 🎆 sulla mappa e, riempiendo tutti gli slot di tutti i quartieri, compare una corona d’oro 👑 sopra la città.',
   'guide.step4_title': '4. Ricerca e blocco del tempo',
   'guide.step4_desc': 'Sblocca nuovi fuochi, scie e ricerche a sinistra, oppure usa ⏸ Blocca tempo per goderti lo spettacolo.',
   'guide.got_it': 'Ho capito, giochiamo!',
