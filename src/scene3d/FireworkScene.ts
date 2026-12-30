@@ -392,7 +392,7 @@ export class FireworkScene {
             sparkCol, 0.16, 0.91, true, 6.0, 0, 2
           );
         }
-      } else if (r.trailId === 'dna_helix') {
+      } else if (r.trailId === 'double_spiral') {
         const steps = Math.max(1, Math.min(12, Math.ceil(dt / 0.0022)));
         const sideSpeed = 2.3;
         const offsetR = 0.14;

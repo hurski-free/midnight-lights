@@ -1,7 +1,7 @@
 import { tCityName, tDistrictName, tUi, type UiKey } from '../i18n';
 import { getManualCooldownLeft } from '../sim/FireworkEconomy';
 import { resetWorldProgress, saveWorldProgress } from '../sim/SaveManager';
-import { getLocalHour, isWeatherLocked } from '../sim/WorldSim';
+import { formatAutoMortarWindow, getLocalHour, isAutoMortarWindowActive, isWeatherLocked } from '../sim/WorldSim';
 import type { District, Settlement, WorldState } from '../types/world';
 import { HudPanels } from './HudPanels';
 
@@ -23,6 +23,7 @@ export class HudController {
   private launchBtnEl = document.getElementById('launch-btn') as HTMLButtonElement | null;
   private resetProgressBtn: HTMLButtonElement | null = null;
   private freezeTimeBtn: HTMLButtonElement | null = null;
+  private autoWindowBadgeEl: HTMLElement | null = null;
   private panels: HudPanels;
 
   constructor(private state: WorldState, private callbacks: HudCallbacks) {
@@ -61,7 +62,8 @@ export class HudController {
         titleRow.className = 'sidebar-city-header';
         this.selectedNameEl.parentElement?.insertBefore(titleRow, this.selectedNameEl);
       }
-      titleRow.append(this.selectedNameEl, this.localClockPillEl);
+      titleRow.append(this.selectedNameEl);
+      titleRow.insertAdjacentElement('afterend', this.localClockPillEl);
     }
 
     const joyPill =
@@ -85,6 +87,14 @@ export class HudController {
     const clockHost = this.localClockPillEl || document.querySelector<HTMLElement>('.hud-left');
     const mapPanel = document.getElementById('map-panel');
     if (!clockHost) return;
+
+    if (!this.autoWindowBadgeEl && !document.getElementById('auto-window-badge')) {
+      const badge = document.createElement('span');
+      badge.id = 'auto-window-badge';
+      badge.className = 'auto-window-badge';
+      clockHost.insertBefore(badge, clockHost.firstChild);
+      this.autoWindowBadgeEl = badge;
+    }
 
     if (!this.freezeTimeBtn && !document.getElementById('freeze-time-btn')) {
       const btn = document.createElement('button');
@@ -197,6 +207,16 @@ export class HudController {
       const hh = Math.floor(localH).toString().padStart(2, '0');
       const mm = Math.floor((localH % 1) * 60).toString().padStart(2, '0');
       this.localClockValueEl.textContent = `${hh}:${mm}`;
+
+      if (this.autoWindowBadgeEl) {
+        const winText = formatAutoMortarWindow(this.state.autoMortarDurationMinutes);
+        const isActive = !isWeatherLocked(s) && isAutoMortarWindowActive(localH, this.state.autoMortarDurationMinutes);
+        const nextLabel = `🎆 ${winText}`;
+        if (this.autoWindowBadgeEl.textContent !== nextLabel) {
+          this.autoWindowBadgeEl.textContent = nextLabel;
+        }
+        this.autoWindowBadgeEl.classList.toggle('active-window', isActive);
+      }
     }
   }
 

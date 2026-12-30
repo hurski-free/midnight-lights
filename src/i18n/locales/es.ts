@@ -17,11 +17,13 @@ export const ES_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Elige ciudades nocturnas',
   'guide.step1_desc': 'Las ciudades en plena noche brillan en verde en el mapa. Haz doble clic en una ciudad para entrar en la vista 3D.',
   'guide.step2_title': '2. Lanza fuegos con buen ritmo',
-  'guide.step2_desc': 'Pulsa Espacio o Lanzar para aumentar la emoción del público y generar cuantos de alegría por segundo.',
+  'guide.step2_desc': 'Al empezar ya tienes 1 tipo de carcasa disponible («Esfera Peonía»). Pulsa Espacio o Lanzar para aumentar la emoción del público y generar cuantos de alegría por segundo.',
   'guide.step3_title': '3. Coloca auto-morteros',
-  'guide.step3_desc': 'Compra morteros y asigna hasta 4 por distrito. Las ciudades con un auto-mortero muestran el icono 🎆 en el mapa, y al llenar todos los espacios de todos sus distritos aparece una corona dorada 👑 encima.',
-  'guide.step4_title': '4. Investigación y congelar tiempo',
-  'guide.step4_desc': 'Desbloquea nuevos fuegos, estelas e investigaciones a la izquierda, o usa ⏸ Congelar tiempo para disfrutar del espectáculo.',
+  'guide.step3_desc': 'Compra morteros y amplía su horario nocturno de disparo en el panel izquierdo «Taller Pirotécnico». Para instalar un mortero, pulsa «+» en una ranura libre del distrito (hasta 4 por distrito) y elige una carcasa; puedes cambiar el tipo de carcasa en cualquier momento pulsando sobre la ranura. Los auto-morteros disparan de noche; las ciudades con auto-mortero muestran 🎆 en el mapa, y al llenar todos los espacios de todos sus distritos aparece una corona dorada 👑 encima.',
+  'guide.step4_title': '4. Hora local y ventana de disparo',
+  'guide.step4_desc': 'La hora local actual de la ciudad se muestra en el panel izquierdo bajo su nombre, y a la izquierda del reloj aparece el rango horario en el que los auto-morteros lanzan fuegos artificiales.',
+  'guide.step5_title': '5. Investigación y congelar tiempo',
+  'guide.step5_desc': 'Desbloquea nuevos fuegos, estelas e investigaciones a la izquierda, o usa ⏸ Congelar tiempo para disfrutar del espectáculo.',
   'guide.got_it': '¡Entendido, a jugar!',
   'map.select_prompt_title': 'Selecciona una ciudad en el planeta',
   'map.select_prompt_desc': 'Haz clic en un asentamiento para ver sus distritos o doble clic para lanzar fuegos artificiales.',
@@ -66,6 +68,6 @@ export const ES_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Deja una estela colorida de partículas que se desvanecen a velocidad media.',
   'trail.sparkle_flash': '✨ Estela chispeante',
   'trail.sparkle_flash.desc': 'Fuerte parpadeo y chispas a gran velocidad que desaparecen muy rápido.',
-  'trail.dna_helix': '🧬 Doble estela',
-  'trail.dna_helix.desc': 'El cohete gira disparando chorros laterales dobles que forman una doble espiral.'
+  'trail.double_spiral': '🧬 Doble estela',
+  'trail.double_spiral.desc': 'El cohete gira disparando chorros laterales dobles que forman una doble espiral.'
 };

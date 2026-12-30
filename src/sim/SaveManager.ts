@@ -51,7 +51,9 @@ function filterValidShells(list: unknown): ShellId[] {
 
 function filterValidTrails(list: unknown): RocketTrailId[] {
   if (!Array.isArray(list)) return [];
-  return list.filter((id): id is RocketTrailId => typeof id === 'string' && VALID_TRAILS.has(id));
+  return list
+    .map((id) => (id === 'dna_helix' ? 'double_spiral' : id))
+    .filter((id): id is RocketTrailId => typeof id === 'string' && VALID_TRAILS.has(id));
 }
 
 export function saveWorldProgress(state: WorldState): void {

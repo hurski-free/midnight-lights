@@ -1,4 +1,5 @@
 import { tUi } from '../i18n';
+import { createGameSvgIcon, type GameIconId } from './gameIcons';
 
 const GUIDE_SEEN_KEY = 'midnight-lights.guide.seen.v1';
 
@@ -63,11 +64,12 @@ export class GuideModal {
     const body = document.createElement('div');
     body.className = 'guide-steps-list';
 
-    const steps: Array<{ icon: string; heading: string; text: string }> = [
+    const steps: Array<{ icon?: string; svgIcon?: GameIconId; heading: string; text: string }> = [
       { icon: '🌍', heading: tUi('guide.step1_title'), text: tUi('guide.step1_desc') },
       { icon: '🚀', heading: tUi('guide.step2_title'), text: tUi('guide.step2_desc') },
-      { icon: '🤖', heading: tUi('guide.step3_title'), text: tUi('guide.step3_desc') },
-      { icon: '✨', heading: tUi('guide.step4_title'), text: tUi('guide.step4_desc') }
+      { svgIcon: 'mortar', heading: tUi('guide.step3_title'), text: tUi('guide.step3_desc') },
+      { icon: '🕒', heading: tUi('guide.step4_title'), text: tUi('guide.step4_desc') },
+      { icon: '✨', heading: tUi('guide.step5_title'), text: tUi('guide.step5_desc') }
     ];
 
     for (const step of steps) {
@@ -76,7 +78,11 @@ export class GuideModal {
 
       const iconEl = document.createElement('div');
       iconEl.className = 'guide-step-icon';
-      iconEl.textContent = step.icon;
+      if (step.svgIcon) {
+        iconEl.appendChild(createGameSvgIcon(step.svgIcon, 22));
+      } else {
+        iconEl.textContent = step.icon || '';
+      }
 
       const contentEl = document.createElement('div');
       contentEl.className = 'guide-step-content';

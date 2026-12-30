@@ -17,11 +17,13 @@ export const HU_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Válassz éjszakai városokat',
   'guide.step1_desc': 'Az éjszakai zónában lévő városok zölden világítanak a térképen. Kattints duplán egy városra a 3D nézethez.',
   'guide.step2_title': '2. Indíts tűzijátékot ütemre',
-  'guide.step2_desc': 'Nyomd meg a Szóközt vagy az Indítás gombot a lelkesedés növeléséhez és a másodpercenkénti örömkvantumokhoz.',
+  'guide.step2_desc': 'Kezdéskor már 1 töltettípus elérhető („Bazsarózsa gömb”). Nyomd meg a Szóközt vagy az Indítás gombot a lelkesedés növeléséhez és a másodpercenkénti örömkvantumokhoz.',
   'guide.step3_title': '3. Telepíts auto-mozsarakat',
-  'guide.step3_desc': 'Vásárolj mozsarakat és helyezz el kerületenként legfeljebb 4-et. Az auto-mozsárral rendelkező városokat 🎆 ikon jelöli a térképen, ha pedig minden kerület minden helye megtelik, aranykorona 👑 jelenik meg felettük.',
-  'guide.step4_title': '4. Kutatás és időmegállítás',
-  'guide.step4_desc': 'Oldj fel új tölteteket, csóvákat és kutatásokat bal oldalon, vagy használd a ⏸ Idő megállítása gombot a látványhoz.',
+  'guide.step3_desc': 'Vásárolj mozsarakat és hosszabbítsd meg az éjszakai tüzelési idejüket a bal oldali „Pirotechnikai műhely” panelen. Telepítéshez kattints a „+” jelre egy szabad kerületi helyen (kerületenként legfeljebb 4) és válassz töltetet — a töltet típusát bármikor módosíthatod a helyre kattintva. Az auto-mozsarak éjszaka tüzelnek; az auto-mozsárral rendelkező városokat 🎆 ikon jelöli a térképen, és ha minden kerület minden helye megtelik, aranykorona 👑 jelenik meg felettük.',
+  'guide.step4_title': '4. Helyi idő és tűzijáték-idősáv',
+  'guide.step4_desc': 'A kiválasztott város aktuális helyi ideje a bal oldali panelen, a város neve alatt látható, tőle balra pedig az az idősáv szerepel, amikor az auto-mozsarak kilövik a tűzijátékokat.',
+  'guide.step5_title': '5. Kutatás és időmegállítás',
+  'guide.step5_desc': 'Oldj fel új tölteteket, csóvákat és kutatásokat bal oldalon, vagy használd a ⏸ Idő megállítása gombot a látványhoz.',
   'guide.got_it': 'Értem, induljunk!',
   'map.select_prompt_title': 'Válassz várost a bolygón',
   'map.select_prompt_desc': 'Kattints egy településre a kerületek megtekintéséhez, vagy duplán a tűzijátékhoz.',
@@ -66,6 +68,6 @@ export const HU_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Közepes sebességgel halványuló színes részecskecsíkot hagy maga után.',
   'trail.sparkle_flash': '✨ Szikrázó csóva',
   'trail.sparkle_flash.desc': 'Erős villogás és nagy sebességű szikrák, amelyek nagyon gyorsan eltűnnek.',
-  'trail.dna_helix': '🧬 Kettős csóva',
-  'trail.dna_helix.desc': 'A rakéta forogva kétoldalt részecskéket lő ki, kettős spirált rajzolva.'
+  'trail.double_spiral': '🧬 Kettős csóva',
+  'trail.double_spiral.desc': 'A rakéta forogva kétoldalt részecskéket lő ki, kettős spirált rajzolva.'
 };

@@ -17,11 +17,13 @@ export const FI_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Valitse yökaupunkeja',
   'guide.step1_desc': 'Pimeän ajan kaupungit hohtavat vihreinä maailmankartalla. Kaksoisnapsauta kaupunkia siirtyäksesi 3D-näkymään.',
   'guide.step2_title': '2. Laukaise ilotulitteita rytmissä',
-  'guide.step2_desc': 'Paina Välilyöntiä tai Laukaisua nostaaksesi yleisön innostusta ja tuottaaksesi ilon kvantteja sekunnissa.',
+  'guide.step2_desc': 'Alussa käytössäsi on jo 1 ammustyyppi (”Pionipallo”). Paina Välilyöntiä tai Laukaisua nostaaksesi yleisön innostusta ja tuottaaksesi ilon kvantteja sekunnissa.',
   'guide.step3_title': '3. Aseta automaattiheittimiä',
-  'guide.step3_desc': 'Osta heittimiä ja sijoita niitä kaupunginosiin (enintään 4/alue). Automaattiheittimellä varustettu kaupunki merkitään kartalle 🎆-kuvakkeella, ja kun kaikkien kaupunginosien kaikki paikat on täytetty, ylle ilmestyy kultakruunu 👑.',
-  'guide.step4_title': '4. Tutkimus ja ajan pysäytys',
-  'guide.step4_desc': 'Avaa uusia raketteja, vanoja ja tutkimuksia vasemmalta tai käytä ⏸ Pysäytä aika ihaillaksesi näytöstä.',
+  'guide.step3_desc': 'Osta heittimiä ja pidennä niiden yöllistä ampuma-aikaa vasemman paneelin ”Pyrotekniikkapaja”-välilehdellä. Aseta heitin napsauttamalla ”+” vapaassa kaupunginosan paikassa (enintään 4/alue) ja valitsemalla ammus — ammustyypin voi vaihtaa milloin tahansa napsauttamalla paikkaa. Automaattiheittimet ampuvat öisin; automaattiheittimellä varustettu kaupunki merkitään kartalle 🎆-kuvakkeella, ja kun kaikkien kaupunginosien kaikki paikat on täytetty, ylle ilmestyy kultakruunu 👑.',
+  'guide.step4_title': '4. Paikallinen aika ja ilotulitusikkuna',
+  'guide.step4_desc': 'Valitun kaupungin nykyinen paikallinen aika näkyy vasemmassa paneelissa kaupungin nimen alla, ja kellon vasemmalla puolella näkyy aikaväli, jolloin automaattiheittimet ampuvat ilotulitteita.',
+  'guide.step5_title': '5. Tutkimus ja ajan pysäytys',
+  'guide.step5_desc': 'Avaa uusia raketteja, vanoja ja tutkimuksia vasemmalta tai käytä ⏸ Pysäytä aika ihaillaksesi näytöstä.',
   'guide.got_it': 'Selvä, aloitetaan!',
   'map.select_prompt_title': 'Valitse kaupunki planeetalta',
   'map.select_prompt_desc': 'Napsauta asutusta tarkastellaksesi kaupunginosia tai kaksoisnapsauta ampuaksesi ilotulitteita.',
@@ -66,6 +68,6 @@ export const FI_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Jättää värikkään hiukkasvanan, joka hiipuu keskinopeasti.',
   'trail.sparkle_flash': '✨ Kipinöivä vana',
   'trail.sparkle_flash.desc': 'Voimakas välke ja nopeat kipinät, jotka katoavat erittäin nopeasti.',
-  'trail.dna_helix': '🧬 Kaksoisvana',
-  'trail.dna_helix.desc': 'Raketti pyörii ja ampuu sivuille kahta hiukkassuihkua muodostaen kaksoiskierteen.'
+  'trail.double_spiral': '🧬 Kaksoisvana',
+  'trail.double_spiral.desc': 'Raketti pyörii ja ampuu sivuille kahta hiukkassuihkua muodostaen kaksoiskierteen.'
 };

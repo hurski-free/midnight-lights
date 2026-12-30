@@ -17,11 +17,13 @@ export const ID_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Pilih Kota Malam Hari',
   'guide.step1_desc': 'Kota yang sedang malam menyala hijau di peta dunia. Klik ganda kota untuk masuk ke tampilan 3D.',
   'guide.step2_title': '2. Luncurkan Kembang Api Sesuai Irama',
-  'guide.step2_desc': 'Tekan Spasi atau Luncurkan untuk meningkatkan antusiasme penonton dan menghasilkan Kuanta Kebahagiaan per detik.',
+  'guide.step2_desc': 'Di awal permainan Anda sudah memiliki 1 jenis peluru ("Bola Peony"). Tekan Spasi atau Luncurkan untuk meningkatkan antusiasme penonton dan menghasilkan Kuanta Kebahagiaan per detik.',
   'guide.step3_title': '3. Pasang Mortir Otomatis',
-  'guide.step3_desc': 'Beli mortir dan pasang hingga 4 per distrik. Kota dengan mortir otomatis ditandai ikon 🎆 di peta, dan jika semua slot di semua distrik terisi penuh akan muncul mahkota emas 👑 di atas kota.',
-  'guide.step4_title': '4. Riset & Bekukan Waktu',
-  'guide.step4_desc': 'Buka kembang api baru, jejak roket, dan riset di panel kiri, atau gunakan ⏸ Bekukan Waktu untuk menikmati pertunjukan.',
+  'guide.step3_desc': 'Beli mortir dan perpanjang durasi tembak malamnya di panel kiri "Bengkel Piroteknik". Untuk memasang mortir, klik "+" pada slot kosong di distrik (maksimal 4 per distrik) lalu pilih peluru — Anda dapat mengganti jenis peluru kapan saja dengan mengklik slot tersebut. Mortir otomatis menembak pada malam hari; kota dengan mortir otomatis ditandai ikon 🎆 di peta, dan jika semua slot di semua distrik terisi penuh akan muncul mahkota emas 👑 di atas kota.',
+  'guide.step4_title': '4. Waktu Lokal & Rentang Peluncuran Kembang Api',
+  'guide.step4_desc': 'Waktu saat ini di kota yang dipilih ditampilkan di panel kiri di bawah nama kota, dan di sebelah kiri waktu tersebut tertera rentang waktu saat mortir otomatis menembakkan kembang api.',
+  'guide.step5_title': '5. Riset & Bekukan Waktu',
+  'guide.step5_desc': 'Buka kembang api baru, jejak roket, dan riset di panel kiri, atau gunakan ⏸ Bekukan Waktu untuk menikmati pertunjukan.',
   'guide.got_it': 'Mengerti, ayo mulai!',
   'map.select_prompt_title': 'Pilih kota di planet ini',
   'map.select_prompt_desc': 'Klik pemukiman untuk melihat distrik atau klik ganda untuk meluncurkan kembang api.',
@@ -66,6 +68,6 @@ export const ID_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Meninggalkan jejak partikel berwarna yang memudar dengan kecepatan sedang.',
   'trail.sparkle_flash': '✨ Jejak Berkilau',
   'trail.sparkle_flash.desc': 'Kedipan kuat dan percikan cepat yang menghilang dengan sangat singkat.',
-  'trail.dna_helix': '🧬 Jejak Ganda',
-  'trail.dna_helix.desc': 'Roket berputar sambil menembakkan partikel ke samping membentuk spiral ganda.'
+  'trail.double_spiral': '🧬 Jejak Ganda',
+  'trail.double_spiral.desc': 'Roket berputar sambil menembakkan partikel ke samping membentuk spiral ganda.'
 };

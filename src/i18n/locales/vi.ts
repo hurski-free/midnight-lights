@@ -17,11 +17,13 @@ export const VI_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Chọn thành phố ban đêm',
   'guide.step1_desc': 'Các thành phố đang vào đêm sẽ phát sáng màu xanh lục trên bản đồ. Nhấp đúp vào thành phố để vào cảnh 3D.',
   'guide.step2_title': '2. Bắn pháo hoa đúng nhịp',
-  'guide.step2_desc': 'Nhấn Phím cách hoặc nút Bắn pháo để tăng sự phấn khích của khán giả và tạo Lượng tử niềm vui mỗi giây.',
+  'guide.step2_desc': 'Ngay từ đầu bạn đã có sẵn 1 loại đạn pháo ("Cầu Mẫu Đơn"). Nhấn Phím cách hoặc nút Bắn pháo để tăng sự phấn khích của khán giả và tạo Lượng tử niềm vui mỗi giây.',
   'guide.step3_title': '3. Đặt cối tự động',
-  'guide.step3_desc': 'Mua ống phóng và đặt tối đa 4 khẩu mỗi quận. Thành phố có cối tự động sẽ hiện biểu tượng 🎆 trên bản đồ, và khi lấp đầy mọi ô ở tất cả các quận sẽ có vương miện vàng 👑 phía trên.',
-  'guide.step4_title': '4. Nghiên cứu & đóng băng thời gian',
-  'guide.step4_desc': 'Mở khóa loại pháo, vệt bay và nghiên cứu ở bảng bên trái, hoặc dùng ⏸ Đóng băng thời gian để ngắm màn trình diễn.',
+  'guide.step3_desc': 'Mua ống phóng và kéo dài khung giờ bắn ban đêm ở bảng bên trái "Xưởng Pháo Hoa". Để lắp đặt, hãy nhấn "+" vào ô trống của quận (tối đa 4 khẩu mỗi quận) rồi chọn loại pháo — bạn có thể đổi loại pháo bất cứ lúc nào bằng cách nhấp vào ô đó. Cối tự động bắn vào ban đêm; thành phố có cối tự động sẽ hiện biểu tượng 🎆 trên bản đồ, và khi lấp đầy mọi ô ở tất cả các quận sẽ có vương miện vàng 👑 phía trên.',
+  'guide.step4_title': '4. Giờ địa phương và khung giờ bắn pháo',
+  'guide.step4_desc': 'Thời gian hiện tại của thành phố được hiển thị ở bảng bên trái ngay dưới tên thành phố, và bên trái đồng hồ là khoảng thời gian cối tự động bắn pháo hoa.',
+  'guide.step5_title': '5. Nghiên cứu & đóng băng thời gian',
+  'guide.step5_desc': 'Mở khóa loại pháo, vệt bay và nghiên cứu ở bảng bên trái, hoặc dùng ⏸ Đóng băng thời gian để ngắm màn trình diễn.',
   'guide.got_it': 'Đã hiểu, bắt đầu thôi!',
   'map.select_prompt_title': 'Chọn một thành phố trên hành tinh',
   'map.select_prompt_desc': 'Nhấp vào khu định cư để xem các quận hoặc nhấp đúp để bắn pháo hoa.',
@@ -66,6 +68,6 @@ export const VI_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Để lại dải hạt đầy màu sắc mờ dần với tốc độ vừa phải.',
   'trail.sparkle_flash': '✨ Vệt Tia Lửa Lấp Lánh',
   'trail.sparkle_flash.desc': 'Tia lửa nhấp nháy mạnh ở tốc độ cao và biến mất cực nhanh.',
-  'trail.dna_helix': '🧬 Vệt Đôi',
-  'trail.dna_helix.desc': 'Pháo xoay tròn và bắn hai luồng hạt sang hai bên tạo thành chuỗi xoắn kép.'
+  'trail.double_spiral': '🧬 Vệt Đôi',
+  'trail.double_spiral.desc': 'Pháo xoay tròn và bắn hai luồng hạt sang hai bên tạo thành chuỗi xoắn kép.'
 };

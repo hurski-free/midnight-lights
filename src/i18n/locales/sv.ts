@@ -17,11 +17,13 @@ export const SV_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Välj nattstäder',
   'guide.step1_desc': 'Städer där natten har fallit lyser grönt på världskartan. Dubbelklicka på en stad för att gå in i 3D-vyn.',
   'guide.step2_title': '2. Avfyra fyrverkerier i takt',
-  'guide.step2_desc': 'Tryck på Mellanslag eller avfyrningsknappen för att höja stämningen och tjäna glädjekvanta per sekund.',
+  'guide.step2_desc': 'Från start har du redan 1 pjäsort upplåst ("Pionklot"). Tryck på Mellanslag eller avfyrningsknappen för att höja stämningen och tjäna glädjekvanta per sekund.',
   'guide.step3_title': '3. Placera auto-mörsare',
-  'guide.step3_desc': 'Köp mörsare och placera upp till 4 per stadsdel. Städer med auto-mörsare markeras med 🎆 på kartan, och när alla platser i alla stadsdelar är fyllda visas en guldkrona 👑 över staden.',
-  'guide.step4_title': '4. Forskning och frys tiden',
-  'guide.step4_desc': 'Lås upp nya pjäser, spår och forskning till vänster, eller använd ⏸ Frys tiden för att bara njuta av showen.',
+  'guide.step3_desc': 'Köp mörsare och förläng deras nattliga avfyrningsfönster i vänstra panelen "Pyroteknisk verkstad". För att placera en mörsare klickar du på "+" i en ledig stadsdelsplats (upp till 4 per stadsdel) och väljer pjäs — du kan när som helst byta pjäsort genom att klicka på platsen. Auto-mörsare skjuter på natten; städer med auto-mörsare markeras med 🎆 på kartan, och när alla platser i alla stadsdelar är fyllda visas en guldkrona 👑 över staden.',
+  'guide.step4_title': '4. Lokal tid och avfyrningsfönster',
+  'guide.step4_desc': 'Stadens aktuella lokaltid visas i vänstra panelen under stadens namn, och till vänster om klockan visas tidsintervallet då auto-mörsarna avfyrar fyrverkerier.',
+  'guide.step5_title': '5. Forskning och frys tiden',
+  'guide.step5_desc': 'Lås upp nya pjäser, spår och forskning till vänster, eller använd ⏸ Frys tiden för att bara njuta av showen.',
   'guide.got_it': 'Uppfattat, nu kör vi!',
   'map.select_prompt_title': 'Välj en stad på planeten',
   'map.select_prompt_desc': 'Klicka på en bosättning för att se stadsdelar eller dubbelklicka för fyrverkerier.',
@@ -66,6 +68,6 @@ export const SV_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Lämnar ett färgglatt spår av partiklar som tonar ut i medelsnabb takt.',
   'trail.sparkle_flash': '✨ Gnistrande spår',
   'trail.sparkle_flash.desc': 'Kraftigt flimmer och snabba gnistor som försvinner mycket snabbt.',
-  'trail.dna_helix': '🧬 Dubbelspår',
-  'trail.dna_helix.desc': 'Raketen roterar och skjuter partiklar åt sidorna i en dubbelspiral.'
+  'trail.double_spiral': '🧬 Dubbelspår',
+  'trail.double_spiral.desc': 'Raketen roterar och skjuter partiklar åt sidorna i en dubbelspiral.'
 };

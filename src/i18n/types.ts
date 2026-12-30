@@ -33,6 +33,8 @@ export type UiKey =
   | 'guide.step3_desc'
   | 'guide.step4_title'
   | 'guide.step4_desc'
+  | 'guide.step5_title'
+  | 'guide.step5_desc'
   | 'guide.got_it'
   | 'map.select_prompt_title'
   | 'map.select_prompt_desc'
@@ -77,5 +79,5 @@ export type UiKey =
   | 'trail.color_stream.desc'
   | 'trail.sparkle_flash'
   | 'trail.sparkle_flash.desc'
-  | 'trail.dna_helix'
-  | 'trail.dna_helix.desc';
+  | 'trail.double_spiral'
+  | 'trail.double_spiral.desc';

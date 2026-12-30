@@ -17,11 +17,13 @@ export const PT_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Escolha cidades à noite',
   'guide.step1_desc': 'Cidades em plena noite brilham em verde no mapa-múndi. Clique duas vezes em uma cidade para entrar na cena 3D.',
   'guide.step2_title': '2. Lance fogos no ritmo certo',
-  'guide.step2_desc': 'Pressione Espaço ou Lançar para aumentar a empolgação do público e gerar quanta de alegria por segundo.',
+  'guide.step2_desc': 'No início você já tem 1 tipo de carga desbloqueado ("Esfera Peônia"). Pressione Espaço ou Lançar para aumentar a empolgação do público e gerar quanta de alegria por segundo.',
   'guide.step3_title': '3. Posicione auto-morteiros',
-  'guide.step3_desc': 'Compre morteiros e coloque até 4 por distrito. Cidades com auto-morteiro recebem o ícone 🎆 no mapa e, ao preencher todos os espaços de todos os distritos, surge uma coroa dourada 👑 acima da cidade.',
-  'guide.step4_title': '4. Pesquisa e congelar tempo',
-  'guide.step4_desc': 'Desbloqueie novos fogos, rastros e pesquisas à esquerda, ou use ⏸ Congelar tempo para admirar o espetáculo.',
+  'guide.step3_desc': 'Compre morteiros e amplie o horário noturno de disparo deles no painel esquerdo "Oficina Pirotécnica". Para instalar um morteiro, clique em "+" em um espaço livre do distrito (até 4 por distrito) e escolha uma carga — você pode mudar o tipo de carga a qualquer momento clicando no espaço. Auto-morteiros disparam à noite; cidades com auto-morteiro recebem o ícone 🎆 no mapa e, ao preencher todos os espaços de todos os distritos, surge uma coroa dourada 👑 acima da cidade.',
+  'guide.step4_title': '4. Hora local e janela de disparo',
+  'guide.step4_desc': 'A hora local atual da cidade aparece no painel esquerdo abaixo do nome da cidade, e à esquerda do relógio é exibido o intervalo de horário em que os auto-morteiros disparam fogos.',
+  'guide.step5_title': '5. Pesquisa e congelar tempo',
+  'guide.step5_desc': 'Desbloqueie novos fogos, rastros e pesquisas à esquerda, ou use ⏸ Congelar tempo para admirar o espetáculo.',
   'guide.got_it': 'Entendi, vamos jogar!',
   'map.select_prompt_title': 'Selecione uma cidade no planeta',
   'map.select_prompt_desc': 'Clique em um assentamento para ver distritos ou clique duas vezes para lançar fogos.',
@@ -66,6 +68,6 @@ export const PT_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Deixa um rastro colorido de partículas que desaparecem em ritmo médio.',
   'trail.sparkle_flash': '✨ Rastro cintilante',
   'trail.sparkle_flash.desc': 'Forte cintilação e faíscas rápidas que somem muito depressa.',
-  'trail.dna_helix': '🧬 Rastro duplo',
-  'trail.dna_helix.desc': 'O foguete gira disparando jatos laterais duplos que formam uma espiral dupla.'
+  'trail.double_spiral': '🧬 Rastro duplo',
+  'trail.double_spiral.desc': 'O foguete gira disparando jatos laterais duplos que formam uma espiral dupla.'
 };

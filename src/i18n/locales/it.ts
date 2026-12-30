@@ -17,11 +17,13 @@ export const IT_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Scegli le città di notte',
   'guide.step1_desc': 'Le città immerse nella notte brillano di verde sulla mappa. Fai doppio clic su una città per entrare nella vista 3D.',
   'guide.step2_title': '2. Lancia i fuochi a ritmo',
-  'guide.step2_desc': 'Premi Spazio o Lancia per aumentare l’entusiasmo del pubblico e generare quanti di gioia al secondo.',
+  'guide.step2_desc': 'All’inizio hai già 1 tipo di carica sbloccato ("Sfera Peonia"). Premi Spazio o Lancia per aumentare l’entusiasmo del pubblico e generare quanti di gioia al secondo.',
   'guide.step3_title': '3. Piazza gli auto-mortai',
-  'guide.step3_desc': 'Acquista mortai e assegnane fino a 4 per quartiere. Le città con un auto-mortaio mostrano l’icona 🎆 sulla mappa e, riempiendo tutti gli slot di tutti i quartieri, compare una corona d’oro 👑 sopra la città.',
-  'guide.step4_title': '4. Ricerca e blocco del tempo',
-  'guide.step4_desc': 'Sblocca nuovi fuochi, scie e ricerche a sinistra, oppure usa ⏸ Blocca tempo per goderti lo spettacolo.',
+  'guide.step3_desc': 'Acquista mortai ed estendi la loro finestra notturna di lancio nel pannello sinistro "Laboratorio Pirotecnico". Per installare un mortaio, clicca su "+" in uno slot libero del quartiere (fino a 4 per quartiere) e scegli una carica: puoi cambiare tipo di carica in qualsiasi momento cliccando sullo slot. Gli auto-mortai sparano di notte; le città con auto-mortaio mostrano 🎆 sulla mappa e, riempiendo tutti gli slot di tutti i quartieri, compare una corona d’oro 👑 sopra la città.',
+  'guide.step4_title': '4. Ora locale e finestra di lancio',
+  'guide.step4_desc': 'L’ora locale attuale della città è mostrata nel pannello sinistro sotto il nome della città, mentre a sinistra dell’orologio è indicato l’intervallo orario in cui gli auto-mortai lanciano i fuochi.',
+  'guide.step5_title': '5. Ricerca e blocco del tempo',
+  'guide.step5_desc': 'Sblocca nuovi fuochi, scie e ricerche a sinistra, oppure usa ⏸ Blocca tempo per goderti lo spettacolo.',
   'guide.got_it': 'Ho capito, giochiamo!',
   'map.select_prompt_title': 'Seleziona una città sul pianeta',
   'map.select_prompt_desc': 'Clicca su un insediamento per vedere i quartieri o fai doppio clic per i fuochi d’artificio.',
@@ -66,6 +68,6 @@ export const IT_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Lascia una scia di particelle colorate che svaniscono a velocità media.',
   'trail.sparkle_flash': '✨ Scia scintillante',
   'trail.sparkle_flash.desc': 'Forte sfarfallio e scintille ad alta velocità che svaniscono molto rapidamente.',
-  'trail.dna_helix': '🧬 Doppia scia',
-  'trail.dna_helix.desc': 'Il razzo ruota sparando due getti laterali che disegnano una doppia elica.'
+  'trail.double_spiral': '🧬 Doppia scia',
+  'trail.double_spiral.desc': 'Il razzo ruota sparando due getti laterali che disegnano una doppia elica.'
 };

@@ -17,11 +17,13 @@ export const TR_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Gece Şehirlerini Seçin',
   'guide.step1_desc': 'Gece vaktindeki şehirler dünya haritasında yeşil parlar. 3B sahneye girmek için bir şehre çift tıklayın.',
   'guide.step2_title': '2. Ritimle Havai Fişek Fırlatın',
-  'guide.step2_desc': 'Seyirci coşkusunu artırmak ve saniye başına neşe kuantası kazanmak için Boşluk tuşuna veya Fırlat düğmesine basın.',
+  'guide.step2_desc': 'Başlangıçta 1 mermi türü ("Şakayık Küresi") zaten açıktır. Seyirci coşkusunu artırmak ve saniye başına neşe kuantası kazanmak için Boşluk tuşuna veya Fırlat düğmesine basın.',
   'guide.step3_title': '3. Oto-Havanlar Yerleştirin',
-  'guide.step3_desc': 'Havan satın alın ve bölge başına en fazla 4 adet yerleştirin. Oto-havan bulunan şehirler haritada 🎆 simgesiyle işaretlenir; tüm bölgelerdeki tüm yuvalar dolduğunda şehrin üzerinde altın bir taç 👑 belirir.',
-  'guide.step4_title': '4. Araştırma ve Zamanı Dondurma',
-  'guide.step4_desc': 'Sol panelden yeni fişekler, izler ve araştırmalar açın ya da gösteriyi izlemek için ⏸ Zamanı dondur düğmesini kullanın.',
+  'guide.step3_desc': 'Sol taraftaki "Piroteknik Atölyesi" panelinden havan satın alın ve gece ateşleme süresini uzatın. Havan yerleştirmek için bölgedeki boş bir yuvada "+" düğmesine tıklayıp bir mermi seçin — yuvaya tıklayarak mermi türünü istediğiniz zaman değiştirebilirsiniz. Oto-havanlar gece ateş eder; oto-havan bulunan şehirler haritada 🎆 simgesiyle işaretlenir ve tüm bölgelerdeki tüm yuvalar dolduğunda şehrin üzerinde altın bir taç 👑 belirir.',
+  'guide.step4_title': '4. Yerel Saat ve Fırlatma Aralığı',
+  'guide.step4_desc': 'Seçili şehirdeki güncel yerel saat sol panelde şehir adının altında yer alır; saatin solunda ise oto-havanların havai fişek fırlattığı zaman aralığı gösterilir.',
+  'guide.step5_title': '5. Araştırma ve Zamanı Dondurma',
+  'guide.step5_desc': 'Sol panelden yeni fişekler, izler ve araştırmalar açın ya da gösteriyi izlemek için ⏸ Zamanı dondur düğmesini kullanın.',
   'guide.got_it': 'Anlaşıldı, başlayalım!',
   'map.select_prompt_title': 'Gezegende bir şehir seçin',
   'map.select_prompt_desc': 'Bölgeleri görmek için bir yerleşime tıklayın veya havai fişek fırlatmak için çift tıklayın.',
@@ -66,6 +68,6 @@ export const TR_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Orta hızda sönen renkli parçacıklardan oluşan bir iz bırakır.',
   'trail.sparkle_flash': '✨ Kıvılcımlı İz',
   'trail.sparkle_flash.desc': 'Güçlü titreşimli ve yüksek hızlı kıvılcımlar çok kısa sürede kaybolur.',
-  'trail.dna_helix': '🧬 Çift İz',
-  'trail.dna_helix.desc': 'Mermi dönerek yanlara çift parçacık püskürtür ve çift sarmal oluşturur.'
+  'trail.double_spiral': '🧬 Çift İz',
+  'trail.double_spiral.desc': 'Mermi dönerek yanlara çift parçacık püskürtür ve çift sarmal oluşturur.'
 };

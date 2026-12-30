@@ -17,11 +17,13 @@ export const DE_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Nachtstädte auswählen',
   'guide.step1_desc': 'Städte im Nachtfenster leuchten auf der Weltkarte grün. Doppelklicke auf eine Stadt für die 3D-Ansicht.',
   'guide.step2_title': '2. Feuerwerk im Rhythmus starten',
-  'guide.step2_desc': 'Drücke die Leertaste oder Starten, um die Begeisterung zu steigern und Freudenquanten pro Sekunde zu erzeugen.',
+  'guide.step2_desc': 'Zu Beginn ist bereits 1 Effektart („Pfingstrosen-Kugel“) freigeschaltet. Drücke die Leertaste oder Starten, um die Begeisterung zu steigern und Freudenquanten pro Sekunde zu erzeugen.',
   'guide.step3_title': '3. Auto-Mörser aufstellen',
-  'guide.step3_desc': 'Kaufe Mörser und platziere bis zu 4 pro Bezirk. Städte mit Auto-Mörser tragen auf der Karte ein 🎆-Symbol, und sind alle Plätze in allen Bezirken belegt, erscheint eine goldene Krone 👑.',
-  'guide.step4_title': '4. Forschung & Zeit einfrieren',
-  'guide.step4_desc': 'Schalte links neue Effekte, Schweife und Forschungen frei oder nutze ⏸ Zeit einfrieren zum Genießen der Show.',
+  'guide.step3_desc': 'Kaufe Mörser und verlängere ihr nächtliches Zeitfenster links in der „Pyrotechnik-Werkstatt“. Zum Aufstellen klicke auf „+“ in einem freien Bezirksslot (bis zu 4 pro Bezirk) und wähle einen Effekt — den Effekttyp kannst du jederzeit per Klick auf den Slot ändern. Auto-Mörser feuern nachts; Städte mit Auto-Mörser tragen ein 🎆-Symbol auf der Karte, und sind alle Plätze in allen Bezirken belegt, erscheint eine goldene Krone 👑.',
+  'guide.step4_title': '4. Ortszeit & Feuerwerks-Zeitfenster',
+  'guide.step4_desc': 'Die aktuelle Ortszeit der gewählten Stadt wird im linken Panel unter dem Stadtnamen angezeigt, und links neben der Uhr steht der Zeitraum, in dem die Auto-Mörser Feuerwerke abfeuern.',
+  'guide.step5_title': '5. Forschung & Zeit einfrieren',
+  'guide.step5_desc': 'Schalte links neue Effekte, Schweife und Forschungen frei oder nutze ⏸ Zeit einfrieren zum Genießen der Show.',
   'guide.got_it': 'Verstanden, los geht’s!',
   'map.select_prompt_title': 'Wähle eine Stadt auf dem Planeten',
   'map.select_prompt_desc': 'Klicke auf eine Siedlung, um Bezirke anzusehen, oder doppelklicke für ein Feuerwerk.',
@@ -66,6 +68,6 @@ export const DE_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Hinterlässt eine farbige Partikelspur, die mittelmäßig schnell verblasst.',
   'trail.sparkle_flash': '✨ Funkenschweif',
   'trail.sparkle_flash.desc': 'Starkes Flackern und hohe Funkengeschwindigkeit bei sehr schnellem Verlöschen.',
-  'trail.dna_helix': '🧬 Doppelschweif',
-  'trail.dna_helix.desc': 'Die Rakete rotiert und schießt seitlich zwei Partikelstrahlen als Doppelhelix aus.'
+  'trail.double_spiral': '🧬 Doppelschweif',
+  'trail.double_spiral.desc': 'Die Rakete rotiert und schießt seitlich zwei Partikelstrahlen als Doppelhelix aus.'
 };

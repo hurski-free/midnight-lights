@@ -17,11 +17,13 @@ export const FR_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Choisissez les villes de nuit',
   'guide.step1_desc': 'Les villes plongées dans la nuit brillent en vert sur la carte. Double-cliquez sur une ville pour entrer en vue 3D.',
   'guide.step2_title': '2. Tirez en rythme',
-  'guide.step2_desc': 'Appuyez sur Espace ou Tirer pour faire monter l’enthousiasme et produire des quanta de joie par seconde.',
+  'guide.step2_desc': 'Dès le départ, 1 type de bombe est déjà débloqué (« Sphère Pivoine »). Appuyez sur Espace ou Tirer pour faire monter l’enthousiasme et produire des quanta de joie par seconde.',
   'guide.step3_title': '3. Déployez des auto-mortiers',
-  'guide.step3_desc': 'Achetez des mortiers et placez-en jusqu’à 4 par quartier. Une ville équipée d’un auto-mortier affiche 🎆 sur la carte, et une couronne d’or 👑 apparaît au-dessus lorsque tous les emplacements de tous ses quartiers sont remplis.',
-  'guide.step4_title': '4. Recherche et temps figé',
-  'guide.step4_desc': 'Débloquez de nouveaux feux, traînées et recherches à gauche, ou utilisez ⏸ Figer le temps pour admirer le spectacle.',
+  'guide.step3_desc': 'Achetez des mortiers et prolongez leur plage de tir nocturne dans le panneau gauche « Atelier Pyrotechnique ». Pour installer un mortier, cliquez sur « + » dans un emplacement libre d’un quartier (jusqu’à 4 par quartier) et choisissez une bombe — vous pouvez changer le type de bombe à tout moment en cliquant sur l’emplacement. Les auto-mortiers tirent la nuit ; une ville équipée affiche 🎆 sur la carte, et une couronne d’or 👑 apparaît lorsque tous les emplacements de tous ses quartiers sont remplis.',
+  'guide.step4_title': '4. Heure locale et plage de tir',
+  'guide.step4_desc': 'L’heure locale actuelle de la ville est affichée dans le panneau gauche sous son nom, et à gauche de l’horloge figure le créneau horaire pendant lequel les auto-mortiers tirent des feux d’artifice.',
+  'guide.step5_title': '5. Recherche et temps figé',
+  'guide.step5_desc': 'Débloquez de nouveaux feux, traînées et recherches à gauche, ou utilisez ⏸ Figer le temps pour admirer le spectacle.',
   'guide.got_it': 'Compris, c’est parti !',
   'map.select_prompt_title': 'Sélectionnez une ville sur la planète',
   'map.select_prompt_desc': 'Cliquez sur une localité pour voir ses quartiers ou double-cliquez pour lancer un feu d’artifice.',
@@ -66,6 +68,6 @@ export const FR_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Laisse un sillage coloré de particules qui s’estompent à vitesse moyenne.',
   'trail.sparkle_flash': '✨ Traînée étincelante',
   'trail.sparkle_flash.desc': 'Forte scintillation et étincelles rapides qui disparaissent très vite.',
-  'trail.dna_helix': '🧬 Double traînée',
-  'trail.dna_helix.desc': 'La fusée pivote en projetant deux jets latéraux formant une double spirale.'
+  'trail.double_spiral': '🧬 Double traînée',
+  'trail.double_spiral.desc': 'La fusée pivote en projetant deux jets latéraux formant une double spirale.'
 };

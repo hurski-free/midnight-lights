@@ -75,7 +75,7 @@
   "world_map_and_environment": {
     "planet_map": {
       "geography": "Full 2:1 equirectangular world map across 24 UTC time zones (xNorm 0..1) and polar-to-equatorial latitudes (yNorm 0..1) with procedural continents, mountain ridges, rivers, lakes, deserts, steppes, forests, and polar ice caps.",
-      "navigation": "Top HUD centers Quanta of Joy, places Back to Map (with Escape hotkey) on the left, and groups Language, Sound, Guide, and Dev tools on the right. Settlements with at least one auto-mortar display a 🎆 badge next to their name, and fully equipped settlements (all 4 slots filled across every district) receive a vector golden crown above their map marker. The persistent left sidebar displays settlement name, live HH:MM clock with translucent time-freeze button, total population & real-time weather, Effects summary (light & variety multipliers), a fixed-height district list with 4 interactive mortar slot icons (+ / shell SVG) that open contextual inline shell popovers, tabbed Pyrotechnic Workshop / Research Center, and a subtle bottom Reset Progress button.",
+      "navigation": "Top HUD centers Quanta of Joy, places Back to Map (with Escape hotkey) on the left, and groups Language, Sound, Guide, and Dev tools on the right. Settlements with at least one auto-mortar display a 🎆 badge next to their name, and fully equipped settlements (all 4 slots filled across every district) receive a vector golden crown above their map marker. The persistent left sidebar displays full-width settlement name, a dedicated time bar below it with the active auto-mortar firing window badge (e.g. 🎆 23:00–00:00, highlighted green while active) on the left and live HH:MM clock + translucent time-freeze button on the right, total population & real-time weather, Effects summary (light & variety multipliers), a fixed-height district list with 4 interactive mortar slot icons (+ / shell SVG) that open contextual inline shell popovers, tabbed Pyrotechnic Workshop / Research Center with vector mortar and double-spiral trail icons, and a subtle bottom Reset Progress button.",
       "settlements": [
         {
           "tier": "town",
@@ -145,7 +145,7 @@
         "description": "High-velocity strobing white and colored sparks with rapid fade-out."
       },
       {
-        "id": "dna_helix",
+        "id": "double_spiral",
         "cost": 25000,
         "description": "Spinning rocket nozzle firing twin opposing particle jets that weave a tight double spiral."
       }
@@ -221,7 +221,7 @@
       "src/i18n/": "Modular localization system with 31 UI locale dictionaries (src/i18n/locales/*.ts), localStorage persistence, RTL support (ar, he), dynamic JSON city/district bundle loader (import.meta.glob), and runtime fallback translator.",
       "src/i18n/dynamicCityTranslator.ts": "Runtime fallback translator for city prefixes, district names, and cross-script phonetic transliteration when a locale JSON bundle is absent.",
       "src/types/world.ts": "Interfaces for Settlement, District, DistrictArchitecture, CityStructureData (SavedRoad, SavedPlaza, SavedBuilding), CloudCell, ResearchId, WorldState.",
-      "src/types/fireworks.ts": "ShellId, RocketTrailId, ShellBlueprint, RocketTrailBlueprint, SHELL_CATALOG, and ROCKET_TRAIL_CATALOG definitions.",
+      "src/types/fireworks.ts": "ShellId, RocketTrailId (color_stream, sparkle_flash, double_spiral), ShellBlueprint, RocketTrailBlueprint, SHELL_CATALOG, and ROCKET_TRAIL_CATALOG definitions.",
       "src/data/settlements.json": "Language-agnostic array of planet settlements, districts, and pre-baked CityStructureData exported from the dev map editor.",
       "src/data/planetMap.ts": "Lazy loader for settlements.json, PLANET_TERRAIN constants (coldLatitudeThreshold: 0.15), biome sampler, UTC and latitude helpers.",
       "src/data/locales/cities.*.json": "Per-language localization bundles mapping settlement IDs and district IDs to localized names across 31 languages.",
@@ -242,12 +242,13 @@
       "src/ui/MapShader.ts": "Two-pass WebGL world map renderer (FBO terrain bake + real-time terminator, 16 cloud fronts, and 2:1 HUD overlay texture).",
       "src/ui/MapOverlayRenderer.ts": "2D Canvas overlay renderer for timezone grid, storm/blizzard icons, prime-night green glow, hover dashed ring, auto-mortar 🎆 badges, full-coverage golden crowns above markers, and ID-localized settlement labels.",
       "src/ui/MapInputHandler.ts": "Canvas-aligned mouse projection, hover detection, settlement selection, dev drag-to-move, and direct double-click 3D city entry in any weather.",
-      "src/ui/HudController.ts": "DOM HUD controller organizing top HUD zones (left Back button, center Quanta pill, right Language/Sound/Guide), sidebar city header with live local clock & translucent Freeze Time toggle, real-time population/weather line, and subtle bottom Reset Progress button.",
-      "src/ui/HudPanels.ts": "DOM renderer for Effects summary, interactive district cards with 4 mortar slot icons (+ / custom shell SVGs), inline contextual shell popovers (opening sideward for districts and upward for the bottom manual mortar button), and tabbed Workshop / Research lists.",
+      "src/ui/HudController.ts": "DOM HUD controller organizing top HUD zones (left Back button, center Quanta pill, right Language/Sound/Guide), full-width sidebar city title, dedicated sub-header bar showing the auto-mortar firing window badge on the left and live local clock + Freeze Time toggle on the right, real-time population/weather line, and subtle bottom Reset Progress button.",
+      "src/ui/HudPanels.ts": "DOM renderer for Effects summary, interactive district cards with 4 mortar slot icons (+ / custom shell SVGs), inline contextual shell popovers (opening sideward for districts and upward for the bottom manual mortar button), and tabbed Workshop / Research lists with vector mortar and double-spiral icons.",
+      "src/ui/gameIcons.ts": "Vector SVG icon generator for gameplay items including a medieval cannon with mini-firework (mortar) and intertwined double-spiral trail (double_spiral).",
       "src/ui/shellIcons.ts": "Vector SVG icon generator producing distinct multi-color firework glyphs for all 8 shell types.",
       "src/ui/LanguagePicker.ts": "Searchable 31-language dropdown selector with viewport boundary clamping and RTL support.",
       "src/ui/SoundControl.ts": "Mute/unmute toggle button with hover/focus volume slider popover and localStorage persistence.",
-      "src/ui/GuideModal.ts": "First-visit onboarding guide modal (saved in localStorage) with a persistent header button (❓) for reopening, covering night selection, rhythm launching, auto-mortar map badges (🎆 and full-coverage crown 👑), and time freeze.",
+      "src/ui/GuideModal.ts": "First-visit 5-step onboarding guide modal (saved in localStorage) with a persistent header button (❓) for reopening, covering night selection, starter shell & rhythm launching, Workshop mortar/window upgrades & slot assignment (with vector cannon icon), local time & firing window bar, and research/time freeze.",
       "src/audio/AudioSynth.ts": "Web Audio sample player with gesture preloading, DynamicsCompressor, speed-of-sound distance delay, air-absorption lowpass filter, stereo panning, and stopAll() cleanup on map return.",
       "src/dev/MapEditor.ts": "Dev-only (import.meta.env.DEV) map editor coordinator for placing, dragging, bulk-generating 40–60 full 3D settlements, regenerating seeds, and throttled batch export of settlements.json + all 31 locale bundles.",
       "src/dev/bulkWorldGenerator.ts": "Dev-only planetary land sampler and progress-tracked generator creating 44–58 spaced settlements across continents.",

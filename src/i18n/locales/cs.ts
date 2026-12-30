@@ -17,11 +17,13 @@ export const CS_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Vybírejte noční města',
   'guide.step1_desc': 'Města v nočním pásmu svítí na mapě zeleně. Dvojklikem na město vstoupíte do 3D scény.',
   'guide.step2_title': '2. Odpalujte ohňostroje v rytmu',
-  'guide.step2_desc': 'Stiskněte Mezerník nebo tlačítko odpalu pro zvýšení nadšení diváků a zisk kvant radosti za sekundu.',
+  'guide.step2_desc': 'Na začátku máte již odemčený 1 druh nálože („Pivoňková koule“). Stiskněte Mezerník nebo tlačítko odpalu pro zvýšení nadšení diváků a zisk kvant radosti za sekundu.',
   'guide.step3_title': '3. Rozmisťujte auto-moždíře',
-  'guide.step3_desc': 'Kupujte moždíře a umisťujte je do čtvrtí (až 4 na čtvrť). Město s auto-moždířem má na mapě ikonu 🎆 a po zaplnění všech slotů ve všech čtvrtích se nad ním objeví zlatá koruna 👑.',
-  'guide.step4_title': '4. Výzkum a zmrazení času',
-  'guide.step4_desc': 'Odemkněte nové ohňostroje, stopy a výzkumy vlevo nebo použijte ⏸ Zmrazit čas ke sledování podívané.',
+  'guide.step3_desc': 'Moždíře můžete kupovat a prodlužovat jejich noční okno odpalu v levém panelu „Pyrotechnická dílna“. Pro instalaci moždíře klikněte na „+“ ve volném slotu čtvrti (až 4 na čtvrť) a vyberte nálož — typ nálože lze kdykoli změnit kliknutím na slot. Auto-moždíře střílejí v noci; město s auto-moždířem má na mapě ikonu 🎆 a po zaplnění všech slotů ve všech čtvrtích se nad ním objeví zlatá koruna 👑.',
+  'guide.step4_title': '4. Místní čas a okno odpalu ohňostrojů',
+  'guide.step4_desc': 'Aktuální čas ve vybraném městě je zobrazen v levém panelu pod názvem města a vlevo od něj je uveden časový rozsah, kdy auto-moždíře odpalují ohňostroje.',
+  'guide.step5_title': '5. Výzkum a zmrazení času',
+  'guide.step5_desc': 'Odemkněte nové ohňostroje, stopy a výzkumy vlevo nebo použijte ⏸ Zmrazit čas ke sledování podívané.',
   'guide.got_it': 'Rozumím, jdeme na to!',
   'map.select_prompt_title': 'Vyberte město na planetě',
   'map.select_prompt_desc': 'Klikněte na město pro zobrazení čtvrtí nebo dvojklikem odpalte ohňostroj.',
@@ -66,6 +68,6 @@ export const CS_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Zanechává barevnou vlečku částic pohasínajících střední rychlostí.',
   'trail.sparkle_flash': '✨ Jiskřivá stopa',
   'trail.sparkle_flash.desc': 'Silné blikání a vysoká rychlost jisker s velmi rychlým zmizením.',
-  'trail.dna_helix': '🧬 Dvojitá stopa',
-  'trail.dna_helix.desc': 'Střela rotuje a vystřeluje do stran dva proudy částic tvořící dvojitou šroubovici.'
+  'trail.double_spiral': '🧬 Dvojitá stopa',
+  'trail.double_spiral.desc': 'Střela rotuje a vystřeluje do stran dva proudy částic tvořící dvojitou šroubovici.'
 };

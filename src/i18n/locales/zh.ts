@@ -17,11 +17,13 @@ export const ZH_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. 选择夜晚的城市',
   'guide.step1_desc': '进入黑夜的城市会在世界地图上亮起绿光。双击城市即可进入 3D 城市夜空。',
   'guide.step2_title': '2. 按节奏发射烟花',
-  'guide.step2_desc': '按空格键或发射按钮提升观众热情，每秒持续产生欢乐量子。',
+  'guide.step2_desc': '开局时已解锁 1 种基础烟花弹（“牡丹球”）。按空格键或发射按钮提升观众热情，每秒持续产生欢乐量子。',
   'guide.step3_title': '3. 部署自动发射筒',
-  'guide.step3_desc': '购买发射筒并部署到各个区域（每个区域最多 4 座）。已部署自动发射筒的城市会在地图上显示 🎆 图标，当所有区域的全部槽位都填满时，城市上方会出现金色皇冠 👑。',
-  'guide.step4_title': '4. 研究中心与冻结时间',
-  'guide.step4_desc': '在左侧面板解锁新烟花、尾迹与研究项目，或点击 ⏸ 冻结时间静静欣赏烟花盛典。',
+  'guide.step3_desc': '在左侧“烟花工坊”面板中可购买发射筒并延长其夜间发射时段。点击区域空槽位上的“+”并选择烟花弹即可安装（随时点击槽位都能更换烟花弹类型）。自动发射筒仅在夜间发射；已部署的城市会在地图上显示 🎆 图标，当所有区域的全部槽位都填满时，城市上方会出现金色皇冠 👑。',
+  'guide.step4_title': '4. 当地时间与烟花发射时段',
+  'guide.step4_desc': '所选城市的当前时间显示在左侧面板的城市名称下方，而当前时间的左侧则显示自动发射筒燃放烟花的时间范围。',
+  'guide.step5_title': '5. 研究中心与冻结时间',
+  'guide.step5_desc': '在左侧面板解锁新烟花、尾迹与研究项目，或点击 ⏸ 冻结时间静静欣赏烟花盛典。',
   'guide.got_it': '明白了，开始吧！',
   'map.select_prompt_title': '在星球上选择一座城市',
   'map.select_prompt_desc': '点击定居点查看区域，或双击发射烟花。',
@@ -66,6 +68,6 @@ export const ZH_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': '在飞行途中留下以中等速度渐隐的彩色粒子尾迹。',
   'trail.sparkle_flash': '✨ 闪烁火花尾迹',
   'trail.sparkle_flash.desc': '高速喷射并剧烈闪烁的火花，会在极短时间内迅速消失。',
-  'trail.dna_helix': '🧬 双重尾迹',
-  'trail.dna_helix.desc': '炮弹边旋转边向两侧喷射双股粒子，形成双螺旋尾迹。'
+  'trail.double_spiral': '🧬 双重尾迹',
+  'trail.double_spiral.desc': '炮弹边旋转边向两侧喷射双股粒子，形成双螺旋尾迹。'
 };

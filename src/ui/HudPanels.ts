@@ -23,6 +23,7 @@ import {
 import { formatAutoMortarWindow, getLightMultiplier, getLocalHour } from '../sim/WorldSim';
 import { ROCKET_TRAIL_CATALOG, SHELL_CATALOG, type ShellId } from '../types/fireworks';
 import type { District, ResearchId, Settlement, WorldState } from '../types/world';
+import { createGameSvgIcon } from './gameIcons';
 import { createShellSvgIcon } from './shellIcons';
 
 export class HudPanels {
@@ -220,14 +221,17 @@ export class HudPanels {
       this.shopUpgradesEl.innerHTML = '';
       const mortarCost = getNewMortarCost(this.state);
       const freeMortars = getFreeMortars(this.state);
-      const rawMortarTitle = tUi('workshop.buy_mortar', { cost: mortarCost }).replace(/\s*\([^)]*✨\)\s*$/, '');
+      const rawMortarTitle = tUi('workshop.buy_mortar', { cost: mortarCost })
+        .replace(/^🧨\s*/, '')
+        .replace(/\s*\([^)]*✨\)\s*$/, '');
       const buyMortarBtn = this.createShopButton(
         `${rawMortarTitle} (${freeMortars})`,
         `${mortarCost.toLocaleString()} ✨`,
         this.state.joy < mortarCost,
         () => { if (buyNewMortar(this.state)) this.onRefresh(); },
         undefined,
-        mortarCost
+        mortarCost,
+        createGameSvgIcon('mortar', 18)
       );
       this.shopUpgradesEl.appendChild(buyMortarBtn);
 
@@ -277,13 +281,18 @@ export class HudPanels {
 
       for (const trail of ROCKET_TRAIL_CATALOG) {
         if (this.state.unlockedTrails?.includes(trail.id)) continue;
+        const isDoubleSpiral = trail.id === 'double_spiral';
+        const trailTitle = isDoubleSpiral
+          ? tUi(`trail.${trail.id}` as UiKey).replace(/^🧬\s*/, '')
+          : tUi(`trail.${trail.id}` as UiKey);
         const btn = this.createShopButton(
-          tUi(`trail.${trail.id}` as UiKey),
+          trailTitle,
           `${trail.cost.toLocaleString()} ✨`,
           this.state.joy < trail.cost,
           () => { if (unlockRocketTrail(this.state, trail.id)) this.onRefresh(); },
           tUi(`trail.${trail.id}.desc` as UiKey),
-          trail.cost
+          trail.cost,
+          isDoubleSpiral ? createGameSvgIcon('double_spiral', 18) : undefined
         );
         this.shopShellsEl.appendChild(btn);
       }

@@ -17,11 +17,13 @@ export const NL_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Kies nachtsteden',
   'guide.step1_desc': 'Steden in het nachtvenster lichten groen op op de wereldkaart. Dubbelklik op een stad voor de 3D-weergave.',
   'guide.step2_title': '2. Lanceer vuurwerk op maat',
-  'guide.step2_desc': 'Druk op Spatie of Lanceren om het publiek enthousiast te maken en vreugdekwanta per seconde te verdienen.',
+  'guide.step2_desc': 'Bij de start heb je al 1 soort vuurwerk vrijgespeeld ("Pioenbol"). Druk op Spatie of Lanceren om het publiek enthousiast te maken en vreugdekwanta per seconde te verdienen.',
   'guide.step3_title': '3. Plaats auto-mortieren',
-  'guide.step3_desc': 'Koop mortieren en plaats er maximaal 4 per wijk. Steden met een auto-mortier krijgen een 🎆-icoon op de kaart, en als alle plekken in alle wijken vol zijn verschijnt er een gouden kroon 👑 boven de stad.',
-  'guide.step4_title': '4. Onderzoek & tijd bevriezen',
-  'guide.step4_desc': 'Ontgrendel links nieuwe effecten, sporen en onderzoeken, of gebruik ⏸ Tijd bevriezen om van de show te genieten.',
+  'guide.step3_desc': 'Koop mortieren en verleng hun nachtelijke vuurvenster in het linkerpaneel "Pyrotechnische Werkplaats". Klik om te plaatsen op "+" in een vrij wijkslot (maximaal 4 per wijk) en kies een lading — je kunt het type lading op elk moment wijzigen door op het slot te klikken. Auto-mortieren vuren ’s nachts; steden met een auto-mortier krijgen een 🎆-icoon op de kaart, en als alle plekken in alle wijken vol zijn verschijnt er een gouden kroon 👑 boven de stad.',
+  'guide.step4_title': '4. Lokale tijd & vuurwerkvenster',
+  'guide.step4_desc': 'De huidige tijd in de gekozen stad staat in het linkerpaneel onder de stadsnaam, en links van de klok zie je het tijdsbestek waarin auto-mortieren vuurwerk afschieten.',
+  'guide.step5_title': '5. Onderzoek & tijd bevriezen',
+  'guide.step5_desc': 'Ontgrendel links nieuwe effecten, sporen en onderzoeken, of gebruik ⏸ Tijd bevriezen om van de show te genieten.',
   'guide.got_it': 'Begrepen, laten we spelen!',
   'map.select_prompt_title': 'Kies een stad op de planeet',
   'map.select_prompt_desc': 'Klik op een nederzetting om wijken te bekijken of dubbelklik voor vuurwerk.',
@@ -66,6 +68,6 @@ export const NL_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Laat een kleurrijk spoor van deeltjes achter dat gematigd snel vervaagt.',
   'trail.sparkle_flash': '✨ Vonkenspoor',
   'trail.sparkle_flash.desc': 'Sterk flikkerende vonken met hoge snelheid die razendsnel verdwijnen.',
-  'trail.dna_helix': '🧬 Dubbel spoor',
-  'trail.dna_helix.desc': 'De vuurpijl draait en schiet zijwaarts twee deeltjesstralen als dubbele spiraal.'
+  'trail.double_spiral': '🧬 Dubbel spoor',
+  'trail.double_spiral.desc': 'De vuurpijl draait en schiet zijwaarts twee deeltjesstralen als dubbele spiraal.'
 };

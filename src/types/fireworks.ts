@@ -8,7 +8,7 @@ export type ShellId =
   | 'weeping_willow'
   | 'strobe_finale';
 
-export type RocketTrailId = 'color_stream' | 'sparkle_flash' | 'dna_helix';
+export type RocketTrailId = 'color_stream' | 'sparkle_flash' | 'double_spiral';
 
 export interface RocketTrailBlueprint {
   id: RocketTrailId;
@@ -18,7 +18,7 @@ export interface RocketTrailBlueprint {
 export const ROCKET_TRAIL_CATALOG: RocketTrailBlueprint[] = [
   { id: 'color_stream', cost: 25000 },
   { id: 'sparkle_flash', cost: 25000 },
-  { id: 'dna_helix', cost: 25000 }
+  { id: 'double_spiral', cost: 25000 }
 ];
 
 export interface ShellBlueprint {

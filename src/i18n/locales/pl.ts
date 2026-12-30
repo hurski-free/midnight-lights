@@ -17,11 +17,13 @@ export const PL_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Wybieraj nocne miasta',
   'guide.step1_desc': 'Miasta w strefie nocy świecą na zielono na mapie świata. Kliknij dwukrotnie miasto, aby wejść do widoku 3D.',
   'guide.step2_title': '2. Odpalaj fajerwerki w rytmie',
-  'guide.step2_desc': 'Naciśnij Spację lub przycisk odpalania, aby podkręcić entuzjazm widzów i zdobywać kwanty radości na sekundę.',
+  'guide.step2_desc': 'Na start masz już odblokowany 1 rodzaj ładunku („Kula Piwonii”). Naciśnij Spację lub przycisk odpalania, aby podkręcić entuzjazm widzów i zdobywać kwanty radości na sekundę.',
   'guide.step3_title': '3. Rozstawiaj auto-moździerze',
-  'guide.step3_desc': 'Kupuj moździerze i umieszczaj do 4 w dzielnicy. Miasto z auto-moździerzem ma na mapie ikonę 🎆, a po zapełnieniu wszystkich miejsc we wszystkich dzielnicach pojawia się nad nim złota korona 👑.',
-  'guide.step4_title': '4. Badania i zatrzymanie czasu',
-  'guide.step4_desc': 'Odblokuj nowe ładunki, smugi i badania po lewej stronie lub użyj ⏸ Zatrzymaj czas, aby podziwiać pokaz.',
+  'guide.step3_desc': 'Kupuj moździerze i wydłużaj ich nocne okno strzelania w lewym panelu „Warsztat Pirotechniczny”. Aby ustawić moździerz, kliknij „+” w wolnym slocie dzielnicy (do 4 na dzielnicę) i wybierz ładunek — typ ładunku możesz zmienić w dowolnej chwili, klikając slot. Auto-moździerze strzelają w nocy; miasto z auto-moździerzem ma na mapie ikonę 🎆, a po zapełnieniu wszystkich miejsc we wszystkich dzielnicach pojawia się nad nim złota korona 👑.',
+  'guide.step4_title': '4. Czas lokalny i okno odpalania fajerwerków',
+  'guide.step4_desc': 'Aktualny czas w wybranym mieście jest wyświetlany w lewym panelu pod nazwą miasta, a po lewej stronie zegara znajduje się przedział czasowy, w którym auto-moździerze odpalają fajerwerki.',
+  'guide.step5_title': '5. Badania i zatrzymanie czasu',
+  'guide.step5_desc': 'Odblokuj nowe ładunki, smugi i badania po lewej stronie lub użyj ⏸ Zatrzymaj czas, aby podziwiać pokaz.',
   'guide.got_it': 'Zrozumiałem, zaczynamy!',
   'map.select_prompt_title': 'Wybierz miasto na planecie',
   'map.select_prompt_desc': 'Kliknij osadę, aby zobaczyć dzielnice, lub kliknij dwukrotnie, aby odpalić fajerwerki.',
@@ -66,6 +68,6 @@ export const PL_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Pozostawia barwną smugę cząsteczek wygasających ze średnią prędkością.',
   'trail.sparkle_flash': '✨ Iskrzący ślad',
   'trail.sparkle_flash.desc': 'Silne migotanie i szybkie iskry znikające w mgnieniu oka.',
-  'trail.dna_helix': '🧬 Podwójny ślad',
-  'trail.dna_helix.desc': 'Pocisk obraca się, wystrzeliwując na boki dwa strumienie tworzące podwójną spiralę.'
+  'trail.double_spiral': '🧬 Podwójny ślad',
+  'trail.double_spiral.desc': 'Pocisk obraca się, wystrzeliwując na boki dwa strumienie tworzące podwójną spiralę.'
 };

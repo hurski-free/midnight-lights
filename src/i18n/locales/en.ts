@@ -17,11 +17,13 @@ export const EN_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Pick Nighttime Cities',
   'guide.step1_desc': 'Cities in prime darkness glow green on the world map. Double-click a city to enter the 3D skyline.',
   'guide.step2_title': '2. Launch Fireworks in Rhythm',
-  'guide.step2_desc': 'Press Space or Launch to build crowd excitement and generate Quanta of Joy per second.',
+  'guide.step2_desc': 'You start with 1 shell type unlocked ("Peony Sphere"). Press Space or Launch to build crowd excitement and generate Quanta of Joy per second.',
   'guide.step3_title': '3. Deploy Auto-Mortars',
-  'guide.step3_desc': 'Buy mortars and assign up to 4 per district. Cities with an auto-mortar show a 🎆 icon on the map, and filling every slot across all districts crowns the city with gold 👑.',
-  'guide.step4_title': '4. Research & Freeze Time',
-  'guide.step4_desc': 'Unlock new shells, rocket trails, and research on the left, or use ⏸ Freeze Time to simply watch the show.',
+  'guide.step3_desc': 'Buy mortars and extend their nighttime firing window in the left "Pyrotechnic Workshop" panel. To deploy one, click "+" on a free district slot (up to 4 per district) and pick a shell—you can change a mortar’s shell type at any time by clicking its slot. Auto-mortars fire at night; cities with an auto-mortar show a 🎆 icon on the map, and filling every slot across all districts crowns the city with gold 👑.',
+  'guide.step4_title': '4. Local Time & Firing Window',
+  'guide.step4_desc': 'The selected city’s current local time is shown in the left panel below the city name, and to the left of the clock is the time range when auto-mortars fire.',
+  'guide.step5_title': '5. Research & Freeze Time',
+  'guide.step5_desc': 'Unlock new shells, rocket trails, and research on the left, or use ⏸ Freeze Time to simply watch the show.',
   'guide.got_it': 'Got it, let’s play!',
   'map.select_prompt_title': 'Select a city on the planet',
   'map.select_prompt_desc': 'Click a settlement to inspect districts or double-click to launch fireworks.',
@@ -66,6 +68,6 @@ export const EN_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Leaves a colorful ribbon of particles that fade out at a moderate pace.',
   'trail.sparkle_flash': '✨ Sparkling Flash Trail',
   'trail.sparkle_flash.desc': 'Intense strobing sparks ejected at high speed with very rapid fade-out.',
-  'trail.dna_helix': '🧬 Double Helix Trail',
-  'trail.dna_helix.desc': 'Spins while firing twin particle jets sideways, forming a double spiral.'
+  'trail.double_spiral': '🧬 Double Spiral Trail',
+  'trail.double_spiral.desc': 'Spins while firing twin particle jets sideways, forming a double spiral.'
 };

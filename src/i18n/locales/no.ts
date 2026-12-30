@@ -17,11 +17,13 @@ export const NO_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Velg nattbyer',
   'guide.step1_desc': 'Byer i nattemørket lyser grønt på verdenskartet. Dobbeltklikk på en by for å gå inn i 3D-scenen.',
   'guide.step2_title': '2. Skyt opp fyrverkeri i rytme',
-  'guide.step2_desc': 'Trykk på Mellomrom eller oppskytningsknappen for å øke begeistringen og tjene kvanter av glede per sekund.',
+  'guide.step2_desc': 'Fra start har du allerede 1 ladningstype tilgjengelig («Peonkule»). Trykk på Mellomrom eller oppskytningsknappen for å øke begeistringen og tjene kvanter av glede per sekund.',
   'guide.step3_title': '3. Plasser auto-mortere',
-  'guide.step3_desc': 'Kjøp mortere og plasser opptil 4 per bydel. Byer med auto-morter merkes med 🎆 på kartet, og når alle plasser i alle bydeler er fylt, vises en gullkrone 👑 over byen.',
-  'guide.step4_title': '4. Forskning og tidsfrys',
-  'guide.step4_desc': 'Lås opp nye effekter, spor og forskning til venstre, eller bruk ⏸ Frys tiden for å nyte showet.',
+  'guide.step3_desc': 'Kjøp mortere og utvid det nattlige skytevinduet deres i venstre panel «Pyroteknisk verksted». For å plassere en morter klikker du på «+» i en ledig bydelsplass (opptil 4 per bydel) og velger en ladning — du kan når som helst bytte ladningstype ved å klikke på plassen. Auto-mortere skyter om natten; byer med auto-morter merkes med 🎆 på kartet, og når alle plasser i alle bydeler er fylt, vises en gullkrone 👑 over byen.',
+  'guide.step4_title': '4. Lokal tid og oppskytningsvindu',
+  'guide.step4_desc': 'Gjeldende lokal tid i byen vises i venstre panel under bynavnet, og til venstre for klokken vises tidsrommet der auto-morterne skyter opp fyrverkeri.',
+  'guide.step5_title': '5. Forskning og tidsfrys',
+  'guide.step5_desc': 'Lås opp nye effekter, spor og forskning til venstre, eller bruk ⏸ Frys tiden for å nyte showet.',
   'guide.got_it': 'Forstått, la oss starte!',
   'map.select_prompt_title': 'Velg en by på planeten',
   'map.select_prompt_desc': 'Klikk på en bosetning for å se bydeler eller dobbeltklikk for fyrverkeri.',
@@ -66,6 +68,6 @@ export const NO_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Etterlater et fargerikt spor av partikler som falmer i middels tempo.',
   'trail.sparkle_flash': '✨ Gnistrende spor',
   'trail.sparkle_flash.desc': 'Kraftig flimring og høy gnistfart som forsvinner svært raskt.',
-  'trail.dna_helix': '🧬 Dobbeltspor',
-  'trail.dna_helix.desc': 'Raketten roterer og skyter partikler ut til sidene i en dobbeltspiral.'
+  'trail.double_spiral': '🧬 Dobbeltspor',
+  'trail.double_spiral.desc': 'Raketten roterer og skyter partikler ut til sidene i en dobbeltspiral.'
 };

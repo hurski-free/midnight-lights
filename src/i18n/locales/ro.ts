@@ -17,11 +17,13 @@ export const RO_UI_DICT: Record<UiKey, string> = {
   'guide.step1_title': '1. Alege orașele de noapte',
   'guide.step1_desc': 'Orașele aflate în noapte strălucesc verde pe harta lumii. Fă dublu clic pe un oraș pentru a intra în scena 3D.',
   'guide.step2_title': '2. Lansează artificii în ritm',
-  'guide.step2_desc': 'Apasă Spațiu sau butonul de lansare pentru a crește entuziasmul publicului și a genera cuante de bucurie pe secundă.',
+  'guide.step2_desc': 'La început ai deja 1 tip de proiectil deblocat („Sferă Bujor”). Apasă Spațiu sau butonul de lansare pentru a crește entuziasmul publicului și a genera cuante de bucurie pe secundă.',
   'guide.step3_title': '3. Plasează auto-mortiere',
-  'guide.step3_desc': 'Cumpără mortiere și pune până la 4 per cartier. Orașele cu un auto-mortier primesc simbolul 🎆 pe hartă, iar când toate locurile din toate cartierele sunt ocupate, deasupra apare o coroană de aur 👑.',
-  'guide.step4_title': '4. Cercetare și înghețarea timpului',
-  'guide.step4_desc': 'Deblochează artificii, urme și cercetări în stânga sau folosește ⏸ Îngheață timpul pentru a admira spectacolul.',
+  'guide.step3_desc': 'Cumpără mortiere și extinde intervalul lor nocturn de tragere în panoul din stânga „Atelier Pirotehnic”. Pentru a instala un mortier, apasă „+” într-un slot liber al cartierului (până la 4 per cartier) și alege un proiectil — poți schimba tipul proiectilului oricând făcând clic pe slot. Auto-mortierele trag noaptea; orașele cu auto-mortier primesc simbolul 🎆 pe hartă, iar când toate locurile din toate cartierele sunt ocupate, deasupra apare o coroană de aur 👑.',
+  'guide.step4_title': '4. Ora locală și intervalul de lansare',
+  'guide.step4_desc': 'Ora locală curentă a orașului este afișată în panoul din stânga sub numele orașului, iar în stânga ceasului este indicat intervalul orar în care auto-mortierele lansează artificii.',
+  'guide.step5_title': '5. Cercetare și înghețarea timpului',
+  'guide.step5_desc': 'Deblochează artificii, urme și cercetări în stânga sau folosește ⏸ Îngheață timpul pentru a admira spectacolul.',
   'guide.got_it': 'Am înțeles, să începem!',
   'map.select_prompt_title': 'Selectează un oraș pe planetă',
   'map.select_prompt_desc': 'Fă clic pe o așezare pentru a vedea cartierele sau dublu clic pentru artificii.',
@@ -66,6 +68,6 @@ export const RO_UI_DICT: Record<UiKey, string> = {
   'trail.color_stream.desc': 'Lasă o dâră colorată de particule care se sting cu viteză medie.',
   'trail.sparkle_flash': '✨ Urmă scânteietoare',
   'trail.sparkle_flash.desc': 'Pâlpâire puternică și scântei rapide care dispar foarte repede.',
-  'trail.dna_helix': '🧬 Urmă dublă',
-  'trail.dna_helix.desc': 'Proiectilul se rotește și aruncă lateral două jeturi de particule în spirală dublă.'
+  'trail.double_spiral': '🧬 Urmă dublă',
+  'trail.double_spiral.desc': 'Proiectilul se rotește și aruncă lateral două jeturi de particule în spirală dublă.'
 };
